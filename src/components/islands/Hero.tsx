@@ -1,4 +1,3 @@
-import Galaxy from '../rb/Galaxy';
 import BlurText from '../rb/BlurText';
 import RotatingText from '../rb/RotatingText';
 import ShinyText from '../rb/ShinyText';
@@ -22,24 +21,6 @@ type Props = {
 export default function Hero(p: Props) {
   return (
     <section id="about" className="relative isolate flex min-h-[100svh] items-center overflow-hidden pt-28 pb-16">
-      <div className="absolute inset-0 -z-10" aria-hidden="true">
-        <Galaxy
-          mouseRepulsion
-          mouseInteraction
-          density={1.1}
-          glowIntensity={0.35}
-          saturation={0.55}
-          hueShift={250}
-          twinkleIntensity={0.4}
-          rotationSpeed={0.04}
-          starSpeed={0.4}
-          transparent={false}
-          backgroundColor="#05050a"
-        />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(5,5,10,0.55)_60%,#05050a_100%)]" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[#05050a]" />
-      </div>
-
       <div className="mx-auto grid w-full max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.25fr_0.75fr]">
         <div className="pointer-events-none [&_a]:pointer-events-auto">
           <ShinyText

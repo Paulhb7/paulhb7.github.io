@@ -211,7 +211,7 @@ export type Project = {
   accent: string;
   featured?: boolean;
   isPrivate?: boolean;
-  context?: 'H Company' | 'Wavestone';
+  context?: 'H Company' | 'Wavestone' | 'Inclusive Brains';
 };
 
 export const projects: Project[] = [
@@ -288,6 +288,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'prometheus-bci',
+    context: 'Inclusive Brains',
     name: 'Prometheus BCI',
     year: '2024',
     badge: { en: 'Paris 2024 Olympic flame', fr: 'Flamme olympique Paris 2024' },
@@ -583,7 +584,7 @@ export type TimelineItem = {
   text: T;
   slug?: string;
   href?: string;
-  context?: 'H Company' | 'Wavestone';
+  context?: 'H Company' | 'Wavestone' | 'Inclusive Brains';
 };
 
 export type TimelineYear = { year: string; items: TimelineItem[] };
@@ -619,15 +620,10 @@ export const timeline: TimelineYear[] = [
     ],
   },
   {
-    year: '2022',
-    items: [
-      { side: 'project', period: span('2022', '2024'), title: 'Prometheus BCI', slug: 'prometheus-bci', text: { en: 'Multimodal brain-computer interface, used at the Paris 2024 torch relay.', fr: 'Interface cerveau-machine multimodale, utilisée au relais de la flamme de Paris 2024.' } },
-    ],
-  },
-  {
     year: '2021',
     items: [
       { side: 'pro', period: span('2021'), title: 'Inclusive Brains', role: { en: 'Co-founder & CTO → AI Researcher', fr: 'Cofondateur & CTO → Chercheur IA' }, text: { en: 'Neurotech startup building open-source brain-computer interfaces for accessibility.', fr: 'Startup neurotech qui construit des interfaces cerveau-machine open source pour l’accessibilité.' } },
+      { side: 'project', context: 'Inclusive Brains', period: span('2022', '2024'), title: 'Prometheus BCI', slug: 'prometheus-bci', text: { en: 'Multimodal brain-computer interface, used at the Paris 2024 torch relay.', fr: 'Interface cerveau-machine multimodale, utilisée au relais de la flamme de Paris 2024.' } },
       { side: 'pro', period: { en: 'until 2021', fr: 'jusqu’en 2021' }, title: 'Sciences Po · HEC Paris × École Polytechnique', role: { en: 'Education', fr: 'Études' }, text: { en: 'Sciences Po Strasbourg, then the X-Entrepreneur master at HEC and École Polytechnique.', fr: 'Sciences Po Strasbourg, puis le master X-Entrepreneur d’HEC et de l’École polytechnique.' } },
     ],
   },
