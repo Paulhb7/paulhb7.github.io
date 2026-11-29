@@ -57,6 +57,15 @@ export const ui = {
     cardTitle: { en: 'Forward Deployed Engineer', fr: 'Forward Deployed Engineer' },
     cardStatus: { en: '@ H Company', fr: '@ H Company' },
     cardContact: { en: 'Email me', fr: 'M’écrire' },
+    awardsLabel: { en: 'Awarded by', fr: 'Primé par' },
+    awards: [
+      { org: 'Google DeepMind', rank: { en: 'Top 10', fr: 'Top 10' } },
+      { org: 'IBM', rank: { en: '1st place', fr: '1re place' } },
+      { org: 'Hugging Face', rank: { en: '2nd place', fr: '2e place' } },
+      { org: 'NASA', rank: { en: 'Global Nominee', fr: 'Global Nominee' } },
+      { org: 'H Company', rank: { en: 'Hackathon winner', fr: 'Hackathon gagné' } },
+      { org: 'USPTO', rank: { en: 'US patent', fr: 'Brevet US' } },
+    ],
   },
   stats: {
     hackathons: { en: 'hackathon awards: H Company, Google DeepMind, IBM, Hugging Face, NASA, United Nations', fr: 'hackathons primés : H Company, Google DeepMind, IBM, Hugging Face, NASA, ONU' },

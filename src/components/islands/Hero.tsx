@@ -16,6 +16,9 @@ type Props = {
   cardTitle: string;
   cardStatus: string;
   cardContact: string;
+  awardsLabel: string;
+  awards: { org: string; rank: string }[];
+  awardsHref: string;
 };
 
 export default function Hero(p: Props) {
@@ -61,6 +64,23 @@ export default function Hero(p: Props) {
             >
               {p.ctaContact}
             </a>
+          </div>
+          <div className="mt-9">
+            <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-faint">{p.awardsLabel}</div>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {p.awards.map((a) => (
+                <li key={a.org}>
+                  <a
+                    href={p.awardsHref}
+                    className="group inline-flex items-center gap-2 rounded-full border border-amber-200/20 bg-amber-200/[0.06] px-3 py-1.5 text-xs text-white/85 backdrop-blur transition hover:border-amber-200/45 hover:text-white"
+                  >
+                    <span className="h-1.5 w-1.5 rounded-full bg-amber-300 shadow-[0_0_8px_rgba(252,211,77,0.9)]" />
+                    <span className="font-medium">{a.org}</span>
+                    <span className="text-amber-200/80">{a.rank}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 

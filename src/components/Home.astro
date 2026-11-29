@@ -83,6 +83,9 @@ const grantAwards = awards.filter((a) => a.group === 'grant');
     cardTitle={t(ui.hero.cardTitle, lang)}
     cardStatus={t(ui.hero.cardStatus, lang)}
     cardContact={t(ui.hero.cardContact, lang)}
+    awardsLabel={t(ui.hero.awardsLabel, lang)}
+    awards={ui.hero.awards.map((a) => ({ org: a.org, rank: t(a.rank, lang) }))}
+    awardsHref="#awards"
   />
 
   <section class="px-5 sm:px-8" aria-label={lang === 'fr' ? 'Chiffres clés' : 'Key numbers'}>
