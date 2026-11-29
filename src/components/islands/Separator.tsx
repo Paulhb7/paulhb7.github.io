@@ -1,9 +1,9 @@
 import Orb from '../rb/Orb';
 import Threads from '../rb/Threads';
 import LightRays from '../rb/LightRays';
-import Aurora from '../rb/Aurora';
+import Galaxy from '../rb/Galaxy';
 
-type Kind = 'orb' | 'threads' | 'rays' | 'aurora';
+type Kind = 'orb' | 'threads' | 'rays' | 'galaxy';
 
 const fade = {
   WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%)',
@@ -25,10 +25,23 @@ export default function Separator({ kind }: { kind: Kind }) {
       </div>
     );
   }
-  if (kind === 'aurora') {
+  if (kind === 'galaxy') {
     return (
-      <div className="relative h-[min(50vh,440px)] w-full" style={fade} aria-hidden="true">
-        <Aurora colorStops={['#7dd3fc', '#8b5cf6', '#f0abfc']} amplitude={1.1} blend={0.55} speed={0.6} />
+      <div className="relative h-[min(60vh,520px)] w-full" style={fade} aria-hidden="true">
+        <Galaxy
+          transparent
+          density={1.6}
+          glowIntensity={0.6}
+          saturation={0.8}
+          hueShift={220}
+          twinkleIntensity={0.6}
+          rotationSpeed={0.1}
+          starSpeed={0.6}
+          mouseInteraction
+          mouseRepulsion
+          repulsionStrength={2}
+          dpr={1}
+        />
       </div>
     );
   }

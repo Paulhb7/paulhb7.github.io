@@ -499,6 +499,35 @@ export const projects: Project[] = [
     links: [{ label: 'Hugging Face Space', href: 'https://huggingface.co/spaces/Wavestone-AgenticAI-Team/Sentinel_One' }],
     accent: '#fbbf24',
   },
+  {
+    slug: 'jedi',
+    name: 'JEDI',
+    year: '2019',
+    badge: { en: 'My first BCI · 2019–2020', fr: 'Ma première BCI · 2019–2020' },
+    tagline: {
+      en: 'An EEG headset to steer a BB-8 droid by thought.',
+      fr: 'Un casque EEG pour piloter un droïde BB-8 par la pensée.',
+    },
+    summary: {
+      en: 'My first brain-computer interface: a consumer EEG headset that tells a neutral state from a mental command, and drives a small BB-8 droid with it. It led to Inclusive Brains.',
+      fr: 'Ma première interface cerveau-machine : un casque EEG grand public qui distingue un état neutre d’une commande mentale, et pilote avec elle un petit droïde BB-8. C’est ce projet qui a mené à Inclusive Brains.',
+    },
+    story: {
+      en: [
+        'In 2018 I watched Rodrigo Hübner Mendes, who is quadriplegic, drive a Formula 1 car with a brain-computer interface. I wanted to understand how that worked, so I started building one myself.',
+        'JEDI used a consumer EEG headset to separate a neutral state from a mental command, and turned that command into movement for a small BB-8 droid. Getting a first prototype that worked reliably took a long time, and the project was covered by local press and by M6.',
+        'During the X-Entrepreneur master at HEC Paris and École Polytechnique, the project turned into something more serious: it is the starting point of Inclusive Brains and, later, of Prometheus BCI.',
+      ],
+      fr: [
+        'En 2018, j’ai vu Rodrigo Hübner Mendes, tétraplégique, piloter une Formule 1 grâce à une interface cerveau-machine. J’ai voulu comprendre comment ça marchait, alors j’ai commencé à en construire une.',
+        'JEDI utilisait un casque EEG grand public pour distinguer un état neutre d’une commande mentale, et transformait cette commande en mouvement pour un petit droïde BB-8. Obtenir un premier prototype fiable a pris du temps, et le projet a été couvert par la presse locale et par M6.',
+        'Pendant le master X-Entrepreneur d’HEC Paris et de l’École polytechnique, le projet est devenu plus sérieux : c’est le point de départ d’Inclusive Brains, puis de Prometheus BCI.',
+      ],
+    },
+    stack: ['EEG', 'Consumer BCI headset', 'Python', 'Robotics'],
+    links: [{ label: 'HEC Stories', href: 'https://hecstories.fr/en/paul-barbaste-m-21-en-pleine-neuro-science-fiction/' }],
+    accent: '#fde68a',
+  },
 ];
 
 export type Award = { rank: T; year: string; title: string; org: string; text: T; group: 'code' | 'grant'; href?: string };
@@ -753,7 +782,7 @@ export const timeline: TimelineYear[] = [
   {
     year: '2019',
     items: [
-      { side: 'project', period: span('2019', '2020'), title: 'JEDI', text: { en: 'My first BCI: an EEG headset to steer a BB-8 droid by thought. Covered by M6.', fr: 'Ma première BCI : un casque EEG pour piloter un droïde BB-8 par la pensée. Reportage sur M6.' } },
+      { side: 'project', period: span('2019', '2020'), title: 'JEDI', slug: 'jedi', text: { en: 'My first BCI: an EEG headset to steer a BB-8 droid by thought. Covered by M6.', fr: 'Ma première BCI : un casque EEG pour piloter un droïde BB-8 par la pensée. Reportage sur M6.' } },
     ],
   },
   {
