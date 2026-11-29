@@ -1,0 +1,21 @@
+---
+import { links, ui, t, type Lang } from '../../data/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const items = [
+  { label: 'LinkedIn', href: links.linkedin },
+  { label: 'GitHub', href: links.github },
+  { label: 'X / Twitter', href: links.twitter },
+  { label: 'Google Scholar', href: links.scholar },
+  { label: lang === 'fr' ? 'Brevet US' : 'US Patent', href: links.patent },
+];
+---
+
+<footer class="border-t border-line">
+  <div class="mx-auto flex max-w-6xl flex-col gap-5 px-5 py-10 text-sm text-faint sm:px-8 md:flex-row md:items-center md:justify-between">
+    <span>© {new Date().getFullYear()} {t(ui.footer, lang)}</span>
+    <ul class="flex flex-wrap gap-x-6 gap-y-2">
+      {items.map((i) => <li><a href={i.href} target="_blank" rel="noopener me" class="transition hover:text-white">{i.label}</a></li>)}
+    </ul>
+  </div>
+</footer>

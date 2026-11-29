@@ -1,0 +1,114 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+  --color-ink: #05050a;
+  --color-ink-2: #0b0b14;
+  --color-fg: #ededf2;
+  --color-muted: #a1a1b3;
+  --color-faint: #6b6b80;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-violet: #8b5cf6;
+  --color-sky: #7dd3fc;
+  --color-pink: #f0abfc;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-ink);
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgb(139 92 246 / 0.45);
+  color: #fff;
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, var(--color-sky) 0%, var(--color-violet) 45%, var(--color-pink) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.kicker::before {
+  content: '';
+  width: 1.5rem;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-violet), transparent);
+}
+
+.section-title {
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+.section-title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.glass {
+  background: rgb(255 255 255 / 0.03);
+  border: 1px solid var(--color-line);
+  backdrop-filter: blur(12px);
+}
+
+.grain::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.starfield::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(1px 1px at 12% 22%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 68% 14%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 82% 62%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 32% 78%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 48% 40%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 22% 55%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 90% 30%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 58% 86%, #fff 50%, transparent 51%);
+}

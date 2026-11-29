@@ -1,0 +1,479 @@
+import type { ImageMetadata } from 'astro';
+import blinkingSky from '../assets/projects/blinking-sky.png';
+import blinkingSky2 from '../assets/projects/blinking-sky-2.png';
+import orphafold from '../assets/projects/orphafold.png';
+import orphafold2 from '../assets/projects/orphafold-2.png';
+import astronomists from '../assets/projects/astronomists.png';
+import astronomists2 from '../assets/projects/astronomists-2.png';
+
+export type Lang = 'en' | 'fr';
+type T = { en: string; fr: string };
+
+export const SITE = 'https://paulbarbaste.com';
+
+export const links = {
+  email: 'paulbarbaste@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/paulbarbaste',
+  github: 'https://github.com/Paulhb7',
+  twitter: 'https://twitter.com/pbarbaste',
+  scholar: 'https://scholar.google.com/citations?user=95WMM3cAAAAJ',
+  patent: 'https://patents.google.com/patent/US12554328B2/en',
+};
+
+export const ui = {
+  nav: {
+    about: { en: 'About', fr: 'À propos' },
+    work: { en: 'Experience', fr: 'Parcours' },
+    projects: { en: 'Projects', fr: 'Projets' },
+    awards: { en: 'Awards', fr: 'Prix' },
+    press: { en: 'Press', fr: 'Presse' },
+    research: { en: 'Research', fr: 'Recherche' },
+    contact: { en: 'Contact', fr: 'Contact' },
+  },
+  meta: {
+    title: {
+      en: 'Paul Barbaste · Forward Deployed Engineer · AI agents, BCI, space data',
+      fr: 'Paul Barbaste · Forward Deployed Engineer · Agents IA, BCI, données spatiales',
+    },
+    description: {
+      en: 'Paul Barbaste, Forward Deployed Engineer at H Company in Paris. Co-founder of Inclusive Brains (brain-computer interfaces, Paris 2024 Olympic torch relay). Projects on AI agents, neurotech and NASA data; hackathon awards from Google DeepMind, IBM, NASA and Hugging Face.',
+      fr: 'Paul Barbaste, Forward Deployed Engineer chez H Company à Paris. Cofondateur d’Inclusive Brains (interfaces cerveau-machine, relais de la flamme olympique Paris 2024). Projets sur les agents IA, les neurotechnologies et les données NASA ; prix Google DeepMind, IBM, NASA et Hugging Face.',
+    },
+  },
+  hero: {
+    eyebrow: { en: 'Forward Deployed Engineer · Paris', fr: 'Forward Deployed Engineer · Paris' },
+    lead: { en: 'I build', fr: 'Je construis des' },
+    rotating: {
+      en: ['AI agents for companies', 'brain-computer interfaces', 'tools for astronomers', 'rare-disease research tools'],
+      fr: ['agents IA pour les entreprises', 'interfaces cerveau-machine', 'outils pour astronomes', 'outils de recherche sur les maladies rares'],
+    },
+    intro: {
+      en: 'Implementation Strategist & Forward Deployed Engineer at H Company. Co-founder of Inclusive Brains, whose brain-computer interface carried the Paris 2024 Olympic flame. I teach neuroscience & AI at HEC Paris × École Polytechnique.',
+      fr: 'Implementation Strategist & Forward Deployed Engineer chez H Company. Cofondateur d’Inclusive Brains, dont l’interface cerveau-machine a porté la flamme olympique de Paris 2024. J’enseigne les neurosciences et l’IA à HEC Paris × École Polytechnique.',
+    },
+    ctaProjects: { en: 'See my projects', fr: 'Voir mes projets' },
+    ctaContact: { en: 'Get in touch', fr: 'Me contacter' },
+    cardTitle: { en: 'Forward Deployed Engineer', fr: 'Forward Deployed Engineer' },
+    cardStatus: { en: '@ H Company', fr: '@ H Company' },
+    cardContact: { en: 'Email me', fr: 'M’écrire' },
+  },
+  stats: [
+    { value: 35000, suffix: '', label: { en: 'developers in the Google DeepMind Gemini 3 hackathon — Top 10 winner', fr: 'développeurs au hackathon Google DeepMind Gemini 3 — lauréat Top 10' } },
+    { value: 105000, suffix: '', label: { en: 'NASA Space Apps participants — Global Nominee (top 1%)', fr: 'participants NASA Space Apps — Global Nominee (top 1 %)' } },
+    { value: 1, suffix: 'st', suffixFr: 're', label: { en: 'place out of ~5,000 developers at the IBM AI Agent Hackathon', fr: 'place sur ~5 000 développeurs au hackathon IBM AI Agents' } },
+    { value: 1, suffix: '', label: { en: 'US patent on generative-AI brain-computer interfaces', fr: 'brevet américain sur les interfaces cerveau-machine à IA générative' } },
+  ],
+  about: {
+    kicker: { en: 'About', fr: 'À propos' },
+    text: {
+      en: 'I’m an engineer based in Paris. At H Company I deploy computer-use agents for enterprise customers. Before that I led applied AI work at Wavestone, and I co-founded Inclusive Brains, where I built the brain-computer interface used at the Paris 2024 torch relay. Outside work I enter hackathons and build open-source tools on public science data.',
+      fr: 'Je suis ingénieur, à Paris. Chez H Company, je déploie des agents computer-use chez des clients grands comptes. Avant, j’ai dirigé des projets d’IA appliquée chez Wavestone, et j’ai cofondé Inclusive Brains, où j’ai construit l’interface cerveau-machine utilisée au relais de la flamme de Paris 2024. À côté, je participe à des hackathons et je publie des outils open source sur des données scientifiques publiques.',
+    },
+    pillars: [
+      {
+        title: { en: 'AI agents in production', fr: 'Agents IA en production' },
+        text: {
+          en: 'Computer-use and multi-agent systems, from scoping to deployment with customer teams.',
+          fr: 'Agents computer-use et systèmes multi-agents, du cadrage au déploiement avec les équipes métier.',
+        },
+      },
+      {
+        title: { en: 'Neurotechnology', fr: 'Neurotechnologies' },
+        text: {
+          en: 'Real-time EEG decoding, multimodal BCIs and a US patent on generative-AI neural interfaces.',
+          fr: 'Décodage EEG temps réel, BCI multimodales et un brevet US sur les interfaces neuronales à IA générative.',
+        },
+      },
+      {
+        title: { en: 'Science & space', fr: 'Science & espace' },
+        text: {
+          en: 'Open-source tools on NASA data: exoplanets, SPHEREx, brown dwarfs, and a WebGPU atlas of the Universe.',
+          fr: 'Outils ouverts sur les données NASA : exoplanètes, SPHEREx, naines brunes et un atlas WebGPU de l’Univers.',
+        },
+      },
+    ],
+  },
+  sections: {
+    work: {
+      kicker: { en: 'Experience', fr: 'Parcours' },
+      title: { en: 'From the lab to production.', fr: 'Du labo à la production.' },
+    },
+    projects: {
+      kicker: { en: 'Projects', fr: 'Projets' },
+      title: { en: 'Selected work.', fr: 'Projets choisis.' },
+      sub: {
+        en: 'Agent systems, neurotech and science tools. Most of them are open source.',
+        fr: 'Systèmes d’agents, neurotech et outils scientifiques, pour la plupart open source.',
+      },
+      more: { en: 'Read the story', fr: 'Lire l’histoire' },
+    },
+    awards: {
+      kicker: { en: 'Recognition', fr: 'Distinctions' },
+      title: { en: 'Awards & grants.', fr: 'Prix & bourses.' },
+    },
+    press: {
+      kicker: { en: 'Press', fr: 'Presse' },
+      title: { en: 'In the press.', fr: 'Dans la presse.' },
+    },
+    research: {
+      kicker: { en: 'Research', fr: 'Recherche' },
+      title: { en: 'Publications & patents.', fr: 'Publications & brevets.' },
+    },
+    contact: {
+      title: { en: 'Get in touch.', fr: 'Me contacter.' },
+      sub: {
+        en: 'For talks, research collaborations or a project, email is the fastest way to reach me.',
+        fr: 'Pour une conférence, une collaboration de recherche ou un projet, le plus simple est de m’écrire.',
+      },
+      email: { en: 'Email me', fr: 'M’écrire' },
+    },
+  },
+  project: {
+    back: { en: '← All projects', fr: '← Tous les projets' },
+    stack: { en: 'Stack', fr: 'Stack' },
+    links: { en: 'Links', fr: 'Liens' },
+    other: { en: 'More projects', fr: 'Autres projets' },
+    private: { en: 'Private repository — demo on request.', fr: 'Dépôt privé — démo sur demande.' },
+  },
+  footer: { en: 'Paul Barbaste · Paris, France', fr: 'Paul Barbaste · Paris, France' },
+};
+
+export type Experience = {
+  period: T;
+  org: string;
+  role: T;
+  text: T;
+  url?: string;
+};
+
+export const experience: Experience[] = [
+  {
+    period: { en: '2026 — Present', fr: '2026 — aujourd’hui' },
+    org: 'H Company',
+    url: 'https://www.hcompany.ai',
+    role: { en: 'Implementation Strategist · Forward Deployed Engineer', fr: 'Implementation Strategist · Forward Deployed Engineer' },
+    text: {
+      en: 'Turning H Company’s computer-use agents into working deployments for enterprise customers: scoping, architecture and security, hands-on building, and adoption once teams are live. Partner enablement on the Agent API.',
+      fr: 'Je transforme les agents computer-use de H Company en déploiements concrets chez des clients grands comptes : cadrage, architecture et sécurité, développement, puis accompagnement des équipes une fois en production. Onboarding des partenaires sur l’Agent API.',
+    },
+  },
+  {
+    period: { en: '2025 — 2026', fr: '2025 — 2026' },
+    org: 'Wavestone',
+    url: 'https://www.wavestone.com',
+    role: { en: 'Senior AI Applied Engineer (FDE) & AI Lab Tech Lead', fr: 'Senior AI Applied Engineer (FDE) & Tech Lead AI Lab' },
+    text: {
+      en: 'Designed and deployed agentic applications for energy and banking clients. Built the firm’s internal agentic platform and MCP server infrastructure, and co-authored the Agentic AI Playbook.',
+      fr: 'Conception et déploiement d’applications agentiques pour des clients de l’énergie et de la banque. Construction de la plateforme agentique interne et de l’infrastructure de serveurs MCP, coauteur de l’Agentic AI Playbook.',
+    },
+  },
+  {
+    period: { en: '2021 — Present', fr: '2021 — aujourd’hui' },
+    org: 'Inclusive Brains',
+    url: 'https://github.com/inclusive-brains',
+    role: { en: 'Co-founder & CTO → AI Researcher', fr: 'Cofondateur & CTO → Chercheur IA' },
+    text: {
+      en: 'Built Prometheus, a multimodal brain-computer interface combining real-time EEG classification with LLMs. It powered the exoskeleton at the Paris 2024 Olympic flame relay. Research collaboration with IBM on AI, quantum and neurotech.',
+      fr: 'Création de Prometheus, une interface cerveau-machine multimodale qui combine classification EEG temps réel et LLM. Elle pilotait l’exosquelette du relais de la flamme olympique Paris 2024. Collaboration de recherche avec IBM sur l’IA, le quantique et les neurotechnologies.',
+    },
+  },
+  {
+    period: { en: '2023 — Present', fr: '2023 — aujourd’hui' },
+    org: 'HEC Paris × École Polytechnique',
+    role: { en: 'Head of Track — Neuroscience & AI', fr: 'Responsable de parcours — Neurosciences & IA' },
+    text: {
+      en: 'Designing and running the neuroscience & AI curriculum for graduate students: course design, lecturer coordination and supervision.',
+      fr: 'Conception et pilotage du parcours neurosciences & IA pour les étudiants de master : maquette pédagogique, coordination des intervenants et encadrement.',
+    },
+  },
+];
+
+export type Project = {
+  slug: string;
+  name: string;
+  year: string;
+  badge: T;
+  tagline: T;
+  summary: T;
+  story: { en: string[]; fr: string[] };
+  highlights?: { en: string[]; fr: string[] };
+  stack: string[];
+  links: { label: string; href: string }[];
+  image?: ImageMetadata;
+  gallery?: ImageMetadata[];
+  accent: string;
+  featured?: boolean;
+  isPrivate?: boolean;
+};
+
+export const projects: Project[] = [
+  {
+    slug: 'blinking-sky',
+    name: 'Blinking Sky',
+    year: '2026',
+    badge: { en: 'NASA Space Apps 2026', fr: 'NASA Space Apps 2026' },
+    tagline: {
+      en: 'See how the SPHEREx sky changes, and look for cold brown dwarfs.',
+      fr: 'Voir comment le ciel de SPHEREx change, et chercher des naines brunes froides.',
+    },
+    summary: {
+      en: 'A public web tool that reads real NASA SPHEREx images in the browser and blinks them across dates and colours to reveal what moves, changes brightness, or hides in the methane band.',
+      fr: 'Un outil web public qui lit dans le navigateur les vraies images du télescope SPHEREx de la NASA et les fait clignoter entre dates et couleurs pour révéler ce qui bouge, change d’éclat ou se cache dans la bande du méthane.',
+    },
+    story: {
+      en: [
+        'Built for the NASA Space Apps Challenge 2026 (“Planet X and SPHEREx”). The browser finds every SPHEREx exposure covering a position, reads a small window of each from NASA’s public bucket and stacks them while you watch (about 170 exposures in a minute).',
+        'Blink across dates to see what moves; blink across colours (4 µm vs. the methane band) to see what an object is made of. A cold brown dwarf is bright in the first and almost gone in the second. The search surfaced twelve brown-dwarf candidates.',
+        'One map covers three scales: the Solar System with 7,083 asteroids and comets, the Milky Way with 15,739 dwarfs, and 43,463 galaxies. A community review queue lists 382 sources nobody had examined in SPHEREx.',
+      ],
+      fr: [
+        'Réalisé pour le NASA Space Apps Challenge 2026 (« Planet X and SPHEREx »). Le navigateur trouve toutes les poses SPHEREx qui couvrent une position, en lit une petite fenêtre depuis le bucket public de la NASA et les empile sous vos yeux (environ 170 poses en une minute).',
+        'Faire clignoter entre dates montre ce qui bouge ; entre couleurs (4 µm contre la bande du méthane), ce dont l’objet est fait. Une naine brune froide est brillante dans la première et presque invisible dans la seconde. La recherche a fait ressortir douze candidates.',
+        'Une seule carte couvre trois échelles : le Système solaire avec 7 083 astéroïdes et comètes, la Voie lactée avec 15 739 naines, et 43 463 galaxies. Une file de revue communautaire liste 382 sources jamais examinées dans SPHEREx.',
+      ],
+    },
+    highlights: {
+      en: ['12 brown-dwarf candidates', '1.6 M SPHEREx images indexed', 'Reads NASA data live in the browser'],
+      fr: ['12 candidates naines brunes', '1,6 M d’images SPHEREx indexées', 'Lit les données NASA en direct dans le navigateur'],
+    },
+    stack: ['TypeScript', 'Next.js', 'FITS in the browser', 'NASA SPHEREx', 'WISE'],
+    links: [
+      { label: 'Live demo', href: 'https://blinking-sky.vercel.app' },
+      { label: 'GitHub', href: 'https://github.com/Paulhb7/blinking-sky' },
+    ],
+    image: blinkingSky,
+    gallery: [blinkingSky2],
+    accent: '#7dd3fc',
+    featured: true,
+  },
+  {
+    slug: 'prometheus-bci',
+    name: 'Prometheus BCI',
+    year: '2024',
+    badge: { en: 'Paris 2024 Olympic flame', fr: 'Flamme olympique Paris 2024' },
+    tagline: {
+      en: 'The open-source brain-computer interface used at the Paris 2024 torch relay.',
+      fr: 'L’interface cerveau-machine open source utilisée au relais de la flamme de Paris 2024.',
+    },
+    summary: {
+      en: 'Multimodal BCI turning EEG, eye movements and facial expressions into commands. It let Nathalie Labrégère carry the Paris 2024 flame with an exoskeleton.',
+      fr: 'BCI multimodale qui transforme EEG, mouvements des yeux et expressions du visage en commandes. Elle a permis à Nathalie Labrégère de porter la flamme de Paris 2024 avec un exosquelette.',
+    },
+    story: {
+      en: [
+        'Prometheus is the adaptive neurotech platform I built as CTO of Inclusive Brains. It reads several signals at once (EEG, eye movements, facial expressions) and turns them into commands for a device, in real time.',
+        'At the Paris 2024 Olympic torch relay, Prometheus controlled the exoskeleton that let Nathalie Labrégère carry the flame using only facial expressions and brainwaves. The same platform enabled the first mind-written tweet and the first parliamentary amendment written by thought in France.',
+        'The work led to a US patent on hardware-agnostic multimodal BCIs powered by generative AI, and to a research collaboration with IBM on AI, quantum computing and neurotechnology.',
+      ],
+      fr: [
+        'Prometheus est la plateforme neurotech adaptative que j’ai construite comme CTO d’Inclusive Brains. Elle lit plusieurs signaux à la fois (EEG, mouvements des yeux, expressions du visage) et les transforme en temps réel en commandes pour un appareil.',
+        'Au relais de la flamme olympique de Paris 2024, Prometheus pilotait l’exosquelette qui a permis à Nathalie Labrégère de porter la flamme par ses seules expressions faciales et ses ondes cérébrales. La même plateforme a permis le premier tweet et le premier amendement parlementaire écrits par la pensée en France.',
+        'Ce travail a donné un brevet américain sur les BCI multimodales indépendantes du matériel, propulsées par l’IA générative, et une collaboration de recherche avec IBM sur l’IA, le calcul quantique et les neurotechnologies.',
+      ],
+    },
+    stack: ['Python', 'EEG', 'Riemannian geometry', 'Timeflux', 'LLMs', 'Real-time ML'],
+    links: [{ label: 'GitHub', href: 'https://github.com/inclusive-brains/prometheus-bci' }],
+    accent: '#ff7a59',
+    featured: true,
+  },
+  {
+    slug: 'orphafold',
+    name: 'OrphaFold',
+    year: '2026',
+    badge: { en: 'Google DeepMind — Top 10 winner', fr: 'Google DeepMind — lauréat Top 10' },
+    tagline: {
+      en: 'Four agents that look for drug-repurposing leads for rare diseases.',
+      fr: 'Quatre agents qui cherchent des pistes de repositionnement de médicaments pour les maladies rares.',
+    },
+    summary: {
+      en: 'Four Gemini agents combine Orphanet, PubMed, ClinVar and AlphaFold structures to surface drug-repurposing hypotheses for rare diseases. Top 10 among ~35,000 developers.',
+      fr: 'Quatre agents Gemini croisent Orphanet, PubMed, ClinVar et les structures AlphaFold pour proposer des pistes de repositionnement de médicaments. Top 10 sur ~35 000 développeurs.',
+    },
+    story: {
+      en: [
+        '300 million people live with a rare disease, and 95% of the 7,000+ conditions have no approved treatment. Knowledge exists, but it is scattered across databases nobody reads together.',
+        'OrphaFold orchestrates four agents that enrich a disease in real time from Orphanet, PubMed and ClinVar, then use AlphaFold protein structures to compare binding pockets and 3D folds, looking for existing drugs that might fit a rare protein.',
+        'It won a Top 10 place at the Google DeepMind Gemini 3 hackathon, among roughly 35,000 developers. It is a research prototype for geneticists, not a clinical tool.',
+      ],
+      fr: [
+        '300 millions de personnes vivent avec une maladie rare, et 95 % des plus de 7 000 pathologies n’ont aucun traitement approuvé. Le savoir existe, mais il est éparpillé dans des bases que personne ne lit ensemble.',
+        'OrphaFold orchestre quatre agents qui enrichissent une maladie en temps réel à partir d’Orphanet, PubMed et ClinVar, puis utilisent les structures de protéines AlphaFold pour comparer poches de liaison et repliements 3D, à la recherche de médicaments existants compatibles avec une protéine rare.',
+        'Le projet a été lauréat Top 10 du hackathon Google DeepMind Gemini 3, parmi environ 35 000 développeurs. C’est un prototype de recherche pour généticiens, pas un outil clinique.',
+      ],
+    },
+    stack: ['TypeScript', 'React', 'Gemini 3', 'AlphaFold DB', 'Orphanet', 'PubMed', 'ClinVar'],
+    links: [
+      { label: 'GitHub', href: 'https://github.com/Paulhb7/orphafold' },
+      { label: 'Devpost', href: 'https://devpost.com/software/orphafold' },
+      { label: 'Demo video', href: 'https://youtu.be/W7CqQGy8dt0' },
+    ],
+    image: orphafold,
+    gallery: [orphafold2],
+    accent: '#a78bfa',
+    featured: true,
+  },
+  {
+    slug: 'project-atlas',
+    name: 'Project Atlas',
+    year: '2026',
+    badge: { en: 'Personal project · WebGPU', fr: 'Projet perso · WebGPU' },
+    tagline: {
+      en: 'A browser atlas of the Universe, from a planet’s surface to the cosmic microwave background.',
+      fr: 'Un atlas de l’Univers dans le navigateur, de la surface d’une planète au fond diffus cosmologique.',
+    },
+    summary: {
+      en: 'A browser atlas of the Universe in Three.js WebGPU: eight connected scales, guided journeys, free flight, and planetary surfaces to explore on foot.',
+      fr: 'Un atlas de l’Univers dans le navigateur en Three.js WebGPU : huit échelles reliées, voyages guidés, vol libre et surfaces planétaires à explorer à pied.',
+    },
+    story: {
+      en: [
+        'Atlas tries to make the scale of the Universe intuitive by letting you travel through it. You start beside Earth, pull back to the Milky Way, then out to the cosmic web: eight connected views, from kilometres to billions of light-years.',
+        'Land on Mars and walk up to Curiosity in Gale crater on real HiRISE relief, follow a guided journey to TRAPPIST-1 or a black hole, or watch the night sky drift through time with measured stellar motions and precession.',
+        'Every view says what is measured, what is estimated and what is imagined. It ships with 867,265 stars, 6,417 confirmed exoplanets and 43,463 galaxies from public catalogs.',
+      ],
+      fr: [
+        'Atlas cherche à rendre l’échelle de l’Univers intuitive en le faisant parcourir. On part à côté de la Terre, on recule jusqu’à la Voie lactée, puis jusqu’à la toile cosmique : huit vues reliées, du kilomètre aux milliards d’années-lumière.',
+        'On peut se poser sur Mars et marcher jusqu’à Curiosity dans le cratère Gale sur un vrai relief HiRISE, suivre un voyage guidé vers TRAPPIST-1 ou un trou noir, ou regarder le ciel nocturne dériver dans le temps avec les mouvements stellaires mesurés et la précession.',
+        'Chaque vue dit ce qui est mesuré, estimé ou imaginé. L’atlas embarque 867 265 étoiles, 6 417 exoplanètes confirmées et 43 463 galaxies issues de catalogues publics.',
+      ],
+    },
+    highlights: {
+      en: ['867,265 stars', '6,417 exoplanets', '43,463 galaxies'],
+      fr: ['867 265 étoiles', '6 417 exoplanètes', '43 463 galaxies'],
+    },
+    stack: ['Next.js', 'React', 'Three.js WebGPU', 'AT-HYG', 'NASA Exoplanet Archive', 'HiRISE'],
+    links: [],
+    accent: '#f0abfc',
+    isPrivate: true,
+  },
+  {
+    slug: 'the-astronomists',
+    name: 'The Astronomists',
+    year: '2025',
+    badge: { en: 'NASA Global Nominee — top 1%', fr: 'NASA Global Nominee — top 1 %' },
+    tagline: {
+      en: 'Two AI agents that help classify exoplanet candidates.',
+      fr: 'Deux agents IA qui aident à classer des candidates exoplanètes.',
+    },
+    summary: {
+      en: 'Agents that combine ML models, NASA archives and the literature to classify exoplanet candidates from Kepler, K2 and TESS. Built in 48 hours.',
+      fr: 'Des agents qui combinent modèles de ML, archives NASA et littérature scientifique pour classer les candidates exoplanètes de Kepler, K2 et TESS. Construit en 48 heures.',
+    },
+    story: {
+      en: [
+        'Kepler, K2 and TESS produced huge datasets, but exoplanet identification is still slow and mostly manual, because each mission uses different formats, features and noise levels.',
+        'The Astronomists pairs two agents: “Grace Hopper” analyses new candidates with ML predictions and light-curve models, “Johannes Kepler” explores confirmed planets and cross-checks the NASA Exoplanet Archive and arXiv. NASA Eyes renders the systems in 3D.',
+        'Selected as a Global Nominee of the NASA Space Apps Challenge 2025 (top 1% of 105,000+ participants).',
+      ],
+      fr: [
+        'Kepler, K2 et TESS ont produit d’immenses jeux de données, mais l’identification d’exoplanètes reste lente et surtout manuelle, car chaque mission a ses formats, ses variables et son bruit.',
+        'The Astronomists associe deux agents : « Grace Hopper » analyse les nouvelles candidates avec des prédictions ML et des modèles de courbes de lumière, « Johannes Kepler » explore les planètes confirmées et recoupe la NASA Exoplanet Archive et arXiv. NASA Eyes affiche les systèmes en 3D.',
+        'Sélectionné Global Nominee du NASA Space Apps Challenge 2025 (top 1 % de plus de 105 000 participants).',
+      ],
+    },
+    stack: ['Python', 'TypeScript', 'Scikit-learn', 'CNN light curves', 'NASA APIs', 'AI agents'],
+    links: [
+      { label: 'GitHub', href: 'https://github.com/Paulhb7/the-astronomists-nasa-space-app-challenge-2025' },
+      { label: 'Demo video', href: 'https://www.youtube.com/watch?v=imL7TtxZxIg' },
+    ],
+    image: astronomists,
+    gallery: [astronomists2],
+    accent: '#60a5fa',
+  },
+  {
+    slug: 'climate-ai-hive',
+    name: 'Climate AI Hive',
+    year: '2025',
+    badge: { en: 'IBM — 1st place', fr: 'IBM — 1re place' },
+    tagline: {
+      en: 'Climate adaptation plans for cities, written by three agents.',
+      fr: 'Des plans d’adaptation climatique pour les villes, rédigés par trois agents.',
+    },
+    summary: {
+      en: 'Three BeeAI agents on IBM watsonx turn UN SDG 11 data and IPCC science into city-specific climate action plans in minutes. 1st place among ~5,000 developers.',
+      fr: 'Trois agents BeeAI sur IBM watsonx transforment les données ODD 11 de l’ONU et la science du GIEC en plans d’action climat par ville, en quelques minutes. 1re place sur ~5 000 développeurs.',
+    },
+    story: {
+      en: [
+        'Cities need to adapt to climate change with limited resources, but climate data is fragmented and assessments take months. Thousands of proven solutions stay invisible, and funding is lost for lack of SDG alignment.',
+        'Climate AI Hive runs three specialised agents on IBM watsonx with Granite models and the BeeAI framework. Together they produce a city-specific resilience report with projections, recommendations and SDG 11 compliance metrics.',
+        'Winner of the IBM TechXchange 2025 AI Agent Hackathon, among about 5,000 developers.',
+      ],
+      fr: [
+        'Les villes doivent s’adapter au changement climatique avec peu de moyens, mais les données climat sont éparpillées et les diagnostics prennent des mois. Des milliers de solutions éprouvées restent invisibles, et des financements sont perdus faute d’alignement avec les ODD.',
+        'Climate AI Hive fait tourner trois agents spécialisés sur IBM watsonx avec les modèles Granite et le framework BeeAI. Ensemble, ils produisent un rapport de résilience propre à chaque ville, avec projections, recommandations et indicateurs ODD 11.',
+        'Vainqueur du hackathon IBM TechXchange 2025 AI Agents, parmi environ 5 000 développeurs.',
+      ],
+    },
+    stack: ['Python', 'IBM watsonx', 'Granite', 'BeeAI', 'Multi-agent'],
+    links: [{ label: 'GitHub', href: 'https://github.com/Paulhb7/climate-ai-hive-sdg11' }],
+    accent: '#4ade80',
+  },
+  {
+    slug: 'sentinel-one',
+    name: 'Sentinel One',
+    year: '2025',
+    badge: { en: 'Hugging Face — 2nd place', fr: 'Hugging Face — 2e place' },
+    tagline: {
+      en: 'An agentic security platform built on MCP.',
+      fr: 'Une plateforme de sécurité agentique construite sur MCP.',
+    },
+    summary: {
+      en: 'Agents and MCP servers that help security teams investigate and respond. Silver medal at the Hugging Face MCP & Agents hackathon; live on Hugging Face Spaces.',
+      fr: 'Des agents et des serveurs MCP qui aident les équipes sécurité à enquêter et à réagir. Médaille d’argent au hackathon Hugging Face MCP & Agents ; en ligne sur Hugging Face Spaces.',
+    },
+    story: {
+      en: [
+        'Sentinel One explores what an agentic security assistant looks like when every capability is exposed as an MCP server: agents call tools to gather context, investigate and propose responses.',
+        'Built with the Wavestone agentic AI team, it won 2nd place at the Hugging Face MCP & Agents hackathon among thousands of teams worldwide.',
+      ],
+      fr: [
+        'Sentinel One explore ce que devient un assistant de sécurité agentique quand chaque capacité est exposée sous forme de serveur MCP : les agents appellent des outils pour réunir le contexte, enquêter et proposer des réponses.',
+        'Construit avec l’équipe IA agentique de Wavestone, il a obtenu la 2e place du hackathon Hugging Face MCP & Agents parmi des milliers d’équipes.',
+      ],
+    },
+    stack: ['Python', 'MCP', 'Gradio', 'AI agents'],
+    links: [{ label: 'Hugging Face Space', href: 'https://huggingface.co/spaces/Wavestone-AgenticAI-Team/Sentinel_One' }],
+    accent: '#fbbf24',
+  },
+];
+
+export type Award = { rank: T; year: string; title: string; org: string; text: T; group: 'code' | 'grant'; href?: string };
+
+export const awards: Award[] = [
+  { group: 'code', rank: { en: 'Top 10 winner', fr: 'Lauréat Top 10' }, year: '2026', title: 'Gemini 3 Hackathon', org: 'Google DeepMind', text: { en: 'Among ~35,000 developers with OrphaFold, a multi-agent catalyst for orphan diseases.', fr: 'Parmi ~35 000 développeurs avec OrphaFold, un catalyseur multi-agents pour les maladies orphelines.' } },
+  { group: 'code', rank: { en: '1st place', fr: '1re place' }, year: '2025', title: 'TechXchange AI Agent Hackathon', org: 'IBM', text: { en: 'Among ~5,000 developers with Climate AI Hive, a multi-agent platform for sustainable cities.', fr: 'Parmi ~5 000 développeurs avec Climate AI Hive, une plateforme multi-agents pour les villes durables.' } },
+  { group: 'code', rank: { en: '2nd place', fr: '2e place' }, year: '2025', title: 'MCP & Agents Hackathon', org: 'Hugging Face', text: { en: 'Silver medal with Sentinel One, an enterprise agentic security platform.', fr: 'Médaille d’argent avec Sentinel One, une plateforme de sécurité agentique.' } },
+  { group: 'code', rank: { en: 'Global Nominee', fr: 'Global Nominee' }, year: '2025', title: 'Space Apps Challenge', org: 'NASA', text: { en: 'Top 1% of 105,000+ participants with The Astronomists.', fr: 'Top 1 % de plus de 105 000 participants avec The Astronomists.' } },
+  { group: 'code', rank: { en: 'Finalist', fr: 'Finaliste' }, year: '2025', title: 'Call for Code', org: 'United Nations · IBM', text: { en: 'Finalist among 50,000+ participants with an AI climate agent.', fr: 'Finaliste parmi plus de 50 000 participants avec un agent IA pour le climat.' } },
+  { group: 'grant', rank: { en: 'Laureate', fr: 'Lauréat' }, year: '2026', title: 'Les 40 qui (re)créent du lien', org: 'Institut Choiseul', href: 'https://www.choiseul.info/palmares/les-40-qui-recreent-du-lien-2026/', text: { en: 'One of 40 under-40s strengthening social ties across France, for building accessibility through open source and agentic AI.', fr: 'Parmi les 40 moins de 40 ans qui renforcent le lien en France, pour l’accessibilité par l’open source et l’IA agentique.' } },
+  { group: 'grant', rank: { en: 'Top 100', fr: 'Top 100' }, year: '2024', title: 'French Inventors — AI', org: 'Le Point', text: { en: 'Listed among France’s top 100 inventors in AI for the Inclusive Brains BCIs.', fr: 'Classé parmi les 100 inventeurs français de l’IA pour les BCI d’Inclusive Brains.' } },
+  { group: 'grant', rank: { en: 'Laureate', fr: 'Lauréat' }, year: '2023', title: 'X-GRANT High Impact & X-IMPACT Tech', org: 'Fondation Polytechnique', text: { en: 'Research grant for Inclusive Brains’ BCI platform for disability inclusion.', fr: 'Bourse de recherche pour la plateforme BCI d’Inclusive Brains au service du handicap.' } },
+  { group: 'grant', rank: { en: 'Laureate', fr: 'Lauréat' }, year: '2022', title: 'Prix Coup de Pouce', org: 'HEC · Fondation Le Roch', text: { en: 'HEC Paris entrepreneurship prize for the early stage of Inclusive Brains.', fr: 'Prix entrepreneuriat HEC Paris pour les débuts d’Inclusive Brains.' } },
+];
+
+export type Press = { outlet: string; date: string; title: string; href: string };
+
+export const press: Press[] = [
+  { outlet: 'Choiseul Magazine', date: '2026', title: '« La recherche en neurotechnologies a largement fonctionné en archipel »', href: 'https://www.choiseul-magazine.fr/2026/10/06/paul-barbaste-inclusive-brains-la-recherche-en-neurotechnologies-a-largement-fonctionne-en-archipel/' },
+  { outlet: 'IBM Newsroom', date: '2025', title: 'IBM × Inclusive Brains — AI, quantum and neurotech for brain-machine interfaces', href: 'https://newsroom.ibm.com/2025-06-03-ibm-and-inclusive-brains-bring-together-ai,-quantum-and-neurotechnologies-to-improve-the-understanding-of-brain-machine-interfaces' },
+  { outlet: 'The National', date: '2025', title: 'IBM and Inclusive Brains team up to develop mind-controlled computing', href: 'https://www.thenationalnews.com/business/2025/06/03/ibm-and-inclusive-brains-team-up-to-develop-mind-controlled-computing/' },
+  { outlet: 'Wavestone Insights', date: '2025', title: 'Agentic AI Playbook — understanding the AI agent revolution', href: 'https://www.wavestone.com/en/insight/agentic-ai-playbook/' },
+  { outlet: 'HEC Stories', date: '2024', title: 'Paul Barbaste — deep into neuro science-fiction', href: 'https://hecstories.fr/en/paul-barbaste-m-21-en-pleine-neuro-science-fiction/' },
+  { outlet: 'Allianz Trade', date: '2024', title: 'Prometheus — a mind-controlled keyboard for workplace inclusion', href: 'https://www.allianz-trade.com/en_global/news-insights/news/mind-controlled-keyboard.html' },
+  { outlet: 'Université de Strasbourg', date: '2024', title: 'Paul Barbaste — la force de l’IA est avec lui', href: 'https://www.unistra.fr/actualites-unistra/vie-des-campus/paul-barbaste-la-force-de-lia-est-avec-lui' },
+  { outlet: 'Fondation Le Roch', date: '2023', title: 'Portrait d’entrepreneur — Paul Barbaste', href: 'https://fondationleroch-lesmousquetaires.org/portraits-entrepreneurs/paul-barbaste/' },
+];
+
+export type Publication = { year: string; kind: T; title: string; venue: string; href?: string };
+
+export const publications: Publication[] = [
+  { year: '2026', kind: { en: 'Journal', fr: 'Revue' }, title: 'Improving consciousness assessment through neuroadaptive artificial intelligence and quantum-enhanced brain-computer interfaces', venue: 'Clinical Neurology and Neurosurgery' },
+  { year: '2026', kind: { en: 'Preprint', fr: 'Preprint' }, title: 'Inside coding agents: a comprehensive review of SWE agentic systems', venue: 'Preprint' },
+  { year: '2025', kind: { en: 'Patent', fr: 'Brevet' }, title: 'Hardware-agnostic multimodal brain-computer interface powered by a generative artificial intelligence neural foundation model and cognitive AI agents', venue: 'US12554328B2 · USPTO', href: 'https://patents.google.com/patent/US12554328B2/en' },
+  { year: '2025', kind: { en: 'Preprint', fr: 'Preprint' }, title: 'Rethinking generalized BCIs: benchmarking 340,000+ unique algorithmic configurations for EEG mental command decoding', venue: 'arXiv' },
+];
+
+export const t = (v: T, lang: Lang) => v[lang];
+export const homePath = (lang: Lang) => (lang === 'fr' ? '/fr/' : '/');
+export const projectPath = (slug: string, lang: Lang) => (lang === 'fr' ? `/fr/projects/${slug}/` : `/projects/${slug}/`);

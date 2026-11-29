@@ -1,0 +1,46 @@
+---
+interface Props { delay?: number; class?: string }
+const { delay = 0, class: className = '' } = Astro.props;
+---
+
+<div class:list={['reveal', className]} style={`--reveal-delay:${delay}ms`}><slot /></div>
+
+<style is:global>
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(6px);
+    transition:
+      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay),
+      filter 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay);
+  }
+  .js .reveal.is-in {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js .reveal {
+      opacity: 1;
+      transform: none;
+      filter: none;
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
+        }
+      }
+    },
+    { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+  );
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+</script>

@@ -1,0 +1,128 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Reveal from './Reveal.astro';
+import SpotlightCard from './rb/SpotlightCard';
+import ShinyText from './rb/ShinyText';
+import { SITE, ui, projects, t, projectPath, homePath, type Lang, type Project } from '../data/content';
+
+interface Props { lang: Lang; project: Project }
+const { lang, project: p } = Astro.props;
+const path = projectPath(p.slug, lang);
+const altPath = projectPath(p.slug, lang === 'fr' ? 'en' : 'fr');
+const others = projects.filter((x) => x.slug !== p.slug).slice(0, 3);
+const og = p.image ? (await getImage({ src: p.image, width: 1200, height: 630, fit: 'cover', format: 'png' })).src : undefined;
+const title = `${p.name} — ${t(p.badge, lang)} | Paul Barbaste`;
+const linkLabel = (l: string) =>
+  lang === 'fr' ? ({ 'Live demo': 'Démo en ligne', 'Demo video': 'Vidéo de démo' } as Record<string, string>)[l] ?? l : l;
+
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: p.name,
+    headline: t(p.tagline, lang),
+    description: t(p.summary, lang),
+    url: new URL(path, SITE).href,
+    dateCreated: p.year,
+    inLanguage: lang,
+    keywords: p.stack.join(', '),
+    author: { '@type': 'Person', '@id': `${SITE}/#person`, name: 'Paul Barbaste', url: SITE },
+    ...(og ? { image: new URL(og, SITE).href } : {}),
+    ...(p.links.length ? { sameAs: p.links.map((l) => l.href) } : {}),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Paul Barbaste', item: new URL(homePath(lang), SITE).href },
+      { '@type': 'ListItem', position: 2, name: ui.nav.projects[lang], item: new URL(`${homePath(lang)}#projects`, SITE).href },
+      { '@type': 'ListItem', position: 3, name: p.name, item: new URL(path, SITE).href },
+    ],
+  },
+];
+---
+
+<Base lang={lang} title={title} description={t(p.summary, lang)} path={path} altPath={altPath} image={og} jsonLd={ld} type="article">
+  <article>
+    <header class="relative isolate overflow-hidden pt-36 pb-16">
+      <div class="absolute inset-0 -z-10" style={`background: radial-gradient(70% 60% at 15% 0%, ${p.accent}33 0%, transparent 60%), radial-gradient(60% 60% at 100% 20%, #8b5cf622 0%, transparent 60%);`} />
+      <div class="mx-auto max-w-5xl px-5 sm:px-8">
+        <a href={`${homePath(lang)}#projects`} class="font-mono text-xs uppercase tracking-widest text-muted transition hover:text-white">{t(ui.project.back, lang)}</a>
+        <div class="mt-10 flex flex-wrap items-center gap-3">
+          <span class="rounded-full border border-white/15 bg-white/5 px-3 py-1 font-mono text-[11px] uppercase tracking-wider">
+            <span class="mr-1.5 inline-block h-1.5 w-1.5 rounded-full align-middle" style={`background:${p.accent}`} />
+            {t(p.badge, lang)}
+          </span>
+          <span class="font-mono text-xs text-faint">{p.year}</span>
+        </div>
+        <h1 class="mt-6 text-[clamp(3rem,9vw,6.5rem)] font-semibold leading-[0.92] tracking-[-0.05em]">{p.name}</h1>
+        <p class="mt-6 max-w-3xl text-[clamp(1.25rem,2.6vw,1.9rem)] leading-snug tracking-tight text-white/85">
+          <ShinyText client:load text={t(p.tagline, lang)} color="#d4d4de" shineColor="#ffffff" speed={4} />
+        </p>
+        {p.links.length > 0 && (
+          <div class="mt-9 flex flex-wrap gap-3">
+            {p.links.map((l, i) => (
+              <a href={l.href} target="_blank" rel="noopener" class:list={['inline-flex items-center rounded-full px-5 py-2.5 text-sm font-medium transition', i === 0 ? 'bg-white text-black hover:bg-violet-200' : 'border border-white/15 text-white/80 hover:border-white/30 hover:text-white']}>
+                {linkLabel(l.label)} ↗
+              </a>
+            ))}
+          </div>
+        )}
+        {p.isPrivate && <p class="mt-8 font-mono text-xs text-faint">{t(ui.project.private, lang)}</p>}
+      </div>
+    </header>
+
+    {p.image && (
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <Reveal>
+          <Image src={p.image} alt={`${p.name} — screenshot`} widths={[800, 1400, 1920]} sizes="(min-width: 1200px) 1150px, 100vw" class="w-full rounded-3xl border border-line shadow-[0_40px_120px_-40px_rgba(139,92,246,0.45)]" loading="eager" />
+        </Reveal>
+      </div>
+    )}
+
+    <div class="mx-auto grid max-w-5xl gap-14 px-5 pt-20 sm:px-8 lg:grid-cols-[1fr_240px]">
+      <div class="space-y-6 text-lg leading-relaxed text-white/80">
+        {p.story[lang].map((para) => <Reveal><p>{para}</p></Reveal>)}
+        {p.highlights && (
+          <Reveal>
+            <ul class="grid gap-3 pt-6 sm:grid-cols-3">
+              {p.highlights[lang].map((h) => (
+                <li class="glass rounded-2xl p-5 text-base font-medium text-white">{h}</li>
+              ))}
+            </ul>
+          </Reveal>
+        )}
+      </div>
+      <aside>
+        <h2 class="font-mono text-xs uppercase tracking-widest text-faint">{t(ui.project.stack, lang)}</h2>
+        <ul class="mt-4 flex flex-wrap gap-2 lg:flex-col lg:items-start">
+          {p.stack.map((s) => <li class="rounded-full border border-line px-3 py-1 font-mono text-xs text-muted">{s}</li>)}
+        </ul>
+      </aside>
+    </div>
+
+    {p.gallery && (
+      <div class="mx-auto max-w-6xl px-5 pt-16 sm:px-8">
+        {p.gallery.map((img) => (
+          <Reveal><Image src={img} alt={`${p.name} — ${lang === 'fr' ? 'autre vue' : 'another view'}`} widths={[800, 1400]} sizes="(min-width: 1200px) 1150px, 100vw" class="w-full rounded-3xl border border-line" /></Reveal>
+        ))}
+      </div>
+    )}
+  </article>
+
+  <section class="mx-auto max-w-6xl px-5 py-32 sm:px-8">
+    <span class="kicker">{t(ui.project.other, lang)}</span>
+    <div class="mt-8 grid gap-4 md:grid-cols-3">
+      {others.map((o) => (
+        <a href={projectPath(o.slug, lang)} class="group block">
+          <SpotlightCard client:visible spotlightColor={`${o.accent}44`} className="h-full rounded-3xl border border-line bg-white/[0.02] p-6 transition-colors group-hover:border-white/15">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-faint">{t(o.badge, lang)}</div>
+            <h3 class="mt-6 text-xl font-semibold tracking-tight">{o.name}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{t(o.tagline, lang)}</p>
+          </SpotlightCard>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>
