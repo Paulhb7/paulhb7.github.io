@@ -36,12 +36,12 @@ export const ui = {
   },
   meta: {
     title: {
-      en: 'Paul Barbaste · Forward Deployed Engineer · AI agents, BCI, space data',
-      fr: 'Paul Barbaste · Forward Deployed Engineer · Agents IA, BCI, données spatiales',
+      en: 'Paul Barbaste · Senior AI Applied Engineer (FDE & research) & Computer Scientist',
+      fr: 'Paul Barbaste · Senior AI Applied Engineer (FDE & research) & Computer Scientist',
     },
     description: {
-      en: 'Paul Barbaste works on applied AI in production and applied research. Forward Deployed Engineer at H Company, co-founder of Inclusive Brains (brain-computer interfaces, Paris 2024 torch relay), US patent holder, hackathon awards from Google DeepMind, IBM, NASA and Hugging Face.',
-      fr: 'Paul Barbaste travaille entre l’IA appliquée en production et la recherche appliquée. Forward Deployed Engineer chez H Company, cofondateur d’Inclusive Brains (interfaces cerveau-machine, relais de la flamme Paris 2024), titulaire d’un brevet américain, primé par Google DeepMind, IBM, NASA et Hugging Face.',
+      en: 'Paul Barbaste, Senior AI Applied Engineer (FDE & research) & Computer Scientist at H Company, works on applied AI in production and applied research. Also co-founder of Inclusive Brains (brain-computer interfaces, Paris 2024 torch relay), US patent holder, hackathon awards from Google DeepMind, IBM, NASA and Hugging Face.',
+      fr: 'Paul Barbaste, Senior AI Applied Engineer (FDE & research) & Computer Scientist chez H Company, travaille entre l’IA appliquée en production et la recherche appliquée. Également cofondateur d’Inclusive Brains (interfaces cerveau-machine, relais de la flamme Paris 2024), titulaire d’un brevet américain, primé par Google DeepMind, IBM, NASA et Hugging Face.',
     },
   },
   hero: {
@@ -52,12 +52,12 @@ export const ui = {
       fr: ['agents IA pour les entreprises', 'interfaces cerveau-machine', 'outils pour astronomes', 'outils de recherche sur les maladies rares'],
     },
     intro: {
-      en: 'Implementation Strategist & Forward Deployed Engineer at H Company. Co-founder of Inclusive Brains, whose brain-computer interface carried the Paris 2024 Olympic flame. I teach neuroscience & AI at HEC Paris × École Polytechnique.',
-      fr: 'Implementation Strategist & Forward Deployed Engineer chez H Company. Cofondateur d’Inclusive Brains, dont l’interface cerveau-machine a porté la flamme olympique de Paris 2024. J’enseigne les neurosciences et l’IA à HEC Paris × École Polytechnique.',
+      en: 'Senior AI Applied Engineer (FDE & research) & Computer Scientist at H Company. Co-founder of Inclusive Brains, whose brain-computer interface carried the Paris 2024 Olympic flame. I teach neuroscience & AI at HEC Paris × École Polytechnique.',
+      fr: 'Senior AI Applied Engineer (FDE & research) & Computer Scientist chez H Company. Cofondateur d’Inclusive Brains, dont l’interface cerveau-machine a porté la flamme olympique de Paris 2024. J’enseigne les neurosciences et l’IA à HEC Paris × École Polytechnique.',
     },
     ctaProjects: { en: 'See my projects', fr: 'Voir mes projets' },
     ctaContact: { en: 'Get in touch', fr: 'Me contacter' },
-    cardTitle: { en: 'Forward Deployed Engineer', fr: 'Forward Deployed Engineer' },
+    cardTitle: { en: 'Senior AI Applied Engineer (FDE & research) & Computer Scientist', fr: 'Senior AI Applied Engineer (FDE & research) & Computer Scientist' },
     cardStatus: { en: '@ H Company', fr: '@ H Company' },
     cardContact: { en: 'Email me', fr: 'M’écrire' },
     awardsLabel: { en: 'Awarded by', fr: 'Primé par' },
@@ -178,7 +178,7 @@ export const experience: Experience[] = [
     period: { en: '2026 — Present', fr: '2026 — aujourd’hui' },
     org: 'H Company',
     url: 'https://www.hcompany.ai',
-    role: { en: 'Implementation Strategist · Forward Deployed Engineer', fr: 'Implementation Strategist · Forward Deployed Engineer' },
+    role: { en: 'Senior AI Applied Engineer (FDE & research) & Computer Scientist', fr: 'Senior AI Applied Engineer (FDE & research) & Computer Scientist' },
     text: {
       en: 'Turning H Company’s computer-use agents into working deployments for enterprise customers: scoping, architecture and security, hands-on building, and adoption once teams are live. Partner enablement on the Agent API.',
       fr: 'Je transforme les agents computer-use de H Company en déploiements concrets chez des clients grands comptes : cadrage, architecture et sécurité, développement, puis accompagnement des équipes une fois en production. Onboarding des partenaires sur l’Agent API.',
@@ -752,7 +752,7 @@ export const timeline: TimelineYear[] = [
   {
     year: '2026',
     items: [
-      { side: 'pro', period: span('2026'), title: 'H Company', role: { en: 'Implementation Strategist · FDE', fr: 'Implementation Strategist · FDE' }, text: { en: 'Deploying computer-use agents for enterprise customers.', fr: 'Déploiement d’agents computer-use chez des clients grands comptes.' } },
+      { side: 'pro', period: span('2026'), title: 'H Company', role: { en: 'Senior AI Applied Engineer (FDE & research) & Computer Scientist', fr: 'Senior AI Applied Engineer (FDE & research) & Computer Scientist' }, text: { en: 'Deploying computer-use agents for enterprise customers.', fr: 'Déploiement d’agents computer-use chez des clients grands comptes.' } },
       { side: 'project', context: 'H Company', period: one('2026'), title: 'H.Astronomist', slug: 'h-astronomist', text: { en: 'Holo agents searching telescope data for planets and hidden galaxies. Winner of H’s internal hackathon.', fr: 'Des agents Holo qui cherchent planètes et galaxies cachées dans les données de télescopes. Vainqueur du hackathon interne de H.' } },
       { side: 'project', context: 'H Company', period: one('2026'), title: 'Blinking Sky', slug: 'blinking-sky', text: { en: 'NASA SPHEREx images in the browser, for NASA Space Apps 2026.', fr: 'Les images SPHEREx de la NASA dans le navigateur, pour NASA Space Apps 2026.' } },
       { side: 'project', context: 'H Company', period: one('2026'), title: 'Project Atlas', slug: 'project-atlas', text: { en: 'A WebGPU atlas of the Universe.', fr: 'Un atlas WebGPU de l’Univers.' } },
