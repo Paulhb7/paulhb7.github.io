@@ -1,4 +1,8 @@
+# Humans and AI agents are welcome.
 User-agent: *
 Allow: /
+
+# A plain-text summary for language models: https://paulbarbaste.com/llms.txt
+# Full text: https://paulbarbaste.com/llms-full.txt
 
 Sitemap: https://paulbarbaste.com/sitemap-index.xml

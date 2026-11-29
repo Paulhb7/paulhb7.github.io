@@ -48,7 +48,8 @@ const personLd = {
     'Brain-computer interfaces', 'EEG', 'Neurotechnology', 'Generative AI', 'Astronomy data',
   ],
   award: awards.map((a) => `${a.title} — ${a.org} (${a.year})`),
-  sameAs: [links.linkedin, links.github, links.twitter, links.scholar, links.alphaxiv, links.patent, 'https://www.choiseul.info/biographie/barbaste-paul/'],
+  sameAs: [links.linkedin, links.github, links.twitter, links.scholar, links.alphaxiv, links.wavestone, links.choiseul, links.patent],
+  subjectOf: press.map((a) => ({ '@type': 'Article', headline: a.title, url: a.href, publisher: { '@type': 'Organization', name: a.outlet } })),
 };
 const siteLd = {
   '@context': 'https://schema.org',

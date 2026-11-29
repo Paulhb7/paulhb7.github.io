@@ -19,6 +19,9 @@ export const links = {
   scholar: 'https://scholar.google.com/citations?user=95WMM3cAAAAJ',
   alphaxiv: 'https://www.alphaxiv.org/@paul-barbaste',
   patent: 'https://patents.google.com/patent/US12554328B2/en',
+  wavestone: 'https://www.wavestone.com/en/people/paul-barbaste/',
+  choiseul: 'https://www.choiseul.info/biographie/barbaste-paul/',
+  inclusiveBrains: 'https://github.com/inclusive-brains',
 };
 
 export const ui = {
