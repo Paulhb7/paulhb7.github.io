@@ -6,7 +6,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const labels = {
   pro: lang === 'fr' ? 'Expériences' : 'Work',
-  project: lang === 'fr' ? 'Projets perso' : 'Side projects',
+  project: lang === 'fr' ? 'Projets' : 'Projects',
 };
 const hrefOf = (i: TimelineItem) => (i.slug ? projectPath(i.slug, lang) : i.href);
 ---
@@ -64,8 +64,9 @@ const hrefOf = (i: TimelineItem) => (i.slug ? projectPath(i.slug, lang) : i.href
                     rel={external ? 'noopener' : undefined}
                     class:list={['group block rounded-2xl border border-fuchsia-300/15 bg-fuchsia-300/[0.03] p-5', href && 'transition hover:border-fuchsia-300/40 hover:bg-fuchsia-300/[0.06]']}
                   >
-                    <div class="font-mono text-[11px] uppercase tracking-wider text-fuchsia-300/80">
-                      <span class="md:hidden">{labels.project} · </span>{t(i.period, lang)}
+                    <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-fuchsia-300/80">
+                      <span><span class="md:hidden">{labels.project} · </span>{t(i.period, lang)}</span>
+                      {i.context && <span class="rounded-full border border-sky-300/25 bg-sky-300/10 px-2 py-0.5 normal-case tracking-normal text-sky-200">{lang === 'fr' ? 'chez' : 'at'} {i.context}</span>}
                     </div>
                     <h3 class="mt-2 text-lg font-semibold tracking-tight">
                       {i.title}

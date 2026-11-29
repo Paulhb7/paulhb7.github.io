@@ -59,7 +59,7 @@ export const ui = {
     cardContact: { en: 'Email me', fr: 'M’écrire' },
   },
   stats: {
-    hackathons: { en: 'hackathon awards: Google DeepMind, IBM, Hugging Face, NASA, United Nations', fr: 'hackathons primés : Google DeepMind, IBM, Hugging Face, NASA, ONU' },
+    hackathons: { en: 'hackathon awards: H Company, Google DeepMind, IBM, Hugging Face, NASA, United Nations', fr: 'hackathons primés : H Company, Google DeepMind, IBM, Hugging Face, NASA, ONU' },
     prizes: { en: 'prizes & grants: Institut Choiseul, Le Point, Bpifrance, Polytechnique, HEC', fr: 'prix & bourses : Institut Choiseul, Le Point, Bpifrance, Polytechnique, HEC' },
     patents: { en: 'US patent on generative-AI brain-computer interfaces', fr: 'brevet américain sur les interfaces cerveau-machine à IA générative' },
     papers: { en: 'scientific papers on brain-computer interfaces and coding agents', fr: 'articles scientifiques sur les interfaces cerveau-machine et les agents de code' },
@@ -140,7 +140,7 @@ export const ui = {
     stack: { en: 'Stack', fr: 'Stack' },
     links: { en: 'Links', fr: 'Liens' },
     other: { en: 'More projects', fr: 'Autres projets' },
-    private: { en: 'Private repository — demo on request.', fr: 'Dépôt privé — démo sur demande.' },
+    private: { en: 'Not public yet.', fr: 'Pas encore public.' },
   },
   footer: { en: 'Paul Barbaste · Paris, France', fr: 'Paul Barbaste · Paris, France' },
 };
@@ -211,11 +211,13 @@ export type Project = {
   accent: string;
   featured?: boolean;
   isPrivate?: boolean;
+  context?: 'H Company' | 'Wavestone';
 };
 
 export const projects: Project[] = [
   {
     slug: 'blinking-sky',
+    context: 'H Company',
     name: 'Blinking Sky',
     year: '2026',
     badge: { en: 'NASA Space Apps 2026', fr: 'NASA Space Apps 2026' },
@@ -254,6 +256,37 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    slug: 'h-astronomist',
+    context: 'H Company',
+    name: 'H.Astronomist',
+    year: '2026',
+    badge: { en: 'Winner, H Company internal hackathon', fr: 'Vainqueur du hackathon interne H Company' },
+    tagline: {
+      en: 'A thousand Holo agents searching public telescope data for new planets and hidden galaxies.',
+      fr: 'Mille agents Holo qui cherchent de nouvelles planètes et des galaxies cachées dans des données de télescopes publiques.',
+    },
+    summary: {
+      en: 'An astronomer’s method, done carefully by hand on one star and one galaxy, then handed to a thousand Holo agents to repeat across the sky. Winner of H Company’s internal hackathon. Blog post coming soon.',
+      fr: 'Une méthode d’astronome, appliquée à la main sur une étoile et une galaxie, puis confiée à mille agents Holo pour la répéter sur tout le ciel. Vainqueur du hackathon interne de H Company. Article de blog à venir.',
+    },
+    story: {
+      en: [
+        'Forward deployed engineers learn a task next to an expert, by hand, then scale it with agents. H.Astronomist applies that to the night sky: first find one planet candidate and one hidden galaxy by hand in public telescope data, then write the method down and give it to a thousand Holo agents.',
+        'For planets, the agents work through code: they query NASA archives, stack TESS light curves and look for the faint dip of a transit. For galaxies, they work with their eyes, on telescope images behind the Milky Way where catalogs are incomplete. Every candidate then has to survive a series of checks and a literature search.',
+        'The project won H Company’s internal hackathon. Results, data and code will be detailed in a post on H Company’s blog.',
+      ],
+      fr: [
+        'Un forward deployed engineer apprend une tâche aux côtés d’un expert, à la main, puis la passe à l’échelle avec des agents. H.Astronomist applique cette idée au ciel : trouver d’abord à la main une candidate planète et une galaxie cachée dans des données de télescopes publiques, puis écrire la méthode et la confier à mille agents Holo.',
+        'Pour les planètes, les agents passent par le code : ils interrogent les archives de la NASA, empilent les courbes de lumière de TESS et cherchent le léger creux d’un transit. Pour les galaxies, ils regardent les images de télescopes derrière la Voie lactée, là où les catalogues sont incomplets. Chaque candidate doit ensuite résister à une série de tests et à une recherche dans la littérature.',
+        'Le projet a gagné le hackathon interne de H Company. Les résultats, les données et le code seront détaillés dans un article du blog de H Company.',
+      ],
+    },
+    stack: ['Holo agents', 'H Agents API', 'NASA TESS', 'FAST', 'Pan-STARRS', 'Python'],
+    links: [],
+    accent: '#c4b5fd',
+    isPrivate: true,
+  },
+  {
     slug: 'prometheus-bci',
     name: 'Prometheus BCI',
     year: '2024',
@@ -285,6 +318,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'orphafold',
+    context: 'Wavestone',
     name: 'OrphaFold',
     year: '2026',
     badge: { en: 'Google DeepMind — Top 10 winner', fr: 'Google DeepMind — lauréat Top 10' },
@@ -321,9 +355,10 @@ export const projects: Project[] = [
   },
   {
     slug: 'project-atlas',
+    context: 'H Company',
     name: 'Project Atlas',
     year: '2026',
-    badge: { en: 'Personal project · WebGPU', fr: 'Projet perso · WebGPU' },
+    badge: { en: 'WebGPU · Three.js', fr: 'WebGPU · Three.js' },
     tagline: {
       en: 'A browser atlas of the Universe, from a planet’s surface to the cosmic microwave background.',
       fr: 'Un atlas de l’Univers dans le navigateur, de la surface d’une planète au fond diffus cosmologique.',
@@ -355,6 +390,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'the-astronomists',
+    context: 'Wavestone',
     name: 'The Astronomists',
     year: '2025',
     badge: { en: 'NASA Global Nominee — top 1%', fr: 'NASA Global Nominee — top 1 %' },
@@ -389,6 +425,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'climate-ai-hive',
+    context: 'Wavestone',
     name: 'Climate AI Hive',
     year: '2025',
     badge: { en: 'IBM — 1st place', fr: 'IBM — 1re place' },
@@ -418,6 +455,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'sentinel-one',
+    context: 'Wavestone',
     name: 'Sentinel One',
     year: '2025',
     badge: { en: 'Hugging Face — 2nd place', fr: 'Hugging Face — 2e place' },
@@ -448,6 +486,7 @@ export const projects: Project[] = [
 export type Award = { rank: T; year: string; title: string; org: string; text: T; group: 'code' | 'grant'; href?: string };
 
 export const awards: Award[] = [
+  { group: 'code', rank: { en: 'Winner', fr: 'Vainqueur' }, year: '2026', title: 'Internal hackathon', org: 'H Company', text: { en: 'Won with H.Astronomist: Holo agents searching public telescope data for planets and hidden galaxies.', fr: 'Gagné avec H.Astronomist : des agents Holo qui cherchent planètes et galaxies cachées dans des données de télescopes publiques.' } },
   { group: 'code', rank: { en: 'Top 10 winner', fr: 'Lauréat Top 10' }, year: '2026', title: 'Gemini 3 Hackathon', org: 'Google DeepMind', text: { en: 'Among ~35,000 developers with OrphaFold, a multi-agent catalyst for orphan diseases.', fr: 'Parmi ~35 000 développeurs avec OrphaFold, un catalyseur multi-agents pour les maladies orphelines.' } },
   { group: 'code', rank: { en: '1st place', fr: '1re place' }, year: '2025', title: 'TechXchange AI Agent Hackathon', org: 'IBM', text: { en: 'Among ~5,000 developers with Climate AI Hive, a multi-agent platform for sustainable cities.', fr: 'Parmi ~5 000 développeurs avec Climate AI Hive, une plateforme multi-agents pour les villes durables.' } },
   { group: 'code', rank: { en: '2nd place', fr: '2e place' }, year: '2025', title: 'MCP & Agents Hackathon', org: 'Hugging Face', text: { en: 'Silver medal with Sentinel One, an enterprise agentic security platform.', fr: 'Médaille d’argent avec Sentinel One, une plateforme de sécurité agentique.' } },
@@ -466,7 +505,6 @@ export const press: Press[] = [
   { outlet: 'Choiseul Magazine', date: '2026', title: '« La recherche en neurotechnologies a largement fonctionné en archipel »', href: 'https://www.choiseul-magazine.fr/2026/10/06/paul-barbaste-inclusive-brains-la-recherche-en-neurotechnologies-a-largement-fonctionne-en-archipel/' },
   { outlet: 'IBM Newsroom', date: '2025', title: 'IBM × Inclusive Brains — AI, quantum and neurotech for brain-machine interfaces', href: 'https://newsroom.ibm.com/2025-06-03-ibm-and-inclusive-brains-bring-together-ai,-quantum-and-neurotechnologies-to-improve-the-understanding-of-brain-machine-interfaces' },
   { outlet: 'The National', date: '2025', title: 'IBM and Inclusive Brains team up to develop mind-controlled computing', href: 'https://www.thenationalnews.com/business/2025/06/03/ibm-and-inclusive-brains-team-up-to-develop-mind-controlled-computing/' },
-  { outlet: 'Wavestone Insights', date: '2025', title: 'Agentic AI Playbook — understanding the AI agent revolution', href: 'https://www.wavestone.com/en/insight/agentic-ai-playbook/' },
   { outlet: 'HEC Stories', date: '2024', title: 'Paul Barbaste — deep into neuro science-fiction', href: 'https://hecstories.fr/en/paul-barbaste-m-21-en-pleine-neuro-science-fiction/' },
   { outlet: 'Allianz Trade', date: '2024', title: 'Prometheus — a mind-controlled keyboard for workplace inclusion', href: 'https://www.allianz-trade.com/en_global/news-insights/news/mind-controlled-keyboard.html' },
   { outlet: 'Université de Strasbourg', date: '2024', title: 'Paul Barbaste — la force de l’IA est avec lui', href: 'https://www.unistra.fr/actualites-unistra/vie-des-campus/paul-barbaste-la-force-de-lia-est-avec-lui' },
@@ -518,6 +556,13 @@ export const publications: Publication[] = [
     href: 'https://arxiv.org/abs/2512.02978',
   },
   {
+    year: '2025', kind: { en: 'White paper', fr: 'Livre blanc' },
+    title: 'Agentic AI Playbook: from conversational assistants to autonomous agents',
+    venue: 'Wavestone · June 2025',
+    href: 'https://www.wavestone.com/en/insight/agentic-ai-playbook/',
+    links: [{ label: 'PDF', href: 'https://www.wavestone.com/wp-content/uploads/2025/06/ai-agents-playbook-en.pdf' }],
+  },
+  {
     year: '2025', kind: { en: 'Patent', fr: 'Brevet' },
     title: 'Hardware-agnostic multimodal brain-computer interface powered by a generative artificial intelligence neural foundation model and cognitive AI agents',
     venue: 'US12554328B2 · USPTO', authors: 'P. Barbaste, O. Oullier',
@@ -538,6 +583,7 @@ export type TimelineItem = {
   text: T;
   slug?: string;
   href?: string;
+  context?: 'H Company' | 'Wavestone';
 };
 
 export type TimelineYear = { year: string; items: TimelineItem[] };
@@ -551,18 +597,19 @@ export const timeline: TimelineYear[] = [
     year: '2026',
     items: [
       { side: 'pro', period: span('2026'), title: 'H Company', role: { en: 'Implementation Strategist · FDE', fr: 'Implementation Strategist · FDE' }, text: { en: 'Deploying computer-use agents for enterprise customers.', fr: 'Déploiement d’agents computer-use chez des clients grands comptes.' } },
-      { side: 'project', period: one('2026'), title: 'OrphaFold', slug: 'orphafold', text: { en: 'Rare-disease research agents. Top 10 at the Google DeepMind Gemini 3 hackathon.', fr: 'Agents de recherche sur les maladies rares. Top 10 au hackathon Google DeepMind Gemini 3.' } },
-      { side: 'project', period: one('2026'), title: 'Blinking Sky', slug: 'blinking-sky', text: { en: 'NASA SPHEREx images in the browser, for NASA Space Apps 2026.', fr: 'Les images SPHEREx de la NASA dans le navigateur, pour NASA Space Apps 2026.' } },
-      { side: 'project', period: one('2026'), title: 'Project Atlas', slug: 'project-atlas', text: { en: 'A WebGPU atlas of the Universe.', fr: 'Un atlas WebGPU de l’Univers.' } },
+      { side: 'project', context: 'H Company', period: one('2026'), title: 'H.Astronomist', slug: 'h-astronomist', text: { en: 'Holo agents searching telescope data for planets and hidden galaxies. Winner of H’s internal hackathon.', fr: 'Des agents Holo qui cherchent planètes et galaxies cachées dans les données de télescopes. Vainqueur du hackathon interne de H.' } },
+      { side: 'project', context: 'H Company', period: one('2026'), title: 'Blinking Sky', slug: 'blinking-sky', text: { en: 'NASA SPHEREx images in the browser, for NASA Space Apps 2026.', fr: 'Les images SPHEREx de la NASA dans le navigateur, pour NASA Space Apps 2026.' } },
+      { side: 'project', context: 'H Company', period: one('2026'), title: 'Project Atlas', slug: 'project-atlas', text: { en: 'A WebGPU atlas of the Universe.', fr: 'Un atlas WebGPU de l’Univers.' } },
+      { side: 'project', context: 'Wavestone', period: one('2026'), title: 'OrphaFold', slug: 'orphafold', text: { en: 'Rare-disease research agents. Top 10 at the Google DeepMind Gemini 3 hackathon.', fr: 'Agents de recherche sur les maladies rares. Top 10 au hackathon Google DeepMind Gemini 3.' } },
     ],
   },
   {
     year: '2025',
     items: [
       { side: 'pro', period: span('2025', '2026'), title: 'Wavestone', role: { en: 'Senior AI Applied Engineer · AI Lab Tech Lead', fr: 'Senior AI Applied Engineer · Tech Lead AI Lab' }, text: { en: 'Agent applications for energy and banking clients, internal agent platform, Agentic AI Playbook.', fr: 'Applications d’agents pour l’énergie et la banque, plateforme agentique interne, Agentic AI Playbook.' } },
-      { side: 'project', period: one('2025'), title: 'Climate AI Hive', slug: 'climate-ai-hive', text: { en: 'Climate plans for cities. 1st place, IBM AI Agent hackathon.', fr: 'Plans climat pour les villes. 1re place au hackathon IBM AI Agents.' } },
-      { side: 'project', period: one('2025'), title: 'Sentinel One', slug: 'sentinel-one', text: { en: 'Security agents on MCP. 2nd place, Hugging Face hackathon.', fr: 'Agents de sécurité sur MCP. 2e place au hackathon Hugging Face.' } },
-      { side: 'project', period: one('2025'), title: 'The Astronomists', slug: 'the-astronomists', text: { en: 'Exoplanet agents. NASA Space Apps Global Nominee.', fr: 'Agents pour les exoplanètes. Global Nominee NASA Space Apps.' } },
+      { side: 'project', context: 'Wavestone', period: one('2025'), title: 'Climate AI Hive', slug: 'climate-ai-hive', text: { en: 'Climate plans for cities. 1st place, IBM AI Agent hackathon.', fr: 'Plans climat pour les villes. 1re place au hackathon IBM AI Agents.' } },
+      { side: 'project', context: 'Wavestone', period: one('2025'), title: 'Sentinel One', slug: 'sentinel-one', text: { en: 'Security agents on MCP. 2nd place, Hugging Face hackathon.', fr: 'Agents de sécurité sur MCP. 2e place au hackathon Hugging Face.' } },
+      { side: 'project', context: 'Wavestone', period: one('2025'), title: 'The Astronomists', slug: 'the-astronomists', text: { en: 'Exoplanet agents. NASA Space Apps Global Nominee.', fr: 'Agents pour les exoplanètes. Global Nominee NASA Space Apps.' } },
     ],
   },
   {
@@ -587,14 +634,14 @@ export const timeline: TimelineYear[] = [
   {
     year: '2019',
     items: [
-      { side: 'pro', period: { en: 'before 2021', fr: 'avant 2021' }, title: 'Cybersecurity', titleFr: 'Cybersécurité', role: { en: 'Analyst', fr: 'Analyste' }, text: { en: 'Threat intelligence work alongside my studies.', fr: 'Analyse de menaces en parallèle de mes études.' } },
-      { side: 'project', period: one('2019'), title: 'Richelieu', href: 'https://github.com/tarraschk/richelieu', text: { en: 'The most common French passwords from public leaks, for security audits. With Maxime Alay-Eddine; 370+ GitHub stars.', fr: 'Les mots de passe français les plus courants issus de fuites publiques, pour les audits de sécurité. Avec Maxime Alay-Eddine ; plus de 370 étoiles GitHub.' } },
+      { side: 'project', period: span('2019', '2020'), title: 'JEDI', text: { en: 'My first BCI: an EEG headset to steer a BB-8 droid by thought. Covered by M6.', fr: 'Ma première BCI : un casque EEG pour piloter un droïde BB-8 par la pensée. Reportage sur M6.' } },
     ],
   },
   {
     year: '2018',
     items: [
-      { side: 'project', period: span('2018', '2020'), title: 'JEDI', text: { en: 'My first BCI: an EEG headset to steer a BB-8 droid by thought. Two and a half years to a working prototype; covered by M6.', fr: 'Ma première BCI : un casque EEG pour piloter un droïde BB-8 par la pensée. Deux ans et demi jusqu’au premier prototype ; reportage sur M6.' } },
+      { side: 'pro', period: { en: 'before 2021', fr: 'avant 2021' }, title: 'Cybersecurity', titleFr: 'Cybersécurité', role: { en: 'Analyst', fr: 'Analyste' }, text: { en: 'Threat intelligence work alongside my studies.', fr: 'Analyse de menaces en parallèle de mes études.' } },
+      { side: 'project', period: span('2018', '2019'), title: 'Richelieu', href: 'https://github.com/tarraschk/richelieu', text: { en: 'The most common French passwords from public leaks, for security audits. With Maxime Alay-Eddine; 370+ GitHub stars.', fr: 'Les mots de passe français les plus courants issus de fuites publiques, pour les audits de sécurité. Avec Maxime Alay-Eddine ; plus de 370 étoiles GitHub.' } },
     ],
   },
 ];

@@ -23,7 +23,7 @@ const stats = [
   { value: awards.filter((a) => a.group === 'code').length, suffix: '', label: t(ui.stats.hackathons, lang) },
   { value: awards.filter((a) => a.group === 'grant').length, suffix: '', label: t(ui.stats.prizes, lang) },
   { value: publications.filter((p) => p.kind.en === 'Patent').length, suffix: '', label: t(ui.stats.patents, lang) },
-  { value: publications.filter((p) => p.kind.en !== 'Patent').length, suffix: '', label: t(ui.stats.papers, lang) },
+  { value: publications.filter((p) => ['Journal', 'Preprint'].includes(p.kind.en)).length, suffix: '', label: t(ui.stats.papers, lang) },
 ];
 
 const personLd = {
@@ -99,7 +99,7 @@ const grantAwards = awards.filter((a) => a.group === 'grant');
         animateBy="words"
         delay={18}
         stepDuration={0.3}
-        className={`${i === 0 ? 'mt-6' : 'mt-7'} max-w-5xl text-[clamp(1.4rem,3vw,2.3rem)] font-medium leading-[1.22] tracking-[-0.025em] text-white/90`}
+        className={`${i === 0 ? 'mt-6' : 'mt-5'} max-w-4xl text-[clamp(1.1rem,1.9vw,1.5rem)] font-normal leading-[1.45] tracking-[-0.01em] text-white/85`}
       />
     ))}
     <div class="mt-14 grid gap-4 md:grid-cols-3">
@@ -152,7 +152,7 @@ const grantAwards = awards.filter((a) => a.group === 'grant');
               <div class={`flex flex-1 flex-col p-7 ${wide ? 'lg:p-10' : ''}`}>
                 <div class="flex items-baseline justify-between gap-4">
                   <h3 class={`font-semibold tracking-tight ${wide ? 'text-3xl' : 'text-2xl'}`}>{p.name}</h3>
-                  <span class="font-mono text-xs text-faint">{p.year}</span>
+                  <span class="font-mono text-xs text-faint">{p.year}{p.context && <span class="text-white/50"> · {lang === 'fr' ? 'chez' : 'at'} {p.context}</span>}</span>
                 </div>
                 <p class="mt-2 text-white/80">{t(p.tagline, lang)}</p>
                 <p class="mt-3 text-sm leading-relaxed text-muted">{t(p.summary, lang)}</p>
