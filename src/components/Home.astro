@@ -23,7 +23,7 @@ const stats = [
   { value: awards.filter((a) => a.group === 'code').length, suffix: '', label: t(ui.stats.hackathons, lang) },
   { value: awards.filter((a) => a.group === 'grant').length, suffix: '', label: t(ui.stats.prizes, lang) },
   { value: publications.filter((p) => p.kind.en === 'Patent').length, suffix: '', label: t(ui.stats.patents, lang) },
-  { value: ui.stats.papersCount, suffix: '', label: t(ui.stats.papers, lang) },
+  { value: publications.filter((p) => p.kind.en !== 'Patent').length, suffix: '', label: t(ui.stats.papers, lang) },
 ];
 
 const personLd = {
@@ -47,7 +47,7 @@ const personLd = {
     'Brain-computer interfaces', 'EEG', 'Neurotechnology', 'Generative AI', 'Astronomy data',
   ],
   award: awards.map((a) => `${a.title} — ${a.org} (${a.year})`),
-  sameAs: [links.linkedin, links.github, links.twitter, links.scholar, links.patent, 'https://www.choiseul.info/biographie/barbaste-paul/'],
+  sameAs: [links.linkedin, links.github, links.twitter, links.scholar, links.alphaxiv, links.patent, 'https://www.choiseul.info/biographie/barbaste-paul/'],
 };
 const siteLd = {
   '@context': 'https://schema.org',
@@ -242,7 +242,12 @@ const grantAwards = awards.filter((a) => a.group === 'grant');
             </div>
             <div>
               <div class="text-lg leading-snug">{p.href ? <a href={p.href} target="_blank" rel="noopener" class="hover:text-violet-300">{p.title} ↗</a> : p.title}</div>
-              <div class="mt-1.5 text-sm text-muted">{p.venue}</div>
+              {p.authors && <div class="mt-1.5 text-sm text-white/60">{p.authors}</div>}
+              <div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted">
+                <span>{p.venue}</span>
+                {p.links?.map((l) => <a href={l.href} target="_blank" rel="noopener" class="text-violet-200 hover:text-white">{l.label} ↗</a>)}
+                {p.note && <span class="rounded-full border border-amber-300/30 bg-amber-300/10 px-2.5 py-0.5 font-mono text-[11px] text-amber-200">{t(p.note, lang)}</span>}
+              </div>
             </div>
           </Reveal>
         </li>
@@ -262,6 +267,7 @@ const grantAwards = awards.filter((a) => a.group === 'grant');
         { label: 'LinkedIn', href: links.linkedin },
         { label: 'GitHub', href: links.github },
         { label: 'Google Scholar', href: links.scholar },
+        { label: 'alphaXiv', href: links.alphaxiv },
       ]}
     />
   </section>

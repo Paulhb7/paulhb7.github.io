@@ -17,6 +17,7 @@ export const links = {
   github: 'https://github.com/Paulhb7',
   twitter: 'https://twitter.com/pbarbaste',
   scholar: 'https://scholar.google.com/citations?user=95WMM3cAAAAJ',
+  alphaxiv: 'https://www.alphaxiv.org/@paul-barbaste',
   patent: 'https://patents.google.com/patent/US12554328B2/en',
 };
 
@@ -62,7 +63,6 @@ export const ui = {
     prizes: { en: 'prizes & grants: Institut Choiseul, Le Point, Bpifrance, Polytechnique, HEC', fr: 'prix & bourses : Institut Choiseul, Le Point, Bpifrance, Polytechnique, HEC' },
     patents: { en: 'US patent on generative-AI brain-computer interfaces', fr: 'brevet américain sur les interfaces cerveau-machine à IA générative' },
     papers: { en: 'scientific papers on brain-computer interfaces and coding agents', fr: 'articles scientifiques sur les interfaces cerveau-machine et les agents de code' },
-    papersCount: 4,
   },
   about: {
     kicker: { en: 'About', fr: 'À propos' },
@@ -473,13 +473,56 @@ export const press: Press[] = [
   { outlet: 'Fondation Le Roch', date: '2023', title: 'Portrait d’entrepreneur — Paul Barbaste', href: 'https://fondationleroch-lesmousquetaires.org/portraits-entrepreneurs/paul-barbaste/' },
 ];
 
-export type Publication = { year: string; kind: T; title: string; venue: string; href?: string };
+export type Publication = {
+  year: string;
+  kind: T;
+  title: string;
+  venue: string;
+  authors?: string;
+  href?: string;
+  links?: { label: string; href: string }[];
+  note?: T;
+};
 
 export const publications: Publication[] = [
-  { year: '2026', kind: { en: 'Journal', fr: 'Revue' }, title: 'Improving consciousness assessment through neuroadaptive artificial intelligence and quantum-enhanced brain-computer interfaces', venue: 'Clinical Neurology and Neurosurgery' },
-  { year: '2026', kind: { en: 'Preprint', fr: 'Preprint' }, title: 'Inside coding agents: a comprehensive review of SWE agentic systems', venue: 'Preprint' },
-  { year: '2025', kind: { en: 'Patent', fr: 'Brevet' }, title: 'Hardware-agnostic multimodal brain-computer interface powered by a generative artificial intelligence neural foundation model and cognitive AI agents', venue: 'US12554328B2 · USPTO', href: 'https://patents.google.com/patent/US12554328B2/en' },
-  { year: '2025', kind: { en: 'Preprint', fr: 'Preprint' }, title: 'Rethinking generalized BCIs: benchmarking 340,000+ unique algorithmic configurations for EEG mental command decoding', venue: 'arXiv' },
+  {
+    year: '2026', kind: { en: 'Preprint', fr: 'Preprint' },
+    title: 'Harness Engineering: Anatomy, Architecture, and Evolution of Coding Agents — A Source-Code Study of Eleven Systems',
+    venue: 'arXiv 2609.00006 · cs.SE', authors: 'P. Barbaste, T. Darrigol, G. Vu, T. Wiltberger',
+    href: 'https://arxiv.org/abs/2609.00006',
+    links: [{ label: 'alphaXiv', href: 'https://www.alphaxiv.org/abs/2609.00006' }],
+    note: { en: '#3 on alphaXiv in Multiagent systems, July 2026', fr: 'N°3 sur alphaXiv en Multiagent systems, juillet 2026' },
+  },
+  {
+    year: '2026', kind: { en: 'Preprint', fr: 'Preprint' },
+    title: 'Subject-Level Heterogeneity in EEG Motor Imagery Decoding: A Large-Scale Benchmark and Portfolio-Based Reduction of the Search Space',
+    venue: 'arXiv 2607.22778 · q-bio.NC', authors: 'X. Vasques, P. Barbaste, O. Oullier',
+    href: 'https://arxiv.org/abs/2607.22778',
+  },
+  {
+    year: '2026', kind: { en: 'Preprint', fr: 'Preprint' },
+    title: 'Average Rankings Mask Per-Subject Optimality: A Friedman-Nemenyi Benchmark of EEG Motor-Imagery BCI Decoders',
+    venue: 'arXiv 2606.24394 · cs.HC', authors: 'X. Vasques, P. Barbaste, O. Oullier',
+    href: 'https://arxiv.org/abs/2606.24394',
+  },
+  {
+    year: '2026', kind: { en: 'Journal', fr: 'Revue' },
+    title: 'Improving consciousness assessment through neuroadaptive artificial intelligence and quantum-enhanced brain-computer interfaces',
+    venue: 'Clinical Neurology and Neurosurgery', authors: 'O. Oullier, F. Roser, P. Barbaste, X. Vasques',
+    href: 'https://www.sciencedirect.com/science/article/abs/pii/S0303846726000880',
+  },
+  {
+    year: '2025', kind: { en: 'Preprint', fr: 'Preprint' },
+    title: 'Rethinking Generalized BCIs: Benchmarking 340,000+ Unique Algorithmic Configurations for EEG Mental Command Decoding',
+    venue: 'arXiv 2512.02978 · q-bio.NC', authors: 'P. Barbaste, O. Oullier, X. Vasques',
+    href: 'https://arxiv.org/abs/2512.02978',
+  },
+  {
+    year: '2025', kind: { en: 'Patent', fr: 'Brevet' },
+    title: 'Hardware-agnostic multimodal brain-computer interface powered by a generative artificial intelligence neural foundation model and cognitive AI agents',
+    venue: 'US12554328B2 · USPTO', authors: 'P. Barbaste, O. Oullier',
+    href: 'https://patents.google.com/patent/US12554328B2/en',
+  },
 ];
 
 export const t = (v: T, lang: Lang) => v[lang];
