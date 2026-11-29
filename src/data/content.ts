@@ -600,13 +600,13 @@ export const timeline: TimelineYear[] = [
       { side: 'project', context: 'H Company', period: one('2026'), title: 'H.Astronomist', slug: 'h-astronomist', text: { en: 'Holo agents searching telescope data for planets and hidden galaxies. Winner of H’s internal hackathon.', fr: 'Des agents Holo qui cherchent planètes et galaxies cachées dans les données de télescopes. Vainqueur du hackathon interne de H.' } },
       { side: 'project', context: 'H Company', period: one('2026'), title: 'Blinking Sky', slug: 'blinking-sky', text: { en: 'NASA SPHEREx images in the browser, for NASA Space Apps 2026.', fr: 'Les images SPHEREx de la NASA dans le navigateur, pour NASA Space Apps 2026.' } },
       { side: 'project', context: 'H Company', period: one('2026'), title: 'Project Atlas', slug: 'project-atlas', text: { en: 'A WebGPU atlas of the Universe.', fr: 'Un atlas WebGPU de l’Univers.' } },
-      { side: 'project', context: 'Wavestone', period: one('2026'), title: 'OrphaFold', slug: 'orphafold', text: { en: 'Rare-disease research agents. Top 10 at the Google DeepMind Gemini 3 hackathon.', fr: 'Agents de recherche sur les maladies rares. Top 10 au hackathon Google DeepMind Gemini 3.' } },
     ],
   },
   {
     year: '2025',
     items: [
       { side: 'pro', period: span('2025', '2026'), title: 'Wavestone', role: { en: 'Senior AI Applied Engineer · AI Lab Tech Lead', fr: 'Senior AI Applied Engineer · Tech Lead AI Lab' }, text: { en: 'Agent applications for energy and banking clients, internal agent platform, Agentic AI Playbook.', fr: 'Applications d’agents pour l’énergie et la banque, plateforme agentique interne, Agentic AI Playbook.' } },
+      { side: 'project', context: 'Wavestone', period: one('2026'), title: 'OrphaFold', slug: 'orphafold', text: { en: 'Rare-disease research agents. Top 10 at the Google DeepMind Gemini 3 hackathon.', fr: 'Agents de recherche sur les maladies rares. Top 10 au hackathon Google DeepMind Gemini 3.' } },
       { side: 'project', context: 'Wavestone', period: one('2025'), title: 'Climate AI Hive', slug: 'climate-ai-hive', text: { en: 'Climate plans for cities. 1st place, IBM AI Agent hackathon.', fr: 'Plans climat pour les villes. 1re place au hackathon IBM AI Agents.' } },
       { side: 'project', context: 'Wavestone', period: one('2025'), title: 'Sentinel One', slug: 'sentinel-one', text: { en: 'Security agents on MCP. 2nd place, Hugging Face hackathon.', fr: 'Agents de sécurité sur MCP. 2e place au hackathon Hugging Face.' } },
       { side: 'project', context: 'Wavestone', period: one('2025'), title: 'The Astronomists', slug: 'the-astronomists', text: { en: 'Exoplanet agents. NASA Space Apps Global Nominee.', fr: 'Agents pour les exoplanètes. Global Nominee NASA Space Apps.' } },
