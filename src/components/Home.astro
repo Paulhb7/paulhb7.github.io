@@ -91,15 +91,17 @@ const grantAwards = awards.filter((a) => a.group === 'grant');
   <!-- ABOUT -->
   <section class="mx-auto max-w-6xl px-5 pt-32 sm:px-8">
     <span class="kicker">{t(ui.about.kicker, lang)}</span>
-    <BlurText
-      client:visible
-      as="p"
-      text={t(ui.about.text, lang)}
-      animateBy="words"
-      delay={18}
-      stepDuration={0.3}
-      className="mt-6 max-w-5xl text-[clamp(1.5rem,3.2vw,2.5rem)] font-medium leading-[1.2] tracking-[-0.025em] text-white/90"
-    />
+    {ui.about.text[lang].map((para, i) => (
+      <BlurText
+        client:visible
+        as="p"
+        text={para}
+        animateBy="words"
+        delay={18}
+        stepDuration={0.3}
+        className={`${i === 0 ? 'mt-6' : 'mt-7'} max-w-5xl text-[clamp(1.4rem,3vw,2.3rem)] font-medium leading-[1.22] tracking-[-0.025em] text-white/90`}
+      />
+    ))}
     <div class="mt-14 grid gap-4 md:grid-cols-3">
       {ui.about.pillars.map((p, i) => (
         <Reveal delay={i * 90}>

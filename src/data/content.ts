@@ -67,8 +67,14 @@ export const ui = {
   about: {
     kicker: { en: 'About', fr: 'À propos' },
     text: {
-      en: 'My work is split between applied AI in production and applied research. On the production side, I deploy computer-use agents for enterprise customers at H Company, after leading applied AI projects at Wavestone. On the research side, I co-founded Inclusive Brains and built the brain-computer interface used at the Paris 2024 torch relay, which led to a US patent and scientific papers; I also teach neuroscience & AI at HEC × Polytechnique. Hackathons and open-source science tools sit in between.',
-      fr: 'Mon travail se partage entre l’IA appliquée en production et la recherche appliquée. Côté production, je déploie des agents computer-use chez des clients grands comptes avec H Company, après avoir dirigé des projets d’IA appliquée chez Wavestone. Côté recherche, j’ai cofondé Inclusive Brains et construit l’interface cerveau-machine utilisée au relais de la flamme de Paris 2024, ce qui a donné un brevet américain et des articles scientifiques ; j’enseigne aussi les neurosciences et l’IA à HEC × Polytechnique. Entre les deux : des hackathons et des outils scientifiques open source.',
+      en: [
+        'My work is split between applied AI in production and applied research. On the production side, I deploy computer-use agents for enterprise customers at H Company, after leading applied AI projects at Wavestone.',
+        'On the research side, I co-founded Inclusive Brains and built the brain-computer interface used at the Paris 2024 torch relay, which led to a US patent and scientific papers. I also teach neuroscience & AI at HEC × Polytechnique. In between: hackathons and open-source science tools.',
+      ],
+      fr: [
+        'Mon travail se partage entre l’IA appliquée en production et la recherche appliquée. Côté production, je déploie des agents computer-use chez des clients grands comptes avec H Company, après avoir dirigé des projets d’IA appliquée chez Wavestone.',
+        'Côté recherche, j’ai cofondé Inclusive Brains et construit l’interface cerveau-machine utilisée au relais de la flamme de Paris 2024, ce qui a donné un brevet américain et des articles scientifiques. J’enseigne aussi les neurosciences et l’IA à HEC × Polytechnique. Entre les deux : des hackathons et des outils scientifiques open source.',
+      ],
     },
     pillars: [
       {
