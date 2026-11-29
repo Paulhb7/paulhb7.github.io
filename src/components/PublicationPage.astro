@@ -1,0 +1,113 @@
+---
+import Base from '../layouts/Base.astro';
+import Reveal from './Reveal.astro';
+import SpotlightCard from './rb/SpotlightCard';
+import { SITE, ui, publications, t, homePath, publicationPath, type Lang, type Publication } from '../data/content';
+
+interface Props { lang: Lang; pub: Publication }
+const { lang, pub: p } = Astro.props;
+const slug = p.slug!;
+const path = publicationPath(slug, lang);
+const altPath = publicationPath(slug, lang === 'fr' ? 'en' : 'fr');
+const summary = p.summary?.[lang] ?? [];
+const others = publications.filter((x) => x.slug && x.slug !== slug).slice(0, 3);
+const short = p.title.split(/[:—]/)[0].trim();
+const title = `${short} | Paul Barbaste`;
+const description = summary[0] ?? p.title;
+const outLabel = p.href?.includes('arxiv.org') ? 'arXiv' : p.href?.includes('sciencedirect') ? 'ScienceDirect' : t(ui.publication.read, lang);
+
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ScholarlyArticle',
+    headline: p.title,
+    name: p.title,
+    abstract: summary.join(' '),
+    inLanguage: 'en',
+    datePublished: p.date ?? p.year,
+    url: new URL(path, SITE).href,
+    sameAs: [p.href, ...(p.links ?? []).map((l) => l.href)].filter(Boolean),
+    isPartOf: { '@type': 'Periodical', name: p.venue },
+    author: (p.authorList ?? []).map((a) =>
+      a.name === 'Paul Barbaste'
+        ? { '@type': 'Person', '@id': `${SITE}/#person`, name: a.name, url: SITE }
+        : { '@type': 'Person', name: a.name, ...(a.affiliation ? { affiliation: a.affiliation } : {}) },
+    ),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Paul Barbaste', item: new URL(homePath(lang), SITE).href },
+      { '@type': 'ListItem', position: 2, name: ui.nav.research[lang], item: new URL(`${homePath(lang)}#research`, SITE).href },
+      { '@type': 'ListItem', position: 3, name: short, item: new URL(path, SITE).href },
+    ],
+  },
+];
+---
+
+<Base lang={lang} title={title} description={description} path={path} altPath={altPath} jsonLd={ld} type="article">
+  <article>
+    <header class="relative isolate pt-36 pb-12">
+      <div class="absolute inset-0 -z-10 bg-[radial-gradient(60%_60%_at_15%_0%,rgba(139,92,246,0.22),transparent_60%)]" />
+      <div class="mx-auto max-w-4xl px-5 sm:px-8">
+        <a href={`${homePath(lang)}#research`} class="font-mono text-xs uppercase tracking-widest text-muted transition hover:text-white">{t(ui.publication.back, lang)}</a>
+        <div class="mt-10 flex flex-wrap items-center gap-2">
+          <span class="rounded-full border border-violet-400/30 bg-violet-500/10 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-violet-200">{t(p.kind, lang)}</span>
+          {p.topic && <span class="rounded-full border border-white/15 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-white/70">{t(p.topic, lang)}</span>}
+          <span class="font-mono text-xs text-faint">{p.venue} · {p.year}</span>
+        </div>
+        <h1 class="mt-6 text-[clamp(1.9rem,4.6vw,3.4rem)] font-semibold leading-[1.05] tracking-[-0.035em]">{p.title}</h1>
+        {p.note && <p class="mt-5"><span class="rounded-full border border-amber-300/30 bg-amber-300/10 px-3 py-1 font-mono text-xs text-amber-200">{t(p.note, lang)}</span></p>}
+        <div class="mt-8 flex flex-wrap gap-3">
+          {p.href && <a href={p.href} target="_blank" rel="noopener" class="inline-flex items-center rounded-full bg-white px-5 py-2.5 text-sm font-medium text-black transition hover:bg-violet-200">{outLabel} ↗</a>}
+          {p.links?.map((l) => <a href={l.href} target="_blank" rel="noopener" class="inline-flex items-center rounded-full border border-white/15 px-5 py-2.5 text-sm font-medium text-white/80 transition hover:border-white/30 hover:text-white">{l.label} ↗</a>)}
+        </div>
+      </div>
+    </header>
+
+    <div class="mx-auto grid max-w-4xl gap-12 px-5 pb-10 sm:px-8 lg:grid-cols-[1fr_230px]">
+      <section>
+        <h2 class="font-mono text-xs uppercase tracking-widest text-faint">{t(ui.publication.summary, lang)}</h2>
+        <div class="mt-5 space-y-5 text-lg leading-relaxed text-white/85">
+          {summary.map((para) => <Reveal><p>{para}</p></Reveal>)}
+        </div>
+        {p.keyPoints && (
+          <Reveal>
+            <ul class="mt-10 grid gap-3 sm:grid-cols-2">
+              {p.keyPoints[lang].map((k) => <li class="glass rounded-2xl p-5 font-medium text-white">{k}</li>)}
+            </ul>
+          </Reveal>
+        )}
+        <p class="mt-10 font-mono text-xs text-faint">{t(ui.publication.note, lang)}</p>
+      </section>
+
+      <aside>
+        <h2 class="font-mono text-xs uppercase tracking-widest text-faint">{t(ui.publication.authors, lang)}</h2>
+        <ul class="mt-5 space-y-3">
+          {(p.authorList ?? []).map((a) => (
+            <li class:list={['rounded-2xl border p-4', a.name === 'Paul Barbaste' ? 'border-violet-400/40 bg-violet-500/10' : 'border-line bg-white/[0.02]']}>
+              <div class="font-medium">{a.name}</div>
+              {a.affiliation && <div class="mt-1 text-xs leading-snug text-muted">{a.affiliation}</div>}
+            </li>
+          ))}
+        </ul>
+      </aside>
+    </div>
+  </article>
+
+  <section class="mx-auto max-w-6xl px-5 py-28 sm:px-8">
+    <span class="kicker">{t(ui.publication.more, lang)}</span>
+    <div class="mt-8 grid gap-4 md:grid-cols-3">
+      {others.map((o) => (
+        <a href={publicationPath(o.slug!, lang)} class="group block">
+          <SpotlightCard client:visible spotlightColor="rgba(139, 92, 246, 0.3)" className="h-full rounded-3xl border border-line bg-white/[0.02] p-6 transition-colors group-hover:border-white/15">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-faint">{t(o.kind, lang)} · {o.year}</div>
+            <h3 class="mt-5 text-base font-semibold leading-snug tracking-tight">{o.title.split(/[:—]/)[0].trim()}</h3>
+            <p class="mt-2 text-sm text-muted">{o.authors}</p>
+          </SpotlightCard>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

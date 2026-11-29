@@ -144,6 +144,14 @@ export const ui = {
       email: { en: 'Email me', fr: 'M’écrire' },
     },
   },
+  publication: {
+    back: { en: '← All publications', fr: '← Toutes les publications' },
+    summary: { en: 'Summary', fr: 'Résumé' },
+    authors: { en: 'Authors', fr: 'Auteurs' },
+    read: { en: 'Read the paper', fr: 'Lire l’article' },
+    more: { en: 'Other publications', fr: 'Autres publications' },
+    note: { en: 'Summary written for this site. The original abstract is on the paper’s page.', fr: 'Résumé rédigé pour ce site. L’abstract original est sur la page de l’article.' },
+  },
   project: {
     back: { en: '← All projects', fr: '← Tous les projets' },
     stack: { en: 'Stack', fr: 'Stack' },
@@ -521,6 +529,8 @@ export const press: Press[] = [
   { outlet: 'Fondation Le Roch', date: '2023', title: 'Portrait d’entrepreneur — Paul Barbaste', href: 'https://fondationleroch-lesmousquetaires.org/portraits-entrepreneurs/paul-barbaste/' },
 ];
 
+export type Author = { name: string; affiliation?: string };
+
 export type Publication = {
   year: string;
   kind: T;
@@ -530,40 +540,142 @@ export type Publication = {
   href?: string;
   links?: { label: string; href: string }[];
   note?: T;
+  // scientific papers get their own page
+  slug?: string;
+  date?: string;
+  authorList?: Author[];
+  summary?: { en: string[]; fr: string[] };
+  keyPoints?: { en: string[]; fr: string[] };
+  topic?: T;
 };
+
+const PB: Author = { name: 'Paul Barbaste' };
 
 export const publications: Publication[] = [
   {
-    year: '2026', kind: { en: 'Preprint', fr: 'Preprint' },
+    slug: 'harness-engineering',
+    year: '2026', date: '2026-07-15', kind: { en: 'Preprint', fr: 'Preprint' },
+    topic: { en: 'AI agents', fr: 'Agents IA' },
     title: 'Harness Engineering: Anatomy, Architecture, and Evolution of Coding Agents — A Source-Code Study of Eleven Systems',
     venue: 'arXiv 2609.00006 · cs.SE', authors: 'P. Barbaste, T. Darrigol, G. Vu, T. Wiltberger',
+    authorList: [PB, { name: 'Tristan Darrigol' }, { name: 'Germain Vu' }, { name: 'Tom Wiltberger' }],
     href: 'https://arxiv.org/abs/2609.00006',
     links: [{ label: 'alphaXiv', href: 'https://www.alphaxiv.org/abs/2609.00006' }],
     note: { en: '#3 on alphaXiv in Multiagent systems, July 2026', fr: 'N°3 sur alphaXiv en Multiagent systems, juillet 2026' },
+    summary: {
+      en: [
+        'An AI agent is a model plus a harness: the runtime that connects the model to the world through a loop, tools, context management, safety controls, orchestration and extensions. This paper studies that runtime by reading the source code of eleven production coding agents: Claude Code, Codex CLI, Gemini CLI, Mistral Vibe, OpenHands, Aider, Mini-SWE-Agent, Hermes, Pi, OpenCode and OpenClaw, with the Omnigent meta-harness as a point of comparison.',
+        'It splits a harness into seven subsystems, compares how each agent implements them, and derives 13 cross-cutting observations and 29 recurring design patterns. Two things are missing everywhere, across about four million lines of code: no runtime uses a general-purpose agent framework, and none retrieves code with vector embeddings. Skills (SKILL.md) are now slightly more common than MCP.',
+        'The first eight agents were studied again three months after a first edition in April 2026, so the paper also tracks how the same harnesses changed over one quarter. Its conclusion: in the first half of 2026, the coding harness went from tool to platform. It ends with 18 design recommendations and a 90-line minimal harness.',
+      ],
+      fr: [
+        'Un agent IA, c’est un modèle plus un harness : le runtime qui relie le modèle au monde par une boucle, des outils, la gestion du contexte, des garde-fous, l’orchestration et des extensions. Cet article étudie ce runtime en lisant le code source de onze agents de code en production : Claude Code, Codex CLI, Gemini CLI, Mistral Vibe, OpenHands, Aider, Mini-SWE-Agent, Hermes, Pi, OpenCode et OpenClaw, avec le méta-harness Omnigent comme point de comparaison.',
+        'Il découpe un harness en sept sous-systèmes, compare la façon dont chaque agent les implémente, et en tire 13 observations transversales et 29 patterns de conception récurrents. Deux choses manquent partout, sur environ quatre millions de lignes de code : aucun runtime n’utilise de framework d’agents généraliste, et aucun ne retrouve le code par embeddings vectoriels. Les skills (SKILL.md) sont désormais un peu plus répandues que MCP.',
+        'Les huit premiers agents ont été réétudiés trois mois après une première édition d’avril 2026 : l’article suit donc aussi l’évolution des mêmes harness sur un trimestre. Sa conclusion : au premier semestre 2026, le harness de code est passé du statut d’outil à celui de plateforme. Il se termine par 18 recommandations de conception et un harness minimal de 90 lignes.',
+      ],
+    },
+    keyPoints: {
+      en: ['11 production coding agents', '~4M lines of code read', '29 design patterns', '18 recommendations'],
+      fr: ['11 agents de code en production', '~4 M de lignes de code lues', '29 patterns de conception', '18 recommandations'],
+    },
   },
   {
-    year: '2026', kind: { en: 'Preprint', fr: 'Preprint' },
+    slug: 'eeg-motor-imagery-portfolios',
+    year: '2026', date: '2026-07-24', kind: { en: 'Preprint', fr: 'Preprint' },
+    topic: { en: 'Brain-computer interfaces', fr: 'Interfaces cerveau-machine' },
     title: 'Subject-Level Heterogeneity in EEG Motor Imagery Decoding: A Large-Scale Benchmark and Portfolio-Based Reduction of the Search Space',
     venue: 'arXiv 2607.22778 · q-bio.NC', authors: 'X. Vasques, P. Barbaste, O. Oullier',
+    authorList: [{ name: 'Xavier Vasques' }, PB, { name: 'Olivier Oullier' }],
     href: 'https://arxiv.org/abs/2607.22778',
+    summary: {
+      en: [
+        'Decoding motor imagery from EEG is hard because people differ so much. This study benchmarks a wide range of decoding pipelines on three public datasets (Cho2017, PhysionetMI, Zhou2016), in a common MOABB setting and two frequency bands.',
+        'Covariance tangent-space projection and Common Spatial Patterns are the strongest families, but their order depends on the dataset, and averages hide large differences between people: 42 different best pipelines for the 52 subjects of Cho2017, and 93 for the 109 subjects of PhysionetMI.',
+        'The benchmark is then used to build small portfolios of K pipelines. A simple ranking-based heuristic gives the best trade-off: with 12 pipelines, a portfolio keeps 96.5% and 90.0% of the best achievable accuracy on the two largest datasets, which makes per-user personalization practical.',
+      ],
+      fr: [
+        'Décoder l’imagerie motrice à partir de l’EEG est difficile parce que les individus diffèrent beaucoup. Cette étude compare un large éventail de pipelines de décodage sur trois jeux de données publics (Cho2017, PhysionetMI, Zhou2016), dans un cadre MOABB commun et sur deux bandes de fréquence.',
+        'La projection dans l’espace tangent des covariances et les Common Spatial Patterns sont les familles les plus performantes, mais leur ordre dépend du jeu de données, et les moyennes masquent de grandes différences entre personnes : 42 meilleurs pipelines différents pour les 52 sujets de Cho2017, et 93 pour les 109 sujets de PhysionetMI.',
+        'Le benchmark sert ensuite à construire de petits portefeuilles de K pipelines. Une heuristique simple fondée sur le classement offre le meilleur compromis : avec 12 pipelines, un portefeuille conserve 96,5 % et 90,0 % de la meilleure précision atteignable sur les deux plus grands jeux de données, ce qui rend la personnalisation par utilisateur réaliste.',
+      ],
+    },
+    keyPoints: {
+      en: ['165 participants, 3 datasets', '93 best pipelines for 109 subjects', '12 pipelines keep up to 96.5% of the optimum'],
+      fr: ['165 participants, 3 jeux de données', '93 meilleurs pipelines pour 109 sujets', '12 pipelines gardent jusqu’à 96,5 % de l’optimum'],
+    },
   },
   {
-    year: '2026', kind: { en: 'Preprint', fr: 'Preprint' },
+    slug: 'friedman-nemenyi-eeg-benchmark',
+    year: '2026', date: '2026-06-23', kind: { en: 'Preprint', fr: 'Preprint' },
+    topic: { en: 'Brain-computer interfaces', fr: 'Interfaces cerveau-machine' },
     title: 'Average Rankings Mask Per-Subject Optimality: A Friedman-Nemenyi Benchmark of EEG Motor-Imagery BCI Decoders',
     venue: 'arXiv 2606.24394 · cs.HC', authors: 'X. Vasques, P. Barbaste, O. Oullier',
+    authorList: [{ name: 'Xavier Vasques' }, PB, { name: 'Olivier Oullier' }],
     href: 'https://arxiv.org/abs/2606.24394',
+    summary: {
+      en: [
+        'Is there one EEG decoding pipeline that is best for everyone? This paper tests that claim in its easiest form, where each model is trained and tested within a single session of a single participant.',
+        'Across 1,056 decoding configurations and more than 340,000 subject-level fits on three public motor-imagery datasets, it applies the standard statistics for comparing classifiers (Friedman, Nemenyi and Wilcoxon tests). Tangent-space and CSP methods lead on average, but on the largest cohort they are statistically indistinguishable.',
+        'Per person, the single best pipeline is optimal for only 35% of PhysionetMI participants, and choosing a pipeline per participant adds about seven accuracy points. Even in the easiest setting no pipeline dominates, which argues for participant-aware model selection rather than one universal decoder.',
+      ],
+      fr: [
+        'Existe-t-il un pipeline de décodage EEG meilleur pour tout le monde ? Cet article teste cette idée dans sa version la plus favorable, où chaque modèle est entraîné et testé au sein d’une seule session d’un seul participant.',
+        'Sur 1 056 configurations de décodage et plus de 340 000 entraînements par sujet, sur trois jeux de données publics d’imagerie motrice, il applique les tests statistiques de référence pour comparer des classifieurs (Friedman, Nemenyi et Wilcoxon). Les méthodes d’espace tangent et CSP arrivent en tête en moyenne, mais sur la plus grande cohorte elles sont statistiquement indiscernables.',
+        'Individuellement, le meilleur pipeline unique n’est optimal que pour 35 % des participants de PhysionetMI, et choisir un pipeline par participant fait gagner environ sept points de précision. Même dans le cas le plus simple, aucun pipeline ne domine : un argument pour une sélection de modèle adaptée à chaque participant plutôt qu’un décodeur universel.',
+      ],
+    },
+    keyPoints: {
+      en: ['1,056 configurations', '340,000+ subject-level fits', '+7 accuracy points with per-person selection'],
+      fr: ['1 056 configurations', '340 000+ entraînements par sujet', '+7 points de précision avec un choix par personne'],
+    },
   },
   {
-    year: '2026', kind: { en: 'Journal', fr: 'Revue' },
+    slug: 'consciousness-assessment-neuroadaptive-ai',
+    year: '2026', date: '2026-03', kind: { en: 'Journal', fr: 'Revue' },
+    topic: { en: 'Clinical neurotechnology', fr: 'Neurotechnologie clinique' },
     title: 'Improving consciousness assessment through neuroadaptive artificial intelligence and quantum-enhanced brain-computer interfaces',
     venue: 'Clinical Neurology and Neurosurgery', authors: 'O. Oullier, F. Roser, P. Barbaste, X. Vasques',
+    authorList: [{ name: 'Olivier Oullier' }, { name: 'F. Roser' }, PB, { name: 'Xavier Vasques' }],
     href: 'https://www.sciencedirect.com/science/article/abs/pii/S0303846726000880',
+    summary: {
+      en: [
+        'Patients with disorders of consciousness can be aware without being able to show it, because motor impairment hides the usual signs. Assessing consciousness reliably at the bedside remains a major clinical challenge.',
+        'The article argues that neuroadaptive AI could turn brain-computer interfaces from experimental systems into clinical tools that adapt to each patient, and that combining it with quantum computing could make these assessments more sensitive, faster and more reliable.',
+      ],
+      fr: [
+        'Des patients atteints de troubles de la conscience peuvent être conscients sans pouvoir le montrer, parce que leur atteinte motrice masque les signes habituels. Évaluer la conscience de façon fiable au chevet du patient reste un défi clinique majeur.',
+        'L’article défend l’idée que l’IA neuroadaptative pourrait faire passer les interfaces cerveau-machine du statut de systèmes expérimentaux à celui d’outils cliniques adaptés à chaque patient, et que l’associer au calcul quantique pourrait rendre ces évaluations plus sensibles, plus rapides et plus fiables.',
+      ],
+    },
   },
   {
-    year: '2025', kind: { en: 'Preprint', fr: 'Preprint' },
+    slug: 'rethinking-generalized-bcis',
+    year: '2025', date: '2025-12-02', kind: { en: 'Preprint', fr: 'Preprint' },
+    topic: { en: 'Brain-computer interfaces', fr: 'Interfaces cerveau-machine' },
     title: 'Rethinking Generalized BCIs: Benchmarking 340,000+ Unique Algorithmic Configurations for EEG Mental Command Decoding',
     venue: 'arXiv 2512.02978 · q-bio.NC', authors: 'P. Barbaste, O. Oullier, X. Vasques',
+    authorList: [
+      { name: 'Paul Barbaste', affiliation: 'Inclusive Brains · Wavestone · Human Technology Foundation' },
+      { name: 'Olivier Oullier', affiliation: 'MBZUAI · Inclusive Brains' },
+      { name: 'Xavier Vasques', affiliation: 'IBM Technology, IBM France Lab' },
+    ],
     href: 'https://arxiv.org/abs/2512.02978',
+    summary: {
+      en: [
+        'Brain-computer interfaces that work outside the lab must cope with how much EEG signals vary between people and within the same person. This benchmark evaluates more than 340,000 combinations of spatial and nonlinear EEG classification methods (Common Spatial Patterns, Riemannian geometry, functional connectivity, fractal and entropy features) on three open datasets.',
+        'The analysis works at the level of each participant and in two frequency bands. Tangent-space projection and CSP give the best average accuracy, but results depend on the dataset, and for some individuals nonlinear methods do better.',
+        'The conclusion is that no single decoder fits everyone. Practical BCIs will need adaptive, multimodal systems that adjust to each user.',
+      ],
+      fr: [
+        'Pour fonctionner hors du laboratoire, une interface cerveau-machine doit composer avec la variabilité des signaux EEG entre personnes et chez une même personne. Ce benchmark évalue plus de 340 000 combinaisons de méthodes de classification EEG spatiales et non linéaires (Common Spatial Patterns, géométrie riemannienne, connectivité fonctionnelle, descripteurs fractals et d’entropie) sur trois jeux de données ouverts.',
+        'L’analyse se fait au niveau de chaque participant et sur deux bandes de fréquence. La projection dans l’espace tangent et CSP donnent la meilleure précision moyenne, mais les résultats dépendent du jeu de données, et pour certaines personnes les méthodes non linéaires font mieux.',
+        'Conclusion : aucun décodeur ne convient à tout le monde. Les BCI utilisables au quotidien devront être adaptatives et multimodales, et s’ajuster à chaque utilisateur.',
+      ],
+    },
+    keyPoints: {
+      en: ['340,000+ configurations', '3 open EEG datasets', 'Per-participant analysis'],
+      fr: ['340 000+ configurations', '3 jeux de données EEG ouverts', 'Analyse par participant'],
+    },
   },
   {
     year: '2025', kind: { en: 'White paper', fr: 'Livre blanc' },
@@ -579,6 +691,8 @@ export const publications: Publication[] = [
     href: 'https://patents.google.com/patent/US12554328B2/en',
   },
 ];
+
+export const publicationPath = (slug: string, lang: Lang) => (lang === 'fr' ? `/fr/publications/${slug}/` : `/publications/${slug}/`);
 
 export const t = (v: T, lang: Lang) => v[lang];
 export const homePath = (lang: Lang) => (lang === 'fr' ? '/fr/' : '/');

@@ -12,7 +12,7 @@ import Timeline from './Timeline.astro';
 import Separator from './islands/Separator';
 import paul from '../assets/paul.jpg';
 import {
-  SITE, links, ui, projects, awards, press, publications, t, projectPath, type Lang,
+  SITE, links, ui, projects, awards, press, publications, t, projectPath, publicationPath, type Lang,
 } from '../data/content';
 
 interface Props { lang: Lang }
@@ -70,6 +70,7 @@ const grantAwards = awards.filter((a) => a.group === 'grant');
   path={path}
   altPath={altPath}
   jsonLd={[personLd, siteLd]}
+  skyMinDim={0}
 >
   <Hero
     client:load
@@ -238,8 +239,10 @@ const grantAwards = awards.filter((a) => a.group === 'grant');
     </ul>
   </section>
 
+  <Separator client:visible kind="aurora" />
+
   <!-- RESEARCH -->
-  <section id="research" class="mx-auto max-w-6xl px-5 pt-36 sm:px-8">
+  <section id="research" class="mx-auto max-w-6xl px-5 pt-4 sm:px-8">
     <span class="kicker">{t(ui.sections.research.kicker, lang)}</span>
     <h2 class="section-title mt-5" set:html={lang === 'fr' ? 'Publications & <em class="text-gradient">brevets</em>.' : 'Publications & <em class="text-gradient">patents</em>.'} />
     <ul class="mt-14 border-t border-line">
@@ -251,10 +254,10 @@ const grantAwards = awards.filter((a) => a.group === 'grant');
               <span class="rounded-full border border-violet-400/30 bg-violet-500/10 px-2.5 py-0.5 font-mono text-[11px] text-violet-200 md:ml-3">{t(p.kind, lang)}</span>
             </div>
             <div>
-              <div class="text-lg leading-snug">{p.href ? <a href={p.href} target="_blank" rel="noopener" class="hover:text-violet-300">{p.title} ↗</a> : p.title}</div>
+              <div class="text-lg leading-snug">{p.slug ? <a href={publicationPath(p.slug, lang)} class="hover:text-violet-300">{p.title} →</a> : p.href ? <a href={p.href} target="_blank" rel="noopener" class="hover:text-violet-300">{p.title} ↗</a> : p.title}</div>
               {p.authors && <div class="mt-1.5 text-sm text-white/60">{p.authors}</div>}
               <div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted">
-                <span>{p.venue}</span>
+                {p.slug && p.href ? <a href={p.href} target="_blank" rel="noopener" class="hover:text-white">{p.venue} ↗</a> : <span>{p.venue}</span>}
                 {p.links?.map((l) => <a href={l.href} target="_blank" rel="noopener" class="text-violet-200 hover:text-white">{l.label} ↗</a>)}
                 {p.note && <span class="rounded-full border border-amber-300/30 bg-amber-300/10 px-2.5 py-0.5 font-mono text-[11px] text-amber-200">{t(p.note, lang)}</span>}
               </div>

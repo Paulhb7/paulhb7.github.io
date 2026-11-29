@@ -1,0 +1,7 @@
+---
+import PublicationPage from '../../components/PublicationPage.astro';
+import { publications } from '../../data/content';
+export const getStaticPaths = () => publications.filter((p) => p.slug).map((pub) => ({ params: { slug: pub.slug }, props: { pub } }));
+const { pub } = Astro.props;
+---
+<PublicationPage lang="en" pub={pub} />

@@ -14,9 +14,10 @@ interface Props {
   image?: string;
   jsonLd?: object[];
   type?: 'website' | 'article';
+  skyMinDim?: number;
 }
 
-const { lang, title, description, path, altPath, image = '/og.png', jsonLd = [], type = 'website' } = Astro.props;
+const { lang, title, description, path, altPath, image = '/og.png', jsonLd = [], type = 'website', skyMinDim = 0.75 } = Astro.props;
 const canonical = new URL(path, SITE).href;
 const enUrl = new URL(lang === 'en' ? path : altPath, SITE).href;
 const frUrl = new URL(lang === 'fr' ? path : altPath, SITE).href;
@@ -79,7 +80,7 @@ const navItems = [
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-black">
       {lang === 'fr' ? 'Aller au contenu' : 'Skip to content'}
     </a>
-    <SkyBackground client:only="react" maxDim={0.82} />
+    <SkyBackground client:only="react" maxDim={0.9} minDim={skyMinDim} />
     <Nav client:load items={navItems} lang={lang} altHref={altPath} homeHref={base} />
     <main id="main">
       <slot />

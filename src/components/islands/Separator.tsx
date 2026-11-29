@@ -1,8 +1,9 @@
 import Orb from '../rb/Orb';
 import Threads from '../rb/Threads';
 import LightRays from '../rb/LightRays';
+import Aurora from '../rb/Aurora';
 
-type Kind = 'orb' | 'threads' | 'rays';
+type Kind = 'orb' | 'threads' | 'rays' | 'aurora';
 
 const fade = {
   WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%)',
@@ -21,6 +22,13 @@ export default function Separator({ kind }: { kind: Kind }) {
     return (
       <div className="relative h-[min(42vh,380px)] w-full" style={fade} aria-hidden="true">
         <Threads color="#a78bfa" accentColor="#7dd3fc" amplitude={1.2} distance={0.2} lineCount={36} enableMouseInteraction />
+      </div>
+    );
+  }
+  if (kind === 'aurora') {
+    return (
+      <div className="relative h-[min(50vh,440px)] w-full" style={fade} aria-hidden="true">
+        <Aurora colorStops={['#7dd3fc', '#8b5cf6', '#f0abfc']} amplitude={1.1} blend={0.55} speed={0.6} />
       </div>
     );
   }
