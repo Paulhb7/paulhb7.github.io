@@ -36,12 +36,12 @@ export const ui = {
       fr: 'Paul Barbaste · Forward Deployed Engineer · Agents IA, BCI, données spatiales',
     },
     description: {
-      en: 'Paul Barbaste, Forward Deployed Engineer at H Company in Paris. Co-founder of Inclusive Brains (brain-computer interfaces, Paris 2024 Olympic torch relay). Projects on AI agents, neurotech and NASA data; hackathon awards from Google DeepMind, IBM, NASA and Hugging Face.',
-      fr: 'Paul Barbaste, Forward Deployed Engineer chez H Company à Paris. Cofondateur d’Inclusive Brains (interfaces cerveau-machine, relais de la flamme olympique Paris 2024). Projets sur les agents IA, les neurotechnologies et les données NASA ; prix Google DeepMind, IBM, NASA et Hugging Face.',
+      en: 'Paul Barbaste works on applied AI in production and applied research. Forward Deployed Engineer at H Company, co-founder of Inclusive Brains (brain-computer interfaces, Paris 2024 torch relay), US patent holder, hackathon awards from Google DeepMind, IBM, NASA and Hugging Face.',
+      fr: 'Paul Barbaste travaille entre l’IA appliquée en production et la recherche appliquée. Forward Deployed Engineer chez H Company, cofondateur d’Inclusive Brains (interfaces cerveau-machine, relais de la flamme Paris 2024), titulaire d’un brevet américain, primé par Google DeepMind, IBM, NASA et Hugging Face.',
     },
   },
   hero: {
-    eyebrow: { en: 'Forward Deployed Engineer · Paris', fr: 'Forward Deployed Engineer · Paris' },
+    eyebrow: { en: 'Applied AI in production · Applied research · Paris', fr: 'IA appliquée en production · Recherche appliquée · Paris' },
     lead: { en: 'I build', fr: 'Je construis des' },
     rotating: {
       en: ['AI agents for companies', 'brain-computer interfaces', 'tools for astronomers', 'rare-disease research tools'],
@@ -57,17 +57,18 @@ export const ui = {
     cardStatus: { en: '@ H Company', fr: '@ H Company' },
     cardContact: { en: 'Email me', fr: 'M’écrire' },
   },
-  stats: [
-    { value: 35000, suffix: '', label: { en: 'developers in the Google DeepMind Gemini 3 hackathon — Top 10 winner', fr: 'développeurs au hackathon Google DeepMind Gemini 3 — lauréat Top 10' } },
-    { value: 105000, suffix: '', label: { en: 'NASA Space Apps participants — Global Nominee (top 1%)', fr: 'participants NASA Space Apps — Global Nominee (top 1 %)' } },
-    { value: 1, suffix: 'st', suffixFr: 're', label: { en: 'place out of ~5,000 developers at the IBM AI Agent Hackathon', fr: 'place sur ~5 000 développeurs au hackathon IBM AI Agents' } },
-    { value: 1, suffix: '', label: { en: 'US patent on generative-AI brain-computer interfaces', fr: 'brevet américain sur les interfaces cerveau-machine à IA générative' } },
-  ],
+  stats: {
+    hackathons: { en: 'hackathon awards: Google DeepMind, IBM, Hugging Face, NASA, United Nations', fr: 'hackathons primés : Google DeepMind, IBM, Hugging Face, NASA, ONU' },
+    prizes: { en: 'prizes & grants: Institut Choiseul, Le Point, Bpifrance, Polytechnique, HEC', fr: 'prix & bourses : Institut Choiseul, Le Point, Bpifrance, Polytechnique, HEC' },
+    patents: { en: 'US patent on generative-AI brain-computer interfaces', fr: 'brevet américain sur les interfaces cerveau-machine à IA générative' },
+    papers: { en: 'scientific papers on brain-computer interfaces and coding agents', fr: 'articles scientifiques sur les interfaces cerveau-machine et les agents de code' },
+    papersCount: 4,
+  },
   about: {
     kicker: { en: 'About', fr: 'À propos' },
     text: {
-      en: 'I’m an engineer based in Paris. At H Company I deploy computer-use agents for enterprise customers. Before that I led applied AI work at Wavestone, and I co-founded Inclusive Brains, where I built the brain-computer interface used at the Paris 2024 torch relay. Outside work I enter hackathons and build open-source tools on public science data.',
-      fr: 'Je suis ingénieur, à Paris. Chez H Company, je déploie des agents computer-use chez des clients grands comptes. Avant, j’ai dirigé des projets d’IA appliquée chez Wavestone, et j’ai cofondé Inclusive Brains, où j’ai construit l’interface cerveau-machine utilisée au relais de la flamme de Paris 2024. À côté, je participe à des hackathons et je publie des outils open source sur des données scientifiques publiques.',
+      en: 'My work is split between applied AI in production and applied research. On the production side, I deploy computer-use agents for enterprise customers at H Company, after leading applied AI projects at Wavestone. On the research side, I co-founded Inclusive Brains and built the brain-computer interface used at the Paris 2024 torch relay, which led to a US patent and scientific papers; I also teach neuroscience & AI at HEC × Polytechnique. Hackathons and open-source science tools sit in between.',
+      fr: 'Mon travail se partage entre l’IA appliquée en production et la recherche appliquée. Côté production, je déploie des agents computer-use chez des clients grands comptes avec H Company, après avoir dirigé des projets d’IA appliquée chez Wavestone. Côté recherche, j’ai cofondé Inclusive Brains et construit l’interface cerveau-machine utilisée au relais de la flamme de Paris 2024, ce qui a donné un brevet américain et des articles scientifiques ; j’enseigne aussi les neurosciences et l’IA à HEC × Polytechnique. Entre les deux : des hackathons et des outils scientifiques open source.',
     },
     pillars: [
       {
@@ -448,6 +449,7 @@ export const awards: Award[] = [
   { group: 'code', rank: { en: 'Finalist', fr: 'Finaliste' }, year: '2025', title: 'Call for Code', org: 'United Nations · IBM', text: { en: 'Finalist among 50,000+ participants with an AI climate agent.', fr: 'Finaliste parmi plus de 50 000 participants avec un agent IA pour le climat.' } },
   { group: 'grant', rank: { en: 'Laureate', fr: 'Lauréat' }, year: '2026', title: 'Les 40 qui (re)créent du lien', org: 'Institut Choiseul', href: 'https://www.choiseul.info/palmares/les-40-qui-recreent-du-lien-2026/', text: { en: 'One of 40 under-40s strengthening social ties across France, for building accessibility through open source and agentic AI.', fr: 'Parmi les 40 moins de 40 ans qui renforcent le lien en France, pour l’accessibilité par l’open source et l’IA agentique.' } },
   { group: 'grant', rank: { en: 'Top 100', fr: 'Top 100' }, year: '2024', title: 'French Inventors — AI', org: 'Le Point', text: { en: 'Listed among France’s top 100 inventors in AI for the Inclusive Brains BCIs.', fr: 'Classé parmi les 100 inventeurs français de l’IA pour les BCI d’Inclusive Brains.' } },
+  { group: 'grant', rank: { en: 'Two awards', fr: 'Deux prix' }, year: '2023', title: 'Trophée Handitech', org: 'Bpifrance', text: { en: 'Two awards for Inclusive Brains’ work on accessibility for people with disabilities.', fr: 'Deux prix pour le travail d’Inclusive Brains sur l’accessibilité des personnes en situation de handicap.' } },
   { group: 'grant', rank: { en: 'Laureate', fr: 'Lauréat' }, year: '2023', title: 'X-GRANT High Impact & X-IMPACT Tech', org: 'Fondation Polytechnique', text: { en: 'Research grant for Inclusive Brains’ BCI platform for disability inclusion.', fr: 'Bourse de recherche pour la plateforme BCI d’Inclusive Brains au service du handicap.' } },
   { group: 'grant', rank: { en: 'Laureate', fr: 'Lauréat' }, year: '2022', title: 'Prix Coup de Pouce', org: 'HEC · Fondation Le Roch', text: { en: 'HEC Paris entrepreneurship prize for the early stage of Inclusive Brains.', fr: 'Prix entrepreneuriat HEC Paris pour les débuts d’Inclusive Brains.' } },
 ];
@@ -477,3 +479,73 @@ export const publications: Publication[] = [
 export const t = (v: T, lang: Lang) => v[lang];
 export const homePath = (lang: Lang) => (lang === 'fr' ? '/fr/' : '/');
 export const projectPath = (slug: string, lang: Lang) => (lang === 'fr' ? `/fr/projects/${slug}/` : `/projects/${slug}/`);
+
+export type TimelineItem = {
+  side: 'pro' | 'project';
+  period: T;
+  title: string;
+  titleFr?: string;
+  role?: T;
+  text: T;
+  slug?: string;
+  href?: string;
+};
+
+export type TimelineYear = { year: string; items: TimelineItem[] };
+
+const now = { en: 'now', fr: 'auj.' };
+const span = (a: string, b?: string) => ({ en: `${a} – ${b ?? now.en}`, fr: `${a} – ${b ?? now.fr}` });
+const one = (a: string) => ({ en: a, fr: a });
+
+export const timeline: TimelineYear[] = [
+  {
+    year: '2026',
+    items: [
+      { side: 'pro', period: span('2026'), title: 'H Company', role: { en: 'Implementation Strategist · FDE', fr: 'Implementation Strategist · FDE' }, text: { en: 'Deploying computer-use agents for enterprise customers.', fr: 'Déploiement d’agents computer-use chez des clients grands comptes.' } },
+      { side: 'project', period: one('2026'), title: 'OrphaFold', slug: 'orphafold', text: { en: 'Rare-disease research agents. Top 10 at the Google DeepMind Gemini 3 hackathon.', fr: 'Agents de recherche sur les maladies rares. Top 10 au hackathon Google DeepMind Gemini 3.' } },
+      { side: 'project', period: one('2026'), title: 'Blinking Sky', slug: 'blinking-sky', text: { en: 'NASA SPHEREx images in the browser, for NASA Space Apps 2026.', fr: 'Les images SPHEREx de la NASA dans le navigateur, pour NASA Space Apps 2026.' } },
+      { side: 'project', period: one('2026'), title: 'Project Atlas', slug: 'project-atlas', text: { en: 'A WebGPU atlas of the Universe.', fr: 'Un atlas WebGPU de l’Univers.' } },
+    ],
+  },
+  {
+    year: '2025',
+    items: [
+      { side: 'pro', period: span('2025', '2026'), title: 'Wavestone', role: { en: 'Senior AI Applied Engineer · AI Lab Tech Lead', fr: 'Senior AI Applied Engineer · Tech Lead AI Lab' }, text: { en: 'Agent applications for energy and banking clients, internal agent platform, Agentic AI Playbook.', fr: 'Applications d’agents pour l’énergie et la banque, plateforme agentique interne, Agentic AI Playbook.' } },
+      { side: 'project', period: one('2025'), title: 'Climate AI Hive', slug: 'climate-ai-hive', text: { en: 'Climate plans for cities. 1st place, IBM AI Agent hackathon.', fr: 'Plans climat pour les villes. 1re place au hackathon IBM AI Agents.' } },
+      { side: 'project', period: one('2025'), title: 'Sentinel One', slug: 'sentinel-one', text: { en: 'Security agents on MCP. 2nd place, Hugging Face hackathon.', fr: 'Agents de sécurité sur MCP. 2e place au hackathon Hugging Face.' } },
+      { side: 'project', period: one('2025'), title: 'The Astronomists', slug: 'the-astronomists', text: { en: 'Exoplanet agents. NASA Space Apps Global Nominee.', fr: 'Agents pour les exoplanètes. Global Nominee NASA Space Apps.' } },
+    ],
+  },
+  {
+    year: '2023',
+    items: [
+      { side: 'pro', period: span('2023'), title: 'HEC Paris × École Polytechnique', role: { en: 'Head of Track, Neuroscience & AI', fr: 'Responsable du parcours Neurosciences & IA' }, text: { en: 'Curriculum design and teaching for graduate students.', fr: 'Conception du parcours et enseignement en master.' } },
+    ],
+  },
+  {
+    year: '2022',
+    items: [
+      { side: 'project', period: span('2022', '2024'), title: 'Prometheus BCI', slug: 'prometheus-bci', text: { en: 'Multimodal brain-computer interface, used at the Paris 2024 torch relay.', fr: 'Interface cerveau-machine multimodale, utilisée au relais de la flamme de Paris 2024.' } },
+    ],
+  },
+  {
+    year: '2021',
+    items: [
+      { side: 'pro', period: span('2021'), title: 'Inclusive Brains', role: { en: 'Co-founder & CTO → AI Researcher', fr: 'Cofondateur & CTO → Chercheur IA' }, text: { en: 'Neurotech startup building open-source brain-computer interfaces for accessibility.', fr: 'Startup neurotech qui construit des interfaces cerveau-machine open source pour l’accessibilité.' } },
+      { side: 'pro', period: { en: 'until 2021', fr: 'jusqu’en 2021' }, title: 'Sciences Po · HEC Paris × École Polytechnique', role: { en: 'Education', fr: 'Études' }, text: { en: 'Sciences Po Strasbourg, then the X-Entrepreneur master at HEC and École Polytechnique.', fr: 'Sciences Po Strasbourg, puis le master X-Entrepreneur d’HEC et de l’École polytechnique.' } },
+    ],
+  },
+  {
+    year: '2019',
+    items: [
+      { side: 'pro', period: { en: 'before 2021', fr: 'avant 2021' }, title: 'Cybersecurity', titleFr: 'Cybersécurité', role: { en: 'Analyst', fr: 'Analyste' }, text: { en: 'Threat intelligence work alongside my studies.', fr: 'Analyse de menaces en parallèle de mes études.' } },
+      { side: 'project', period: one('2019'), title: 'Richelieu', href: 'https://github.com/tarraschk/richelieu', text: { en: 'The most common French passwords from public leaks, for security audits. With Maxime Alay-Eddine; 370+ GitHub stars.', fr: 'Les mots de passe français les plus courants issus de fuites publiques, pour les audits de sécurité. Avec Maxime Alay-Eddine ; plus de 370 étoiles GitHub.' } },
+    ],
+  },
+  {
+    year: '2018',
+    items: [
+      { side: 'project', period: span('2018', '2020'), title: 'JEDI', text: { en: 'My first BCI: an EEG headset to steer a BB-8 droid by thought. Two and a half years to a working prototype; covered by M6.', fr: 'Ma première BCI : un casque EEG pour piloter un droïde BB-8 par la pensée. Deux ans et demi jusqu’au premier prototype ; reportage sur M6.' } },
+    ],
+  },
+];

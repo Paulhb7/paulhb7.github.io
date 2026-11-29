@@ -1,0 +1,102 @@
+---
+import Reveal from './Reveal.astro';
+import { timeline, t, projectPath, type Lang, type TimelineItem } from '../data/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const labels = {
+  pro: lang === 'fr' ? 'Expériences' : 'Work',
+  project: lang === 'fr' ? 'Projets perso' : 'Side projects',
+};
+const hrefOf = (i: TimelineItem) => (i.slug ? projectPath(i.slug, lang) : i.href);
+---
+
+<div class="timeline relative mt-14">
+  <!-- legend -->
+  <div class="mb-10 hidden grid-cols-[1fr_88px_1fr] font-mono text-xs uppercase tracking-widest md:grid">
+    <div class="text-right text-sky-300/80">{labels.pro}</div>
+    <div />
+    <div class="text-fuchsia-300/80">{labels.project}</div>
+  </div>
+
+  <!-- axis -->
+  <div class="pointer-events-none absolute bottom-0 left-[11px] top-0 w-px bg-white/10 md:left-1/2 md:top-12 md:-translate-x-1/2" aria-hidden="true">
+    <div class="timeline-fill absolute inset-x-0 top-0 origin-top bg-gradient-to-b from-sky-300 via-violet-500 to-fuchsia-300" style="height:100%; transform:scaleY(0)" />
+  </div>
+
+  <ol class="relative space-y-14 md:space-y-16">
+    {timeline.map((y) => {
+      const pro = y.items.filter((i) => i.side === 'pro');
+      const proj = y.items.filter((i) => i.side === 'project');
+      return (
+        <li class="relative">
+          <Reveal class="relative pl-10 md:grid md:grid-cols-[1fr_88px_1fr] md:items-start md:pl-0">
+            <!-- year marker -->
+            <div class="mb-4 md:order-2 md:mb-0 md:flex md:flex-col md:items-center md:gap-3 md:pt-6">
+              <span class="absolute left-[6px] top-[5px] h-2.5 w-2.5 rounded-full bg-white shadow-[0_0_0_4px_#05050a,0_0_18px_rgba(167,139,250,0.9)] md:static" />
+              <span class="font-mono text-sm font-medium tracking-wider text-white md:rounded-full md:border md:border-white/10 md:bg-[#0b0b14] md:px-3 md:py-1">{y.year}</span>
+            </div>
+
+            <!-- pro (left) -->
+            <div class="space-y-4 md:order-1 md:pr-2 md:text-right">
+              {pro.map((i) => (
+                <article class="rounded-2xl border border-sky-300/15 bg-sky-300/[0.03] p-5">
+                  <div class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-sky-300/80 md:justify-end">
+                    <span class="md:hidden">{labels.pro} ·</span>{t(i.period, lang)}
+                  </div>
+                  <h3 class="mt-2 text-lg font-semibold tracking-tight">{lang === 'fr' && i.titleFr ? i.titleFr : i.title}</h3>
+                  {i.role && <div class="text-sm text-white/70">{t(i.role, lang)}</div>}
+                  <p class="mt-2 text-sm leading-relaxed text-muted">{t(i.text, lang)}</p>
+                </article>
+              ))}
+            </div>
+
+            <!-- projects (right) -->
+            <div class:list={['space-y-4 md:order-3 md:pl-2', pro.length ? 'mt-4 md:mt-0' : '']}>
+              {proj.map((i) => {
+                const href = hrefOf(i);
+                const external = !!i.href && !i.slug;
+                const Tag = href ? 'a' : 'article';
+                return (
+                  <Tag
+                    href={href}
+                    target={external ? '_blank' : undefined}
+                    rel={external ? 'noopener' : undefined}
+                    class:list={['group block rounded-2xl border border-fuchsia-300/15 bg-fuchsia-300/[0.03] p-5', href && 'transition hover:border-fuchsia-300/40 hover:bg-fuchsia-300/[0.06]']}
+                  >
+                    <div class="font-mono text-[11px] uppercase tracking-wider text-fuchsia-300/80">
+                      <span class="md:hidden">{labels.project} · </span>{t(i.period, lang)}
+                    </div>
+                    <h3 class="mt-2 text-lg font-semibold tracking-tight">
+                      {i.title}
+                      {href && <span class="ml-1 inline-block text-white/40 transition group-hover:translate-x-0.5 group-hover:text-white">{external ? '↗' : '→'}</span>}
+                    </h3>
+                    <p class="mt-2 text-sm leading-relaxed text-muted">{t(i.text, lang)}</p>
+                  </Tag>
+                );
+              })}
+            </div>
+          </Reveal>
+        </li>
+      );
+    })}
+  </ol>
+</div>
+
+<script>
+  const fills = document.querySelectorAll<HTMLElement>('.timeline');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const update = () => {
+    fills.forEach((tl) => {
+      const fill = tl.querySelector<HTMLElement>('.timeline-fill');
+      if (!fill) return;
+      if (reduce) { fill.style.transform = 'scaleY(1)'; return; }
+      const r = tl.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (window.innerHeight * 0.6 - r.top) / r.height));
+      fill.style.transform = `scaleY(${p.toFixed(4)})`;
+    });
+  };
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+</script>

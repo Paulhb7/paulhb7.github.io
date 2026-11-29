@@ -8,9 +8,10 @@ import PressLoop from './islands/PressLoop';
 import BlurText from './rb/BlurText';
 import SpotlightCard from './rb/SpotlightCard';
 import Reveal from './Reveal.astro';
+import Timeline from './Timeline.astro';
 import paul from '../assets/paul.jpg';
 import {
-  SITE, links, ui, experience, projects, awards, press, publications, t, projectPath, type Lang,
+  SITE, links, ui, projects, awards, press, publications, t, projectPath, type Lang,
 } from '../data/content';
 
 interface Props { lang: Lang }
@@ -18,11 +19,12 @@ const { lang } = Astro.props;
 const path = lang === 'fr' ? '/fr/' : '/';
 const altPath = lang === 'fr' ? '/' : '/fr/';
 
-const stats = ui.stats.map((s) => ({
-  value: s.value,
-  suffix: lang === 'fr' && 'suffixFr' in s ? (s.suffixFr as string) : s.suffix,
-  label: t(s.label, lang),
-}));
+const stats = [
+  { value: awards.filter((a) => a.group === 'code').length, suffix: '', label: t(ui.stats.hackathons, lang) },
+  { value: awards.filter((a) => a.group === 'grant').length, suffix: '', label: t(ui.stats.prizes, lang) },
+  { value: publications.filter((p) => p.kind.en === 'Patent').length, suffix: '', label: t(ui.stats.patents, lang) },
+  { value: ui.stats.papersCount, suffix: '', label: t(ui.stats.papers, lang) },
+];
 
 const personLd = {
   '@context': 'https://schema.org',
@@ -115,22 +117,7 @@ const grantAwards = awards.filter((a) => a.group === 'grant');
   <section id="experience" class="mx-auto max-w-6xl px-5 pt-36 sm:px-8">
     <span class="kicker">{t(ui.sections.work.kicker, lang)}</span>
     <h2 class="section-title mt-5" set:html={lang === 'fr' ? 'Mon <em class="text-gradient">parcours</em>.' : 'Where I’ve <em class="text-gradient">worked</em>.'} />
-    <ol class="mt-14 border-t border-line">
-      {experience.map((e) => (
-        <li class="border-b border-line">
-          <Reveal class="grid gap-3 py-9 md:grid-cols-[180px_1fr] md:gap-10">
-            <div class="font-mono text-xs uppercase tracking-widest text-faint md:pt-1.5">{t(e.period, lang)}</div>
-            <div>
-              <h3 class="text-2xl font-semibold tracking-tight">
-                {e.url ? <a href={e.url} target="_blank" rel="noopener" class="transition hover:text-violet-300">{e.org}</a> : e.org}
-              </h3>
-              <div class="mt-1 text-sm text-violet-200/80">{t(e.role, lang)}</div>
-              <p class="mt-4 max-w-3xl leading-relaxed text-muted">{t(e.text, lang)}</p>
-            </div>
-          </Reveal>
-        </li>
-      ))}
-    </ol>
+    <Timeline lang={lang} />
   </section>
 
   <!-- PROJECTS -->
