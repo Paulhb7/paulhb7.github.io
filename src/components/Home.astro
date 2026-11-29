@@ -9,6 +9,7 @@ import BlurText from './rb/BlurText';
 import SpotlightCard from './rb/SpotlightCard';
 import Reveal from './Reveal.astro';
 import Timeline from './Timeline.astro';
+import Separator from './islands/Separator';
 import paul from '../assets/paul.jpg';
 import {
   SITE, links, ui, projects, awards, press, publications, t, projectPath, type Lang,
@@ -89,7 +90,7 @@ const grantAwards = awards.filter((a) => a.group === 'grant');
   </section>
 
   <!-- ABOUT -->
-  <section class="mx-auto max-w-6xl px-5 pt-32 sm:px-8">
+  <section class="mx-auto max-w-6xl px-5 pt-32 pb-4 sm:px-8">
     <span class="kicker">{t(ui.about.kicker, lang)}</span>
     {ui.about.text[lang].map((para, i) => (
       <BlurText
@@ -116,14 +117,18 @@ const grantAwards = awards.filter((a) => a.group === 'grant');
   </section>
 
   <!-- EXPERIENCE -->
-  <section id="experience" class="mx-auto max-w-6xl px-5 pt-36 sm:px-8">
+  <Separator client:visible kind="orb" />
+
+  <section id="experience" class="mx-auto max-w-6xl px-5 pt-4 sm:px-8">
     <span class="kicker">{t(ui.sections.work.kicker, lang)}</span>
     <h2 class="section-title mt-5" set:html={lang === 'fr' ? 'Mon <em class="text-gradient">parcours</em>.' : 'Where I’ve <em class="text-gradient">worked</em>.'} />
     <Timeline lang={lang} />
   </section>
 
+  <Separator client:visible kind="threads" />
+
   <!-- PROJECTS -->
-  <section id="projects" class="mx-auto max-w-6xl px-5 pt-36 sm:px-8">
+  <section id="projects" class="mx-auto max-w-6xl px-5 pt-4 sm:px-8">
     <span class="kicker">{t(ui.sections.projects.kicker, lang)}</span>
     <h2 class="section-title mt-5" set:html={lang === 'fr' ? 'Projets <em class="text-gradient">choisis</em>.' : 'Selected <em class="text-gradient">work</em>.'} />
     <p class="mt-5 max-w-xl text-lg text-muted">{t(ui.sections.projects.sub, lang)}</p>
@@ -169,8 +174,10 @@ const grantAwards = awards.filter((a) => a.group === 'grant');
     </div>
   </section>
 
+  <Separator client:visible kind="rays" />
+
   <!-- AWARDS -->
-  <section id="awards" class="mx-auto max-w-6xl px-5 pt-36 sm:px-8">
+  <section id="awards" class="mx-auto max-w-6xl px-5 pt-4 sm:px-8">
     <span class="kicker">{t(ui.sections.awards.kicker, lang)}</span>
     <h2 class="section-title mt-5" set:html={lang === 'fr' ? 'Prix & <em class="text-gradient">distinctions</em>.' : 'Awards & <em class="text-gradient">grants</em>.'} />
     <div class="mt-14 grid gap-12 lg:grid-cols-2">
