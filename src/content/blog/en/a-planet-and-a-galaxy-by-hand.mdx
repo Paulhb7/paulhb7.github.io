@@ -27,13 +27,15 @@ import hermesSpectrum from '../../../assets/blog/thousand-eyes/hermes_spectrum.j
 import hermesArtist from '../../../assets/blog/thousand-eyes/hermes_artist.jpg';
 import top20 from '../../../assets/blog/thousand-eyes/top20_atlas.jpg';
 
+I joined H Company in the forward deployed engineering team, but I come from research, mostly on EEG signals: I co-founded [Inclusive Brains](/projects/prometheus-bci/) and built the brain-computer interface used at the Paris 2024 torch relay. The way of working I kept from both is the same: find a complex process that an expert does by hand, learn it by doing it yourself, then scale it with agents. This post is me trying that method on astronomy.
+
 H Company published the full story last week: [A thousand pairs of eyes on the sky](https://hcompany.ai/newsroom/a-thousand-pairs-of-eyes). This is my version: what I found by hand, what a thousand agents found after, and every one of the 465 galaxies at the end.
 
 ## It started at NASA Space Apps
 
 In 2025 I entered the NASA Space Apps Challenge with [The Astronomists](/projects/the-astronomists/), agents that help classify exoplanet candidates. It was selected as a Global Nominee. The idea I kept from it is simple: search public data for what no list contains, then try hard to make each find go away.
 
-At H, I am a forward deployed engineer. The job is to sit next to an expert, learn a task by hand, then scale it with agents. I wanted to try that on the night sky, where the expert never answers questions.
+The night sky was a good test for the method: the data are public, the checks are well known, and the expert never answers questions.
 
 <Figure wide src={wholeSky} alt="The whole sky with the 10,409 planetary systems searched and the three stars with a new planet candidate, then a zoom on one of them" caption="The whole sky, with the 10,409 planetary systems searched (blue) and the three stars with a new planet candidate, then a zoom on one of them down to the shadow of its planet. Credit: TESS (NASA / MAST), Pan-STARRS1 (STScI), unWISE and WISE (NASA / IPAC). Composition: H Company." />
 
@@ -80,6 +82,8 @@ Then a surprise. In 2017 the Gaia satellite recorded a brief flash at that exact
 <Figure narrow src={hermesArtist} alt="Artist's impression of Hermes: a thin spiral galaxy seen edge-on behind a bright foreground star" caption="Artist's impression, not an observation: only the edge-on shape and the bright star in front come from the real infrared image." />
 
 ## Then, twelve thousand fields
+
+Why hydrogen? Most galaxies, spirals especially, hold large amounts of cold hydrogen gas. That gas gives off a faint radio line at a wavelength of 21 cm, which goes straight through the dust that hides starlight. And because galaxies move away from us with the expansion of the Universe, the line arrives shifted: the shift gives the galaxy's speed, and the speed gives its distance. So a hydrogen source behind the Milky Way says that something is there, and how far away, even when no image shows it. What it does not give is a picture of the galaxy.
 
 Behind the Milky Way, FAST lists 12,284 hydrogen sources with no known galaxy. With Holo agents, each of them got the same careful look I had given Hermes, in visible and in infrared light. One look can be wrong, so each field got three independent looks, and a galaxy was kept only when two of three agreed.
 

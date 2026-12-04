@@ -27,13 +27,15 @@ import hermesSpectrum from '../../../assets/blog/thousand-eyes/hermes_spectrum.j
 import hermesArtist from '../../../assets/blog/thousand-eyes/hermes_artist.jpg';
 import top20 from '../../../assets/blog/thousand-eyes/top20_atlas.jpg';
 
+J’ai rejoint H Company dans l’équipe forward deployed engineering, mais je viens de la recherche, surtout sur les signaux EEG : j’ai cofondé [Inclusive Brains](/fr/projects/prometheus-bci/) et construit l’interface cerveau-machine utilisée au relais de la flamme de Paris 2024. La façon de travailler que j’en ai gardée est la même des deux côtés : repérer un processus complexe qu’un expert fait à la main, l’apprendre en le faisant soi-même, puis le passer à l’échelle avec des agents. Ce billet, c’est cette méthode appliquée à l’astronomie.
+
 H Company a publié l’histoire complète la semaine dernière : [A thousand pairs of eyes on the sky](https://hcompany.ai/newsroom/a-thousand-pairs-of-eyes) (en anglais). Voici ma version : ce que j’ai trouvé à la main, ce que mille agents ont trouvé ensuite, et chacune des 465 galaxies à la fin.
 
 ## Tout est parti de NASA Space Apps
 
 En 2025, j’ai participé au NASA Space Apps Challenge avec [The Astronomists](/fr/projects/the-astronomists/), des agents qui aident à classer des candidates exoplanètes. Le projet a été sélectionné Global Nominee. L’idée que j’en ai gardée est simple : chercher dans les données publiques ce qu’aucune liste ne contient, puis tout faire pour que chaque trouvaille disparaisse.
 
-Chez H, je suis forward deployed engineer. Le métier consiste à s’asseoir à côté d’un expert, apprendre une tâche à la main, puis la passer à l’échelle avec des agents. J’ai voulu essayer sur le ciel, un expert qui ne répond jamais aux questions.
+Le ciel était un bon terrain pour tester la méthode : les données sont publiques, les vérifications sont bien connues, et l’expert ne répond jamais aux questions.
 
 <Figure wide src={wholeSky} alt="Le ciel entier avec les 10 409 systèmes planétaires fouillés et les trois étoiles avec une nouvelle candidate, puis un zoom sur l’une d’elles" caption="Le ciel entier, avec les 10 409 systèmes planétaires fouillés (en bleu) et les trois étoiles avec une nouvelle candidate planète, puis un zoom sur l’une d’elles jusqu’à l’ombre de sa planète. Crédit : TESS (NASA / MAST), Pan-STARRS1 (STScI), unWISE et WISE (NASA / IPAC). Composition : H Company." />
 
@@ -80,6 +82,8 @@ Puis une surprise. En 2017, le satellite Gaia avait enregistré un bref flash à
 <Figure narrow src={hermesArtist} alt="Vue d’artiste d’Hermes : une fine galaxie spirale vue par la tranche derrière une étoile brillante" caption="Vue d’artiste, pas une observation : seules la forme vue par la tranche et l’étoile brillante devant viennent de la vraie image infrarouge." />
 
 ## Puis, douze mille champs
+
+Pourquoi l’hydrogène ? La plupart des galaxies, surtout les spirales, contiennent de grandes quantités d’hydrogène froid. Ce gaz émet une faible raie radio, à 21 cm de longueur d’onde, qui traverse la poussière qui cache la lumière des étoiles. Et comme les galaxies s’éloignent de nous avec l’expansion de l’Univers, la raie arrive décalée : le décalage donne la vitesse de la galaxie, et la vitesse donne sa distance. Une source d’hydrogène derrière la Voie lactée dit donc qu’il y a quelque chose, et à quelle distance, même quand aucune image ne le montre. Ce qu’elle ne donne pas, c’est une image de la galaxie.
 
 Derrière la Voie lactée, FAST liste 12 284 sources d’hydrogène sans galaxie connue. Avec des agents Holo, chacune a eu le même regard attentif que j’avais porté sur Hermes, en lumière visible et en infrarouge. Un regard peut se tromper, donc chaque champ a eu trois regards indépendants, et une galaxie n’était gardée que si deux sur trois étaient d’accord.
 
