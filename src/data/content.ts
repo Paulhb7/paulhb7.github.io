@@ -53,8 +53,8 @@ export const ui = {
       fr: ['agents IA pour les entreprises', 'interfaces cerveau-machine', 'outils pour astronomes', 'outils de recherche sur les maladies rares'],
     },
     intro: {
-      en: 'Senior AI Applied Engineer (FDE & research) & Computer Scientist at H Company. Co-founder of Inclusive Brains, whose brain-computer interface carried the Paris 2024 Olympic flame. I teach neuroscience & AI at HEC Paris × École Polytechnique.',
-      fr: 'Senior AI Applied Engineer (FDE & research) & Computer Scientist chez H Company. Cofondateur d’Inclusive Brains, dont l’interface cerveau-machine a porté la flamme olympique de Paris 2024. J’enseigne les neurosciences et l’IA à HEC Paris × École Polytechnique.',
+      en: 'Senior AI Applied Engineer (FDE & research) & Computer Scientist at H Company (leading French frontier AI lab, $220M raised in 2024). Co-founder of Inclusive Brains, whose brain-computer interface carried the Paris 2024 Olympic flame. I teach neuroscience & AI at HEC Paris × École Polytechnique.',
+      fr: 'Senior AI Applied Engineer (FDE & research) & Computer Scientist chez H Company (laboratoire d’IA de pointe français, 220 M$ levés en 2024). Cofondateur d’Inclusive Brains, dont l’interface cerveau-machine a porté la flamme olympique de Paris 2024. J’enseigne les neurosciences et l’IA à HEC Paris × École Polytechnique.',
     },
     ctaProjects: { en: 'See my projects', fr: 'Voir mes projets' },
     ctaContact: { en: 'Get in touch', fr: 'Me contacter' },
