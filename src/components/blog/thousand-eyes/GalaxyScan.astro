@@ -1,0 +1,151 @@
+---
+// Three looks at every field: a scanner sweeps the band of the Milky Way, each FAST source blinks three times, 465 stay gold. A funnel counts what survives.
+interface Props { lang: 'en' | 'fr' }
+const { lang } = Astro.props;
+const s = {
+  en: {
+    kicker: 'Behind the Milky Way', replay: 'Replay', hermes: 'Hermes',
+    rows: ['FAST hydrogen sources searched', 'Two of three looks see a galaxy', 'Not listed in a first pass, strong enough', 'Held up in a second, independent check', 'Candidate galaxies after ~120 catalogs'],
+    caption: 'The 12,284 FAST hydrogen sources behind the band of the Milky Way (violet), each given three independent looks by Holo 4 agents as the scan passes. Gold: the 465 candidate galaxies that passed every check. Galactic longitude runs from 240° on the left to 0° on the right, latitude ±25°. Background: real stars and Milky Way.',
+  },
+  fr: {
+    kicker: 'Derrière la Voie lactée', replay: 'Rejouer', hermes: 'Hermes',
+    rows: ['Sources d’hydrogène FAST fouillées', 'Deux regards sur trois voient une galaxie', 'Absentes d’un premier passage, assez nettes', 'Confirmées par un second contrôle indépendant', 'Candidates galaxies après ~120 catalogues'],
+    caption: 'Les 12 284 sources d’hydrogène de FAST derrière la bande de la Voie lactée (violet), chacune regardée trois fois de façon indépendante par des agents Holo 4 au passage du scan. Or : les 465 candidates galaxies qui ont passé tous les tests. Longitude galactique de 240° à gauche à 0° à droite, latitude ±25°. En fond : les vraies étoiles et la Voie lactée.',
+  },
+}[lang];
+const counts = [12284, 6910, 3514, 1623, 465];
+---
+
+<figure class="galaxy-scan not-prose my-14" data-lang={lang} data-hermes={s.hermes}>
+  <div class="overflow-hidden rounded-3xl border border-white/10 bg-[#04040a]">
+    <div class="relative aspect-[2/1] sm:aspect-[3/1]">
+      <canvas class="absolute inset-0 h-full w-full" role="img" aria-label={s.caption}></canvas>
+      <div class="pointer-events-none absolute left-5 top-4 font-mono text-[11px] uppercase tracking-[0.2em] text-white/50">{s.kicker}</div>
+      <button type="button" data-replay class="glass absolute right-4 top-3 rounded-full px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-white/80 hover:text-white">↻ {s.replay}</button>
+    </div>
+    <ol class="grid gap-2.5 border-t border-white/10 px-5 py-5 sm:px-8">
+      {s.rows.map((label, i) => (
+        <li class="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 sm:grid-cols-[minmax(0,19rem)_1fr_5rem]">
+          <span class="text-sm text-white/70">{label}</span>
+          <span data-count={counts[i]} class:list={['text-right font-mono text-sm tabular-nums sm:order-last', i === 4 ? 'text-amber-300' : 'text-white']}>0</span>
+          <span class="col-span-2 h-2 overflow-hidden rounded-full bg-white/[0.06] sm:col-span-1">
+            <span data-bar class:list={['block h-full w-0 rounded-full', i === 4 ? 'bg-gradient-to-r from-amber-400 to-amber-200 shadow-[0_0_12px_rgba(251,191,36,0.7)]' : 'bg-gradient-to-r from-violet-500 to-sky-300']} style={`--w:${Math.max(1.5, (counts[i] / counts[0]) * 100)}%`}></span>
+          </span>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <figcaption class="mt-4 text-sm leading-relaxed text-muted">{s.caption}</figcaption>
+</figure>
+
+<script>
+  import { loadSky, loadJson, fitCanvas, loopWhenVisible, reducedMotion, starRgb, fmt, easeOut } from './sky';
+
+  type Zoa = { fields: number[]; pass: number[]; hermes: [number, number] };
+  const L0 = 240, L1 = 0, BMAX = 25, APPEAR = 1.2, SCAN = 9, LOOK = 0.16, FUNNEL = 0.7;
+
+  for (const fig of document.querySelectorAll<HTMLElement>('.galaxy-scan')) mount(fig);
+
+  async function mount(fig: HTMLElement) {
+    const lang = fig.dataset.lang ?? 'en';
+    const cv = fig.querySelector('canvas')!, ctx = cv.getContext('2d')!;
+    const bars = [...fig.querySelectorAll<HTMLElement>('[data-bar]')], nums = [...fig.querySelectorAll<HTMLElement>('[data-count]')];
+    const bg = document.createElement('canvas');
+    const [sky, zoa] = await Promise.all([loadSky(), loadJson<Zoa>('zoa.json')]);
+
+    const X = (l: number, W: number) => ((L0 - l) / (L0 - L1)) * W, Y = (b: number, H: number) => ((BMAX - b) / (2 * BMAX)) * H;
+    const size = fitCanvas(cv, 2, (w, h, dpr) => paintBackground(Math.round(w * dpr), Math.round(h * dpr), dpr));
+
+    function paintBackground(W: number, H: number, dpr: number) {
+      bg.width = W; bg.height = H;
+      const g = bg.getContext('2d')!;
+      g.fillStyle = '#04040a'; g.fillRect(0, 0, W, H);
+      // haze from the density grid: one pixel per degree, then scaled up smoothly and blurred
+      const hz = document.createElement('canvas'); hz.width = L0 - L1; hz.height = 2 * BMAX;
+      const hctx = hz.getContext('2d')!, im = hctx.createImageData(hz.width, hz.height);
+      for (let y = 0; y < hz.height; y++) for (let x = 0; x < hz.width; x++) {
+        const lon = L0 - 1 - x, row = 90 - BMAX + y, v = Math.pow(sky.grid[row * 360 + lon] / 255, 1.3), k = (y * hz.width + x) * 4;
+        im.data[k] = 190; im.data[k + 1] = 180; im.data[k + 2] = 235; im.data[k + 3] = Math.min(255, v * 120);
+      }
+      hctx.putImageData(im, 0, 0);
+      g.imageSmoothingQuality = 'high'; g.filter = `blur(${10 * dpr}px)`; g.drawImage(hz, 0, 0, W, H); g.filter = 'none';
+      g.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < sky.n; i++) {
+        const l = sky.l[i], b = sky.b[i];
+        if (l > L0 || Math.abs(b) > BMAX + 1) continue;
+        const m = sky.mag[i], [r, gg, bb] = starRgb(sky.col[i]), a = Math.max(0.12, Math.min(1, (7.4 - m) / 5));
+        g.fillStyle = `rgba(${r},${gg},${bb},${a})`;
+        const rad = m < 3.5 ? (1.2 + (3.5 - m) * 0.4) * dpr : 0.7 * dpr;
+        g.beginPath(); g.arc(X(l, W), Y(b, H), rad, 0, 6.2832); g.fill();
+      }
+      g.globalCompositeOperation = 'source-over';
+      // longitude ticks
+      g.fillStyle = 'rgba(255,255,255,0.35)'; g.font = `${10 * dpr}px "Geist Mono", ui-monospace, monospace`; g.textAlign = 'center';
+      for (let l = 210; l >= 30; l -= 30) g.fillText(`${l}°`, X(l, W), H - 8 * dpr);
+    }
+
+    const nF = zoa.fields.length / 2, nP = zoa.pass.length / 2;
+    const fl = new Float32Array(nF), fb = new Float32Array(nF), appearAt = new Float32Array(nF);
+    for (let i = 0; i < nF; i++) { fl[i] = zoa.fields[2 * i] / 100; fb[i] = zoa.fields[2 * i + 1] / 100; appearAt[i] = Math.random() * APPEAR; }
+    const pl = new Float32Array(nP), pb = new Float32Array(nP);
+    for (let i = 0; i < nP; i++) { pl[i] = zoa.pass[2 * i] / 100; pb[i] = zoa.pass[2 * i + 1] / 100; }
+
+    let start = reducedMotion() ? -100 : 0, clock = 0;
+    fig.querySelector('[data-replay]')!.addEventListener('click', () => { start = clock; });
+
+    const loop = loopWhenVisible(fig, (t) => { clock = t; draw(t - start); });
+
+    function draw(t: number) {
+      const W = cv.width, H = cv.height, d = size.dpr;
+      ctx.drawImage(bg, 0, 0);
+      const scanT = (t - APPEAR) / SCAN, scanX = Math.max(0, Math.min(1, scanT)) * W, done = scanT >= 1;
+      // fields
+      for (let i = 0; i < nF; i++) {
+        if (t < appearAt[i]) continue;
+        const x = X(fl[i], W), y = Y(fb[i], H);
+        const passed = (scanX - x) / W * SCAN; // seconds since the scanner crossed this field
+        let a = Math.min(1, (t - appearAt[i]) * 3) * 0.75, r = 1.3 * d, col = '167,139,250';
+        if (passed > 0) {
+          const look = Math.floor(passed / LOOK);
+          if (look < 3) { const f = 1 - (passed % LOOK) / LOOK; a = 0.6 + 0.4 * f; r = (1.3 + 2.2 * f) * d; col = '255,255,255'; }
+          else { a = 0.42; }
+        }
+        ctx.fillStyle = `rgba(${col},${a})`; ctx.fillRect(x - r / 2, y - r / 2, r, r);
+      }
+      // candidates revealed after their third look
+      ctx.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < nP; i++) {
+        const x = X(pl[i], W), y = Y(pb[i], H), passed = ((scanX - x) / W) * SCAN - 3 * LOOK;
+        if (passed <= 0) continue;
+        const pop = Math.exp(-passed * 2.5), r = (1.4 + 4.5 * pop) * d;
+        const glow = ctx.createRadialGradient(x, y, 0, x, y, r * 2.4);
+        glow.addColorStop(0, 'rgba(253,224,71,0.7)'); glow.addColorStop(0.35, 'rgba(251,191,36,0.25)'); glow.addColorStop(1, 'rgba(251,191,36,0)');
+        ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(x, y, r * 2.4, 0, 6.2832); ctx.fill();
+        ctx.fillStyle = 'rgba(255,240,180,0.95)'; ctx.fillRect(x - 0.75 * d, y - 0.75 * d, 1.5 * d, 1.5 * d);
+      }
+      ctx.globalCompositeOperation = 'source-over';
+      // scanner beam
+      if (scanT > 0 && !done) {
+        const beam = ctx.createLinearGradient(scanX - 120 * d, 0, scanX, 0);
+        beam.addColorStop(0, 'rgba(139,92,246,0)'); beam.addColorStop(1, 'rgba(139,92,246,0.28)');
+        ctx.fillStyle = beam; ctx.fillRect(scanX - 120 * d, 0, 120 * d, H);
+        ctx.fillStyle = 'rgba(221,214,254,0.9)'; ctx.fillRect(scanX - d, 0, 2 * d, H);
+        for (let k = 0; k < 3; k++) { ctx.fillStyle = 'rgba(221,214,254,0.9)'; ctx.beginPath(); ctx.arc(scanX, H * (0.25 + k * 0.25), 3 * d, 0, 6.2832); ctx.fill(); }
+      }
+      // Hermes
+      if (done) {
+        const a = easeOut((scanT - 1) * 2), x = X(zoa.hermes[0], W), y = Y(zoa.hermes[1], H), ph = (t * 0.8) % 1;
+        ctx.strokeStyle = `rgba(255,255,255,${a * (1 - ph)})`; ctx.lineWidth = 1.5 * d; ctx.beginPath(); ctx.arc(x, y, (8 + ph * 20) * d, 0, 6.2832); ctx.stroke();
+        ctx.strokeStyle = `rgba(255,255,255,${a})`; ctx.beginPath(); ctx.arc(x, y, 8 * d, 0, 6.2832); ctx.stroke();
+        ctx.fillStyle = `rgba(255,255,255,${a})`; ctx.font = `${12 * d}px "Geist", ui-sans-serif, sans-serif`; ctx.textAlign = 'left';
+        ctx.fillText(fig.dataset.hermes ?? 'Hermes', x + 14 * d, y - 10 * d);
+      }
+      // funnel: first two rows follow the scan, the last three fill one after another once it ends
+      const prog = [Math.max(0, Math.min(1, scanT)), Math.max(0, Math.min(1, scanT)), 0, 0, 0];
+      for (let k = 2; k < 5; k++) prog[k] = done ? easeOut((scanT - 1) * SCAN / FUNNEL - (k - 2)) : 0;
+      bars.forEach((b, k) => { b.style.width = `calc(var(--w) * ${prog[k]})`; });
+      nums.forEach((n, k) => { n.textContent = fmt(Number(n.dataset.count) * prog[k], lang); });
+    }
+  }
+</script>

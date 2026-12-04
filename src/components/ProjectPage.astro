@@ -14,7 +14,11 @@ const others = projects.filter((x) => x.slug !== p.slug).slice(0, 3);
 const og = p.image ? (await getImage({ src: p.image, width: 1200, height: 630, fit: 'cover', format: 'png' })).src : undefined;
 const title = `${p.name} — ${t(p.badge, lang)} | Paul Barbaste`;
 const linkLabel = (l: string) =>
-  lang === 'fr' ? ({ 'Live demo': 'Démo en ligne', 'Demo video': 'Vidéo de démo' } as Record<string, string>)[l] ?? l : l;
+  lang === 'fr'
+    ? ({ 'Live demo': 'Démo en ligne', 'Demo video': 'Vidéo de démo', 'Article on H Company': 'Article sur H Company', 'Blog post': 'Article de blog' } as Record<string, string>)[l] ?? l
+    : l;
+const isInternal = (href: string) => href.startsWith('/');
+const linkHref = (href: string) => (isInternal(href) && lang === 'fr' ? `/fr${href}` : href);
 
 const ld = [
   {
@@ -29,7 +33,7 @@ const ld = [
     keywords: p.stack.join(', '),
     author: { '@type': 'Person', '@id': `${SITE}/#person`, name: 'Paul Barbaste', url: SITE },
     ...(og ? { image: new URL(og, SITE).href } : {}),
-    ...(p.links.length ? { sameAs: p.links.map((l) => l.href) } : {}),
+    ...(p.links.some((l) => !isInternal(l.href)) ? { sameAs: p.links.filter((l) => !isInternal(l.href)).map((l) => l.href) } : {}),
   },
   {
     '@context': 'https://schema.org',
@@ -63,8 +67,8 @@ const ld = [
         {p.links.length > 0 && (
           <div class="mt-9 flex flex-wrap gap-3">
             {p.links.map((l, i) => (
-              <a href={l.href} target="_blank" rel="noopener" class:list={['inline-flex items-center rounded-full px-5 py-2.5 text-sm font-medium transition', i === 0 ? 'bg-white text-black hover:bg-violet-200' : 'border border-white/15 text-white/80 hover:border-white/30 hover:text-white']}>
-                {linkLabel(l.label)} ↗
+              <a href={linkHref(l.href)} target={isInternal(l.href) ? undefined : '_blank'} rel={isInternal(l.href) ? undefined : 'noopener'} class:list={['inline-flex items-center rounded-full px-5 py-2.5 text-sm font-medium transition', i === 0 ? 'bg-white text-black hover:bg-violet-200' : 'border border-white/15 text-white/80 hover:border-white/30 hover:text-white']}>
+                {linkLabel(l.label)} {isInternal(l.href) ? '→' : '↗'}
               </a>
             ))}
           </div>

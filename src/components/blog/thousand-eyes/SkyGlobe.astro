@@ -1,0 +1,215 @@
+---
+// A night on a globe: the real sky, the 10,409 systems lighting up as the agents finish them, then the three candidates.
+interface Props { lang: 'en' | 'fr' }
+const { lang } = Astro.props;
+const s = {
+  en: { kicker: 'Night of November 3', systems: 'systems searched', cands: 'new planet candidates', hint: 'Drag to turn the sky', play: 'Play', pause: 'Pause', caption: 'The run of November 3, replayed on a globe of the real sky in Galactic coordinates. Each blue spark is a planetary system lighting up when its agent finished. White ring: the candidate I found by hand. Gold: the two found by the agents. Background: about 58,000 stars and the Milky Way.' },
+  fr: { kicker: 'Nuit du 3 novembre', systems: 'systèmes fouillés', cands: 'nouvelles candidates', hint: 'Glissez pour tourner', play: 'Lecture', pause: 'Pause', caption: 'Le run du 3 novembre, rejoué sur un globe du vrai ciel en coordonnées galactiques. Chaque étincelle bleue est un système planétaire qui s’allume quand son agent a fini. Anneau blanc : la candidate trouvée à la main. Or : les deux trouvées par les agents. En fond : environ 58 000 étoiles et la Voie lactée.' },
+}[lang];
+---
+
+<figure class="sky-globe not-prose my-14" data-lang={lang}>
+  <div class="relative aspect-[4/5] overflow-hidden rounded-3xl border border-white/10 bg-[#04050b] sm:aspect-[16/10]">
+    <canvas class="absolute inset-0 h-full w-full cursor-grab touch-none active:cursor-grabbing" role="img" aria-label={s.caption}></canvas>
+    <div class="pointer-events-none absolute left-5 top-5 sm:left-8 sm:top-7">
+      <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-white/50">{s.kicker}</div>
+      <div data-clock class="mt-1 font-mono text-4xl font-medium tabular-nums text-white sm:text-6xl">23:49</div>
+    </div>
+    <div class="pointer-events-none absolute right-5 top-5 text-right sm:right-8 sm:top-7">
+      <div><span data-systems class="font-mono text-2xl tabular-nums text-sky-300 sm:text-3xl">0</span><div class="text-xs text-white/55">{s.systems}</div></div>
+      <div class="mt-3"><span data-cands class="font-mono text-2xl tabular-nums text-amber-300 sm:text-3xl">1</span><div class="text-xs text-white/55">{s.cands}</div></div>
+    </div>
+    <div class="absolute inset-x-5 bottom-5 flex items-center gap-4 sm:inset-x-8 sm:bottom-6">
+      <button type="button" data-play class="glass grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm text-white" aria-label={s.pause} data-label-play={s.play} data-label-pause={s.pause}>❚❚</button>
+      <input data-scrub type="range" min="0" max="1000" value="0" class="globe-range w-full" aria-label={s.kicker} />
+      <span class="hidden shrink-0 font-mono text-[11px] uppercase tracking-wider text-white/40 sm:block">{s.hint}</span>
+    </div>
+  </div>
+  <figcaption class="mt-4 text-sm leading-relaxed text-muted">{s.caption}</figcaption>
+</figure>
+
+<style>
+  .globe-range { appearance: none; height: 2px; background: rgb(255 255 255 / 0.18); border-radius: 2px; }
+  .globe-range::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #7dd3fc; box-shadow: 0 0 12px #7dd3fc; cursor: pointer; }
+  .globe-range::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #7dd3fc; box-shadow: 0 0 12px #7dd3fc; cursor: pointer; }
+</style>
+
+<script>
+  import { loadSky, loadJson, unitVectors, fitCanvas, loopWhenVisible, reducedMotion, starRgb, fmt } from './sky';
+
+  type Planets = { sys: number[]; tq: number[]; cands: { name: string; l: number; b: number; by: string }[] };
+  const NIGHT = 255, PLAY_S = 18, HOLD_S = 6, RUN_MIN = 161;
+
+  for (const fig of document.querySelectorAll<HTMLElement>('.sky-globe')) mount(fig);
+
+  async function mount(fig: HTMLElement) {
+    const lang = fig.dataset.lang ?? 'en';
+    const cv = fig.querySelector('canvas')!, ctx = cv.getContext('2d')!;
+    const $ = (k: string) => fig.querySelector<HTMLElement>(`[data-${k}]`)!;
+    const clock = $('clock'), sysEl = $('systems'), candEl = $('cands'), play = $('play') as HTMLButtonElement, scrub = $('scrub') as HTMLInputElement;
+    const still = reducedMotion();
+
+    let buf: ImageData, off = document.createElement('canvas'), offCtx = off.getContext('2d')!;
+    const size = fitCanvas(cv, 1.5, (w, h, dpr) => {
+      off.width = Math.round(w * dpr); off.height = Math.round(h * dpr);
+      buf = offCtx.createImageData(off.width, off.height);
+    });
+
+    const [sky, planets] = await Promise.all([loadSky(), loadJson<Planets>('planets.json')]);
+    const starV = unitVectors(sky.l, sky.b);
+    // Milky Way haze from the density grid: keep the brighter cells only.
+    const hl: number[] = [], hb: number[] = [], hv: number[] = [];
+    for (let row = 0; row < 180; row++) for (let col = 0; col < 360; col++) {
+      const v = sky.grid[row * 360 + col];
+      if (v > 30) { hl.push(col + 0.5); hb.push(89.5 - row); hv.push(v / 255); }
+    }
+    const hazeV = unitVectors(hl, hb);
+    const nSys = planets.tq.length, sl = new Float32Array(nSys), sb = new Float32Array(nSys);
+    for (let i = 0; i < nSys; i++) { sl[i] = planets.sys[2 * i] / 100; sb[i] = planets.sys[2 * i + 1] / 100; }
+    const sysV = unitVectors(sl, sb), tq = planets.tq;
+    const candV = unitVectors(planets.cands.map((c) => c.l), planets.cands.map((c) => c.b));
+
+    const sprite = document.createElement('canvas'); sprite.width = sprite.height = 64;
+    { const g = sprite.getContext('2d')!, gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+      gr.addColorStop(0, 'rgba(215,205,255,1)'); gr.addColorStop(0.5, 'rgba(190,180,240,0.35)'); gr.addColorStop(1, 'rgba(190,180,240,0)');
+      g.fillStyle = gr; g.fillRect(0, 0, 64, 64); }
+
+    let yaw = -0.6, pitch = -0.32, spin = still ? 0 : 0.07, playing = !still, clockT = still ? 1 : 0, pulse = 0;
+    let drag: { x: number; y: number; yaw: number; pitch: number } | null = null;
+
+    cv.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, yaw, pitch }; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      yaw = drag.yaw + (e.clientX - drag.x) * 0.006;
+      pitch = Math.max(-1.3, Math.min(1.3, drag.pitch + (e.clientY - drag.y) * 0.006));
+      loop.redraw();
+    });
+    cv.addEventListener('pointerup', () => { drag = null; });
+    const setPlaying = (p: boolean) => {
+      playing = p; play.textContent = p ? '❚❚' : '▶';
+      play.setAttribute('aria-label', (p ? play.dataset.labelPause : play.dataset.labelPlay) ?? '');
+    };
+    setPlaying(playing);
+    play.addEventListener('click', () => { if (!playing && clockT >= 1) clockT = 0; setPlaying(!playing); });
+    scrub.addEventListener('input', () => { setPlaying(false); clockT = Number(scrub.value) / 1000; loop.redraw(); });
+
+    function project(v: Float32Array, i: number, cy: number, sy: number, cp: number, sp: number) {
+      const x = v[3 * i], y = v[3 * i + 1], z = v[3 * i + 2];
+      const d = x * cy - y * sy, h = x * sy + y * cy;
+      return [h, z * cp + d * sp, d * cp - z * sp]; // screen x, screen y, depth
+    }
+
+    const loop = loopWhenVisible(fig, (t, dt) => {
+      if (playing) {
+        clockT += dt / PLAY_S;
+        if (clockT > 1 + HOLD_S / PLAY_S) clockT = 0;
+      }
+      if (!drag) yaw += spin * dt;
+      pulse = t;
+      draw();
+    });
+
+    function draw() {
+      const W = off.width, H = off.height, dpr = size.dpr;
+      if (!buf || W < 2) return;
+      const night = Math.min(1, clockT) * NIGHT, done = clockT >= 1;
+      const R = Math.min(W * 0.46, H * 0.44), cx = W / 2, cyy = H / 2 + H * 0.03;
+      const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const px = buf.data; px.fill(0);
+      const add = (x: number, y: number, r: number, g: number, b: number) => {
+        if (x < 0 || y < 0 || x >= W || y >= H) return;
+        const k = ((y | 0) * W + (x | 0)) * 4;
+        px[k] += r; px[k + 1] += g; px[k + 2] += b; px[k + 3] = 255;
+      };
+      // stars
+      for (let i = 0; i < sky.n; i++) {
+        const [h, v, d] = project(starV, i, cy, sy, cp, sp);
+        if (d <= 0) continue;
+        const m = sky.mag[i], [r, g, b] = starRgb(sky.col[i]);
+        const a = Math.max(0.08, Math.min(1, (7.2 - m) / 5)) * (0.35 + 0.65 * d);
+        const x = cx + h * R, y = cyy - v * R;
+        add(x, y, r * a, g * a, b * a);
+        if (m < 3) { const a2 = a * 0.35; add(x + 1, y, r * a2, g * a2, b * a2); add(x - 1, y, r * a2, g * a2, b * a2); add(x, y + 1, r * a2, g * a2, b * a2); add(x, y - 1, r * a2, g * a2, b * a2); }
+      }
+      // planetary systems
+      let lit = 0;
+      for (let i = 0; i < nSys; i++) {
+        const on = tq[i] <= night;
+        if (on) lit++;
+        const [h, v, d] = project(sysV, i, cy, sy, cp, sp);
+        if (d <= 0) continue;
+        const x = cx + h * R, y = cyy - v * R, depth = 0.4 + 0.6 * d;
+        if (!on) { add(x, y, 22 * depth, 26 * depth, 40 * depth); continue; }
+        const age = night - tq[i], flash = done ? 0 : Math.exp(-age / 5);
+        const a = (0.7 + 2.2 * flash) * depth;
+        add(x, y, 110 * a, 200 * a, 255 * a); add(x + 1, y, 60 * a, 120 * a, 170 * a); add(x, y + 1, 60 * a, 120 * a, 170 * a);
+        if (flash > 0.3) { const f = flash * 90 * depth; add(x - 1, y, f * 0.5, f, f * 1.3); add(x, y - 1, f * 0.5, f, f * 1.3); add(x + 2, y, f * 0.3, f * 0.6, f); add(x - 2, y, f * 0.3, f * 0.6, f); add(x, y + 2, f * 0.3, f * 0.6, f); add(x, y - 2, f * 0.3, f * 0.6, f); }
+      }
+      offCtx.putImageData(buf, 0, 0);
+
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.fillStyle = '#04050b'; ctx.fillRect(0, 0, W, H);
+      const glow = ctx.createRadialGradient(cx, cyy, R * 0.9, cx, cyy, R * 1.35);
+      glow.addColorStop(0, 'rgba(139,92,246,0.22)'); glow.addColorStop(1, 'rgba(139,92,246,0)');
+      ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+      const body = ctx.createRadialGradient(cx - R * 0.35, cyy - R * 0.4, R * 0.1, cx, cyy, R);
+      body.addColorStop(0, '#111633'); body.addColorStop(1, '#06070f');
+      ctx.fillStyle = body; ctx.beginPath(); ctx.arc(cx, cyy, R, 0, 6.2832); ctx.fill();
+      // graticule
+      ctx.strokeStyle = 'rgba(160,170,255,0.07)'; ctx.lineWidth = dpr;
+      const line = (pts: [number, number][]) => {
+        ctx.beginPath(); let pen = false;
+        for (const [l, b] of pts) {
+          const L = (l * Math.PI) / 180, B = (b * Math.PI) / 180, v = new Float32Array([Math.cos(B) * Math.cos(L), Math.cos(B) * Math.sin(L), Math.sin(B)]);
+          const [h, vv, d] = project(v, 0, cy, sy, cp, sp);
+          if (d <= 0) { pen = false; continue; }
+          const x = cx + h * R, y = cyy - vv * R;
+          pen ? ctx.lineTo(x, y) : ctx.moveTo(x, y); pen = true;
+        }
+        ctx.stroke();
+      };
+      for (let b = -60; b <= 60; b += 30) line(Array.from({ length: 73 }, (_, k) => [k * 5, b] as [number, number]));
+      for (let l = 0; l < 360; l += 30) line(Array.from({ length: 37 }, (_, k) => [l, -90 + k * 5] as [number, number]));
+      ctx.globalCompositeOperation = 'lighter';
+      const hs = R / 26;
+      const step = W < 900 ? 2 : 1;
+      for (let i = 0; i < hv.length; i += step) {
+        const [h, v, d] = project(hazeV, i, cy, sy, cp, sp);
+        if (d <= 0) continue;
+        ctx.globalAlpha = Math.pow(hv[i], 1.4) * 0.11 * step * (0.3 + 0.7 * d);
+        ctx.drawImage(sprite, cx + h * R - hs, cyy - v * R - hs, hs * 2, hs * 2);
+      }
+      ctx.globalAlpha = 1;
+      ctx.drawImage(off, 0, 0);
+      ctx.globalCompositeOperation = 'source-over';
+      // rim light
+      const rim = ctx.createRadialGradient(cx, cyy, R * 0.82, cx, cyy, R);
+      rim.addColorStop(0, 'rgba(125,211,252,0)'); rim.addColorStop(1, 'rgba(125,211,252,0.16)');
+      ctx.fillStyle = rim; ctx.beginPath(); ctx.arc(cx, cyy, R, 0, 6.2832); ctx.fill();
+
+      // candidates
+      let shown = 0;
+      planets.cands.forEach((c, i) => {
+        const visible = c.by === 'hand' || done;
+        if (!visible) return;
+        shown++;
+        const [h, v, d] = project(candV, i, cy, sy, cp, sp);
+        if (d <= 0) return;
+        const x = cx + h * R, y = cyy - v * R, gold = c.by !== 'hand';
+        const ph = (pulse * 0.9 + i * 0.3) % 1, col = gold ? '252,211,77' : '255,255,255';
+        ctx.strokeStyle = `rgba(${col},${0.9 * (1 - ph)})`; ctx.lineWidth = 1.5 * dpr;
+        ctx.beginPath(); ctx.arc(x, y, (6 + ph * 22) * dpr, 0, 6.2832); ctx.stroke();
+        ctx.strokeStyle = `rgba(${col},0.95)`; ctx.beginPath(); ctx.arc(x, y, 5 * dpr, 0, 6.2832); ctx.stroke();
+        ctx.fillStyle = `rgba(${col},0.95)`; ctx.font = `${11 * dpr}px "Geist Mono", ui-monospace, monospace`;
+        ctx.fillText(c.name, x + 10 * dpr, y - 8 * dpr);
+      });
+
+      const mins = Math.round((Math.min(1, clockT) * RUN_MIN) + 23 * 60 + 49) % (24 * 60);
+      clock.textContent = `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`;
+      sysEl.textContent = fmt(lit, lang);
+      candEl.textContent = String(shown);
+      if (playing) scrub.value = String(Math.round(Math.min(1, clockT) * 1000));
+    }
+    loop.redraw();
+  }
+</script>

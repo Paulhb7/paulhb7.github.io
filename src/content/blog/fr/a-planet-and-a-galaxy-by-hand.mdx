@@ -1,0 +1,100 @@
+---
+title: Une planète et une galaxie, d’abord à la main
+description: Comment j’ai trouvé une candidate planète et une galaxie cachée dans des données de télescopes publiques, puis confié la méthode à mille agents Holo 4.
+date: 2026-12-04
+video:
+  src: /blog/thousand-eyes/teaser.mp4
+  poster: /blog/thousand-eyes/teaser.jpg
+related:
+  - label: Article complet sur H Company (en anglais)
+    href: https://hcompany.ai/newsroom/a-thousand-pairs-of-eyes
+  - label: 'Zenodo : candidates planètes'
+    href: https://doi.org/10.5281/zenodo.24033274
+  - label: 'Zenodo : Hermes'
+    href: https://doi.org/10.5281/zenodo.24031982
+  - label: 'Zenodo : candidates galaxies'
+    href: https://doi.org/10.5281/zenodo.24031885
+---
+import Figure from '../../../components/blog/thousand-eyes/Figure.astro';
+import TransitStacker from '../../../components/blog/thousand-eyes/TransitStacker.astro';
+import SkyGlobe from '../../../components/blog/thousand-eyes/SkyGlobe.astro';
+import GalaxyScan from '../../../components/blog/thousand-eyes/GalaxyScan.astro';
+import GalaxyCatalog from '../../../components/blog/thousand-eyes/GalaxyCatalog.astro';
+import wholeSky from '../../../assets/blog/thousand-eyes/planets_whole_sky.jpg';
+import toiCard from '../../../assets/blog/thousand-eyes/toi2215_card.jpg';
+import hermesZoom from '../../../assets/blog/thousand-eyes/hermes_zoom.jpg';
+import hermesSpectrum from '../../../assets/blog/thousand-eyes/hermes_spectrum.jpg';
+import hermesArtist from '../../../assets/blog/thousand-eyes/hermes_artist.jpg';
+import top20 from '../../../assets/blog/thousand-eyes/top20_atlas.jpg';
+
+H Company a publié l’histoire complète la semaine dernière : [A thousand pairs of eyes on the sky](https://hcompany.ai/newsroom/a-thousand-pairs-of-eyes) (en anglais). Voici ma version : ce que j’ai trouvé à la main, ce que mille agents ont trouvé ensuite, et chacune des 465 galaxies à la fin.
+
+## Tout est parti de NASA Space Apps
+
+En 2025, j’ai participé au NASA Space Apps Challenge avec [The Astronomists](/fr/projects/the-astronomists/), des agents qui aident à classer des candidates exoplanètes. Le projet a été sélectionné Global Nominee. L’idée que j’en ai gardée est simple : chercher dans les données publiques ce qu’aucune liste ne contient, puis tout faire pour que chaque trouvaille disparaisse.
+
+Chez H, je suis forward deployed engineer. Le métier consiste à s’asseoir à côté d’un expert, apprendre une tâche à la main, puis la passer à l’échelle avec des agents. J’ai voulu essayer sur le ciel, un expert qui ne répond jamais aux questions.
+
+<Figure wide src={wholeSky} alt="Le ciel entier avec les 10 409 systèmes planétaires fouillés et les trois étoiles avec une nouvelle candidate, puis un zoom sur l’une d’elles" caption="Le ciel entier, avec les 10 409 systèmes planétaires fouillés (en bleu) et les trois étoiles avec une nouvelle candidate planète, puis un zoom sur l’une d’elles jusqu’à l’ombre de sa planète. Crédit : TESS (NASA / MAST), Pan-STARRS1 (STScI), unWISE et WISE (NASA / IPAC). Composition : H Company." />
+
+## Une planète, à la main
+
+Personne ne voit une planète autour d’une autre étoile. On voit son ombre : quand la planète passe devant, l’étoile baisse un peu d’éclat pendant quelques heures. Le satellite TESS de la NASA enregistre ces creux sur des étoiles de tout le ciel.
+
+En regardant TOI-2215, une étoile à 231 années-lumière, j’ai trouvé un creux qui n’était sur aucune liste. L’étoile baisse de 0,047 % tous les 2,2 jours. C’est trop faible pour être vu en un seul passage : le creux n’apparaît qu’une fois 37 passages empilés les uns sur les autres. Essayez ci-dessous.
+
+<TransitStacker lang="fr" />
+
+Trouver le creux a été rapide. Le vérifier a pris des heures. Deux étoiles qui s’éclipsent, une étoile qui scintille ou une secousse du satellite peuvent dessiner la même forme. Le signal a donc dû passer une série de tests : même profondeur pour les passages pairs et impairs, présent dans chaque tronçon de données, moins bon ajustement à la moitié et au double de la période, et aucune mention dans la littérature. Il a tenu.
+
+<Figure src={toiCard} alt="Fiche d’identité de la candidate TOI-2215 : champ d’étoiles, courbe de lumière repliée et chiffres clés" caption="La candidate trouvée à la main. À gauche : l’étoile. À droite : 37 passages empilés, avec le creux de 0,047 %. Crédit : TESS (NASA / MAST), DSS2 (STScI). Composition : H Company." />
+
+## Une nuit, tout le ciel
+
+Une fois la méthode validée à la main, je l’ai écrite sous forme de checklist et confiée à 1 000 agents Holo 4 via l’Agents API de H, chacun avec son propre poste de travail dans le cloud et une dizaine d’étoiles. Cinq cents tournaient en même temps. Le run a démarré à 23 h 49 le 3 novembre.
+
+<SkyGlobe lang="fr" />
+
+En moins de trois heures, les agents ont fouillé 10 409 systèmes planétaires, pour 192 $. Ils ont d’abord retrouvé les quelque 1 300 planètes et candidates déjà connues, le test qui compte : une recherche qui rate les planètes connues ne mérite pas qu’on lui confie les nouvelles. Sur 334 signaux qui ne correspondaient à rien de connu, huit ont passé tous les tests automatiques. J’ai vérifié ces huit dans la littérature et j’en ai gardé deux : TOI-2289 et TOI-6871.
+
+| Nouvelle candidate autour de | Période | Taille | Passages | Trouvée |
+| --- | --- | --- | --- | --- |
+| TOI-2215 | 2,22 jours | 1,71 rayon terrestre | 37 | à la main |
+| TOI-2289 | 14,68 jours | 2,26 rayons terrestres | 10 | par les agents |
+| TOI-6871 | 17,47 jours | 2,06 rayons terrestres | 3 | par les agents |
+
+## Une galaxie, à la main
+
+La deuxième trouvaille vient d’une seule image. La poussière de la Voie lactée cache les galaxies qui sont derrière, et les catalogues y sont lacunaires. Les ondes radio traversent la poussière, et le télescope chinois FAST liste des sources d’hydrogène froid dans cette bande. Mais chaque source est une tache floue de trois minutes d’arc, sans image de galaxie.
+
+Je regardais l’une de ces taches : un champ d’étoiles très dense. Une étoile avait l’air bizarre. Elle était posée sur une traînée de lumière fine et pâle qui la traversait de part en part.
+
+<Figure wide src={hermesZoom} alt="Du ciel entier à Hermes, en cinq vues réelles de la même direction" caption="Du ciel entier à une galaxie cachée : poussière, hydrogène ionisé et lumière infrarouge des étoiles sur des cartes du ciel entier, puis images Pan-STARRS du champ d’étoiles. Crédit : carte de poussière SFD, Hα (Finkbeiner 2003), unWISE, Pan-STARRS1 (STScI / MAST). Composition : H Company." />
+
+Cette traînée était une galaxie spirale vue par la tranche, à 270 millions d’années-lumière, à moitié cachée derrière une étoile de notre propre Galaxie. On la voit en lumière visible, en infrarouge et en radio, et aucun des catalogues que j’ai interrogés ne la répertorie. Elle a été surnommée Hermes.
+
+<Figure wide src={hermesSpectrum} alt="Hermes en ultraviolet, en visible, en proche infrarouge et en radio" caption="La même zone du ciel à quatre longueurs d’onde. En ultraviolet, la poussière cache tout ; en infrarouge et en radio, le disque apparaît. Crédit : GALEX (NASA), Pan-STARRS1, UKIDSS GPS, LOFAR LoTSS-DR3. Composition : H Company." />
+
+Puis une surprise. En 2017, le satellite Gaia avait enregistré un bref flash à cette position exacte (Gaia17bwp), classé sans galaxie hôte. Il se trouve sur le disque d’Hermes.
+
+<Figure narrow src={hermesArtist} alt="Vue d’artiste d’Hermes : une fine galaxie spirale vue par la tranche derrière une étoile brillante" caption="Vue d’artiste, pas une observation : seules la forme vue par la tranche et l’étoile brillante devant viennent de la vraie image infrarouge." />
+
+## Puis, douze mille champs
+
+Derrière la Voie lactée, FAST liste 12 284 sources d’hydrogène sans galaxie connue. Avec des agents Holo, chacune a eu le même regard attentif que j’avais porté sur Hermes, en lumière visible et en infrarouge. Un regard peut se tromper, donc chaque champ a eu trois regards indépendants, et une galaxie n’était gardée que si deux sur trois étaient d’accord.
+
+<GalaxyScan lang="fr" />
+
+Ensuite la liste a fondu, et c’est là que la plupart des galaxies « nouvelles » ont cessé de l’être. Une règle a fait l’essentiel du travail : une réponse vide d’un catalogue devait être prouvée vide, en demandant aussi une position où le catalogue a une entrée connue. Au final, 465 candidates ont tenu, et 874 se sont révélées déjà connues et ne sont pas comptées.
+
+<Figure wide src={top20} alt="Les 20 candidates les mieux classées sur un panorama de la Voie lactée vers l’anticentre" caption="Les 20 mieux classées des 465 candidates, sur la bande de la Voie lactée derrière laquelle elles se cachent. Crédit : carte de poussière SFD, Hα (Finkbeiner 2003), unWISE, Pan-STARRS1 (STScI / MAST). Composition : H Company." />
+
+<GalaxyCatalog lang="fr" />
+
+## Ce que c’est, et ce que ce n’est pas
+
+Ce sont des candidates, pas des découvertes. TOI-6871 ne repose que sur trois passages. Chaque candidate galaxie a encore besoin d’un spectre ou d’une carte radio plus fine pour être reliée à son hydrogène. Certaines se révéleront déjà connues. Les données, les ajustements et le code sont publics sur Zenodo pour que chacun puisse vérifier, des notes de recherche sont en cours, et les candidates seront transmises à ExoFOP et aux bases du CDS pour que d’autres équipes puissent les observer.
+
+À la main, la première passe sur les planètes aurait pris à elle seule environ 2 600 heures, plus d’une année de travail pour une personne. Personne n’allait y consacrer cette année.
+
+Le projet a gagné le hackathon interne de H Company. Et cette année, mon projet Space Apps 2026, [Blinking Sky](/fr/projects/blinking-sky/), a de nouveau été sélectionné Global Nominee.

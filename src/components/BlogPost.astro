@@ -1,0 +1,94 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import TeaserVideo from './blog/thousand-eyes/TeaserVideo.astro';
+import { SITE, ui, t, homePath, blogPath, type Lang } from '../data/content';
+import { getPosts, postSlug, formatDate, type Post } from '../lib/blog';
+
+interface Props { lang: Lang; post: Post }
+const { lang, post } = Astro.props;
+const slug = postSlug(post);
+const { Content } = await render(post);
+const otherLang: Lang = lang === 'fr' ? 'en' : 'fr';
+const hasTranslation = (await getPosts(otherLang)).some((p) => postSlug(p) === slug);
+const path = blogPath(lang, slug);
+const altPath = hasTranslation ? blogPath(otherLang, slug) : blogPath(otherLang);
+const others = (await getPosts(lang)).filter((p) => postSlug(p) !== slug).slice(0, 3);
+const date = post.data.date.toISOString().slice(0, 10);
+
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.data.title,
+    description: post.data.description,
+    datePublished: date,
+    inLanguage: lang,
+    url: new URL(path, SITE).href,
+    mainEntityOfPage: new URL(path, SITE).href,
+    author: { '@type': 'Person', '@id': `${SITE}/#person`, name: 'Paul Barbaste', url: SITE },
+    ...(post.data.related.length ? { citation: post.data.related.map((l) => l.href) } : {}),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Paul Barbaste', item: new URL(homePath(lang), SITE).href },
+      { '@type': 'ListItem', position: 2, name: t(ui.nav.blog, lang), item: new URL(blogPath(lang), SITE).href },
+      { '@type': 'ListItem', position: 3, name: post.data.title, item: new URL(path, SITE).href },
+    ],
+  },
+];
+---
+
+<Base lang={lang} title={`${post.data.title} | Paul Barbaste`} description={post.data.description} path={path} altPath={altPath} jsonLd={ld} type="article" image={post.data.video?.poster}>
+  <article>
+    <header class="relative isolate pt-36 pb-10">
+      <div class="absolute inset-0 -z-10 bg-[radial-gradient(60%_60%_at_15%_0%,rgba(139,92,246,0.22),transparent_60%)]" />
+      <div class="mx-auto max-w-5xl px-5 sm:px-8">
+        <a href={blogPath(lang)} class="font-mono text-xs uppercase tracking-widest text-muted transition hover:text-white">{t(ui.blog.back, lang)}</a>
+        <p class="mt-10 font-mono text-xs text-faint">
+          <time datetime={date}>{formatDate(post.data.date, lang)}</time> · Paul Barbaste
+        </p>
+        <h1 class="mt-4 text-[clamp(1.9rem,4.6vw,3.2rem)] font-semibold leading-[1.08] tracking-[-0.035em]">{post.data.title}</h1>
+        <p class="mt-5 text-lg leading-relaxed text-muted">{post.data.description}</p>
+      </div>
+      {post.data.video && (
+        <div class="mx-auto mt-12 max-w-5xl sm:px-8">
+          <TeaserVideo src={post.data.video.src} poster={post.data.video.poster} lang={lang} />
+        </div>
+      )}
+    </header>
+
+    <div class="post mx-auto max-w-5xl px-5 pb-10 sm:px-8">
+      {/* figures inside the post may break out of this column */}
+      <Content />
+    </div>
+
+    {post.data.related.length > 0 && (
+      <aside class="mx-auto max-w-5xl px-5 pb-10 sm:px-8">
+        <h2 class="font-mono text-xs uppercase tracking-widest text-faint">{t(ui.blog.related, lang)}</h2>
+        <div class="mt-5 flex flex-wrap gap-3">
+          {post.data.related.map((l, i) => (
+            <a href={l.href} target="_blank" rel="noopener" class:list={['inline-flex items-center rounded-full px-5 py-2.5 text-sm font-medium transition', i === 0 ? 'bg-white text-black hover:bg-violet-200' : 'border border-white/15 text-white/80 hover:border-white/30 hover:text-white']}>
+              {l.label} ↗
+            </a>
+          ))}
+        </div>
+      </aside>
+    )}
+  </article>
+
+  {others.length > 0 && (
+    <section class="mx-auto max-w-5xl px-5 py-20 sm:px-8">
+      <span class="kicker">{t(ui.blog.other, lang)}</span>
+      <ul class="mt-8 border-t border-line">
+        {others.map((o) => (
+          <li class="border-b border-line">
+            <a href={blogPath(lang, postSlug(o))} class="block py-5 hover:text-violet-300">{o.data.title} →</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</Base>

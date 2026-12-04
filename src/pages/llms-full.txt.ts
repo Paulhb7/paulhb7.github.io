@@ -1,9 +1,11 @@
 import type { APIRoute } from 'astro';
-import { SITE, links, ui, experience, projects, publications, awards, press, projectPath, publicationPath } from '../data/content';
+import { SITE, links, ui, experience, projects, publications, awards, press, projectPath, publicationPath, blogPath } from '../data/content';
+import { getPosts, postSlug } from '../lib/blog';
 
 const url = (path: string) => new URL(path, SITE).href;
 
-export const GET: APIRoute = () => {
+export const GET: APIRoute = async () => {
+  const posts = await getPosts('en');
   const out: string[] = [];
   out.push('# Paul Barbaste — full profile', '');
   out.push(`> ${ui.meta.description.en}`, '');
@@ -27,9 +29,15 @@ export const GET: APIRoute = () => {
   for (const p of projects) {
     out.push(`### ${p.name} (${p.year}${p.context ? `, at ${p.context}` : ''})`, '');
     out.push(`Page: ${url(projectPath(p.slug, 'en'))}`);
-    if (p.links.length) out.push(`Links: ${p.links.map((l) => `${l.label} ${l.href}`).join(' · ')}`);
+    if (p.links.length) out.push(`Links: ${p.links.map((l) => `${l.label} ${l.href.startsWith('/') ? url(l.href) : l.href}`).join(' · ')}`);
     out.push(`Recognition: ${p.badge.en}`, `Stack: ${p.stack.join(', ')}`, '');
     for (const para of p.story.en) out.push(para, '');
+  }
+
+  out.push('## Blog', '');
+  for (const p of posts) {
+    out.push(`### ${p.data.title} (${p.data.date.toISOString().slice(0, 10)})`, '', `Page: ${url(blogPath('en', postSlug(p)))}`, '');
+    out.push((p.body ?? '').split('\n').filter((l) => !/^(import |<[A-Z])/.test(l)).join('\n').replace(/\]\((\/[^)]*)\)/g, (_, path) => `](${url(path)})`).trim(), '');
   }
 
   out.push('## Publications', '');

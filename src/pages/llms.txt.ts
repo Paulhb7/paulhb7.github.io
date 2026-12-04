@@ -1,9 +1,11 @@
 import type { APIRoute } from 'astro';
-import { SITE, links, ui, experience, projects, publications, awards, press, projectPath, publicationPath } from '../data/content';
+import { SITE, links, ui, experience, projects, publications, awards, press, projectPath, publicationPath, blogPath } from '../data/content';
+import { getPosts, postSlug } from '../lib/blog';
 
 const url = (path: string) => new URL(path, SITE).href;
 
-export const GET: APIRoute = () => {
+export const GET: APIRoute = async () => {
+  const posts = await getPosts('en');
   const lines: string[] = [];
   lines.push('# Paul Barbaste', '');
   lines.push(`> ${ui.meta.description.en}`, '');
@@ -45,6 +47,10 @@ export const GET: APIRoute = () => {
     const ctx = p.context ? `, at ${p.context}` : '';
     lines.push(`- [${p.name}](${url(projectPath(p.slug, 'en'))}) (${p.year}${ctx}, ${p.badge.en}): ${p.tagline.en}`);
   }
+  lines.push('');
+
+  lines.push('## Blog', '');
+  for (const p of posts) lines.push(`- [${p.data.title}](${url(blogPath('en', postSlug(p)))}) (${p.data.date.toISOString().slice(0, 10)}): ${p.data.description}`);
   lines.push('');
 
   lines.push('## Publications', '');

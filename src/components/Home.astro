@@ -12,13 +12,15 @@ import Timeline from './Timeline.astro';
 import Separator from './islands/Separator';
 import paul from '../assets/paul.jpg';
 import {
-  SITE, links, ui, projects, awards, press, publications, t, projectPath, publicationPath, type Lang,
+  SITE, links, ui, projects, awards, press, publications, t, projectPath, publicationPath, blogPath, type Lang,
 } from '../data/content';
+import { getPosts, postSlug, formatDate } from '../lib/blog';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const path = lang === 'fr' ? '/fr/' : '/';
 const altPath = lang === 'fr' ? '/' : '/fr/';
+const posts = (await getPosts(lang)).slice(0, 3);
 
 const stats = [
   { value: awards.filter((a) => a.group === 'code').length, suffix: '', label: t(ui.stats.hackathons, lang) },
@@ -178,6 +180,27 @@ const grantAwards = awards.filter((a) => a.group === 'grant');
       })}
     </div>
   </section>
+
+  <!-- BLOG -->
+  {posts.length > 0 && (
+    <section id="blog" class="mx-auto max-w-6xl px-5 pt-28 sm:px-8">
+      <span class="kicker">{t(ui.blog.kicker, lang)}</span>
+      <ul class="mt-8 border-t border-line">
+        {posts.map((p) => (
+          <li class="border-b border-line">
+            <a href={blogPath(lang, postSlug(p))} class="group grid gap-2 py-7 md:grid-cols-[180px_1fr] md:gap-10">
+              <time datetime={p.data.date.toISOString().slice(0, 10)} class="font-mono text-xs text-faint md:pt-1.5">{formatDate(p.data.date, lang)}</time>
+              <div>
+                <div class="text-lg font-medium leading-snug group-hover:text-violet-300">{p.data.title} →</div>
+                <p class="mt-1.5 text-sm leading-relaxed text-muted">{p.data.description}</p>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a href={blogPath(lang)} class="mt-6 inline-block font-mono text-xs uppercase tracking-widest text-muted transition hover:text-white">{t(ui.blog.all, lang)} →</a>
+    </section>
+  )}
 
   <Separator client:visible kind="rays" />
 

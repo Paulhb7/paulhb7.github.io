@@ -1,0 +1,194 @@
+---
+// The 465 candidate galaxies: a sortable, searchable wall of thumbnails, a mini map of where they sit, and a card for each one.
+interface Props { lang: 'en' | 'fr' }
+const { lang } = Astro.props;
+const s = {
+  en: {
+    title: 'All 465 candidates', sub: 'Sort them, search a constellation, open any of them.',
+    tabs: [['ranked', 'Best ranked'], ['nearest', 'Nearest'], ['largest', 'Largest'], ['dusty', 'Most hidden']],
+    search: 'Search a constellation or a name', more: 'Show more', of: 'of', close: 'Close', viewer: 'Open in the Legacy Survey viewer',
+    mly: 'million light-years', dist: 'Distance', size: 'Size', dust: 'Dust in front', snr: 'Hydrogen signal', offset: 'Offset from the radio position', coords: 'Position (J2000)', band: 'Seen best in', glat: 'Galactic latitude', cls: 'Class', top: 'Rank',
+    optical: 'visible light', nir: 'near-infrared', none: 'No galaxy matches.',
+    note: 'Distances come from the hydrogen line (H0 = 70 km/s/Mpc) and hold only if each association is confirmed. Images: Pan-STARRS1 (STScI / MAST), unWISE and UKIDSS. Catalog: Zenodo, doi:10.5281/zenodo.24031885.',
+  },
+  fr: {
+    title: 'Les 465 candidates', sub: 'Triez-les, cherchez une constellation, ouvrez celle que vous voulez.',
+    tabs: [['ranked', 'Mieux classées'], ['nearest', 'Plus proches'], ['largest', 'Plus grandes'], ['dusty', 'Plus cachées']],
+    search: 'Chercher une constellation ou un nom', more: 'Voir plus', of: 'sur', close: 'Fermer', viewer: 'Ouvrir dans le Legacy Survey viewer',
+    mly: 'millions d’années-lumière', dist: 'Distance', size: 'Taille', dust: 'Poussière devant', snr: 'Signal de l’hydrogène', offset: 'Écart à la position radio', coords: 'Position (J2000)', band: 'Mieux vue en', glat: 'Latitude galactique', cls: 'Classe', top: 'Rang',
+    optical: 'lumière visible', nir: 'proche infrarouge', none: 'Aucune galaxie ne correspond.',
+    note: 'Distances tirées de la raie de l’hydrogène (H0 = 70 km/s/Mpc), valables seulement si chaque association est confirmée. Images : Pan-STARRS1 (STScI / MAST), unWISE et UKIDSS. Catalogue : Zenodo, doi:10.5281/zenodo.24031885.',
+  },
+}[lang];
+---
+
+<section class="galaxy-catalog not-prose my-16" data-lang={lang} data-i18n={JSON.stringify(s)}>
+  <div class="">
+    <h2 class="text-2xl font-semibold tracking-tight text-white">{s.title}</h2>
+    <p class="mt-1 text-muted">{s.sub}</p>
+  </div>
+  <div class="relative mt-6 aspect-[4/1] overflow-hidden rounded-2xl border border-white/10 bg-[#04040a]">
+    <canvas data-map class="absolute inset-0 h-full w-full" aria-hidden="true"></canvas>
+  </div>
+  <div class="mt-5 flex flex-wrap items-center gap-3">
+    <div class="glass flex rounded-full p-1" role="tablist">
+      {s.tabs.map(([id, label], i) => (
+        <button type="button" role="tab" data-sort={id} aria-selected={i === 0 ? 'true' : 'false'} class="rounded-full px-3.5 py-1.5 text-sm text-white/70 transition aria-selected:bg-white aria-selected:text-black">{label}</button>
+      ))}
+    </div>
+    <input data-search type="search" placeholder={s.search} class="glass min-w-0 flex-1 rounded-full px-4 py-2 text-sm text-white placeholder:text-white/40 focus:outline-none focus:ring-1 focus:ring-violet-400" />
+    <span data-total class="font-mono text-xs text-faint"></span>
+  </div>
+  <ul data-grid class="mt-5 grid grid-cols-3 gap-2 px-5 sm:grid-cols-4 sm:px-0 md:grid-cols-6 lg:grid-cols-8"></ul>
+  <p data-empty class="mt-6 hidden px-5 text-muted sm:px-0">{s.none}</p>
+  <div class="mt-6 text-center">
+    <button type="button" data-more class="glass rounded-full px-5 py-2.5 text-sm text-white/80 transition hover:text-white">{s.more}</button>
+  </div>
+  <p class="mt-6 px-5 text-xs leading-relaxed text-faint sm:px-0">{s.note}</p>
+
+  <dialog data-dialog class="m-auto w-[min(94vw,54rem)] rounded-3xl border border-white/15 bg-[#0a0a14] p-0 text-white shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-sm">
+    <div class="grid gap-0 sm:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+      <img data-d-img alt="" class="aspect-square w-full object-cover sm:aspect-auto sm:h-full" width="240" height="240" />
+      <div class="p-6">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <div data-d-con class="font-mono text-[11px] uppercase tracking-[0.18em] text-amber-300"></div>
+            <h3 data-d-title class="mt-1 font-mono text-lg"></h3>
+          </div>
+          <button type="button" data-d-close class="text-2xl leading-none text-white/50 hover:text-white" aria-label={s.close}>×</button>
+        </div>
+        <dl data-d-list class="mt-5 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm"></dl>
+        <a data-d-link target="_blank" rel="noopener" class="mt-6 inline-flex rounded-full bg-white px-4 py-2 text-sm font-medium text-black transition hover:bg-violet-200">{s.viewer} ↗</a>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<script>
+  import { loadSky, loadJson, fitCanvas, starRgb, DATA } from './sky';
+
+  type G = { id: string; ra: number; dec: number; l: number; b: number; cz: number; dist: number; size: number; kly: number; cls: string; sn: number; ebv: number; off: number; con: string; top: number | null; band: string };
+  const PAGE = 48;
+  const thumb = (id: string) => `${DATA}/thumb/${id.replace('+', 'p')}.webp`;
+  const sorters: Record<string, (a: G, b: G) => number> = {
+    ranked: (a, b) => (a.top ?? 999) - (b.top ?? 999) || b.sn - a.sn,
+    nearest: (a, b) => a.dist - b.dist,
+    largest: (a, b) => b.kly - a.kly,
+    dusty: (a, b) => b.ebv - a.ebv,
+  };
+
+  for (const root of document.querySelectorAll<HTMLElement>('.galaxy-catalog')) mount(root);
+
+  async function mount(root: HTMLElement) {
+    const lang = root.dataset.lang ?? 'en', s = JSON.parse(root.dataset.i18n ?? '{}');
+    const nf = new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-US');
+    const q = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+    const grid = q('[data-grid]'), more = q<HTMLButtonElement>('[data-more]'), total = q('[data-total]'), empty = q('[data-empty]');
+    const search = q<HTMLInputElement>('[data-search]'), dialog = q<HTMLDialogElement>('[data-dialog]');
+    const map = q<HTMLCanvasElement>('[data-map]'), mctx = map.getContext('2d')!;
+    const galaxies = (await loadJson<{ galaxies: G[] }>('galaxies.json')).galaxies;
+    let sort = 'ranked', shown = PAGE, list: G[] = [], hover: G | null = null;
+
+    // mini map: Milky Way strip with every candidate
+    const sky = await loadSky();
+    const bg = document.createElement('canvas');
+    const L0 = 236, L1 = 5, BM = 25;
+    const MX = (l: number, W: number) => ((L0 - l) / (L0 - L1)) * W, MY = (b: number, H: number) => ((BM - b) / (2 * BM)) * H;
+    fitCanvas(map, 2, (w, h, dpr) => {
+      const W = Math.round(w * dpr), H = Math.round(h * dpr); bg.width = W; bg.height = H;
+      const g = bg.getContext('2d')!; g.fillStyle = '#04040a'; g.fillRect(0, 0, W, H);
+      for (let i = 0; i < sky.n; i++) {
+        const l = sky.l[i], b = sky.b[i]; if (l > L0 || l < L1 || Math.abs(b) > BM) continue;
+        const [r, gg, bb] = starRgb(sky.col[i]); g.fillStyle = `rgba(${r},${gg},${bb},${Math.max(0.15, Math.min(0.9, (7.4 - sky.mag[i]) / 5))})`;
+        g.fillRect(MX(l, W), MY(b, H), dpr, dpr);
+      }
+      drawMap();
+    });
+    function drawMap() {
+      const W = map.width, H = map.height, d = Math.min(window.devicePixelRatio || 1, 2);
+      mctx.drawImage(bg, 0, 0);
+      const ids = new Set(list.map((g) => g.id));
+      for (const g of galaxies) {
+        const on = ids.has(g.id); mctx.fillStyle = on ? 'rgba(252,211,77,0.9)' : 'rgba(252,211,77,0.18)';
+        mctx.beginPath(); mctx.arc(MX(g.l, W), MY(g.b, H), (on ? 2 : 1.4) * d, 0, 6.2832); mctx.fill();
+      }
+      if (hover) {
+        const x = MX(hover.l, W), y = MY(hover.b, H);
+        mctx.strokeStyle = '#fff'; mctx.lineWidth = 1.5 * d; mctx.beginPath(); mctx.arc(x, y, 9 * d, 0, 6.2832); mctx.stroke();
+        mctx.fillStyle = '#fff'; mctx.font = `${11 * d}px "Geist Mono", ui-monospace, monospace`; mctx.textAlign = x > W * 0.8 ? 'right' : 'left';
+        mctx.fillText(`${hover.con} · ${nf.format(hover.dist)} Mly`, x + (x > W * 0.8 ? -14 : 14) * d, y + 4 * d);
+      }
+    }
+
+    function render() {
+      const term = search.value.trim().toLowerCase();
+      list = galaxies.filter((g) => !term || g.con.toLowerCase().includes(term) || g.id.toLowerCase().includes(term)).sort(sorters[sort]);
+      grid.replaceChildren(...list.slice(0, shown).map(card));
+      more.hidden = shown >= list.length;
+      more.textContent = `${s.more} (${nf.format(list.length - Math.min(shown, list.length))})`;
+      total.textContent = `${nf.format(Math.min(shown, list.length))} ${s.of} ${nf.format(list.length)}`;
+      empty.classList.toggle('hidden', list.length > 0);
+      drawMap();
+    }
+
+    function card(g: G) {
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'group relative block w-full overflow-hidden rounded-xl border border-white/10 bg-white/[0.02] text-left transition hover:border-amber-300/60';
+      b.setAttribute('aria-label', `${g.id}, ${g.dist} ${s.mly}, ${g.con}`);
+      const img = document.createElement('img');
+      img.src = thumb(g.id); img.alt = ''; img.width = 240; img.height = 240; img.loading = 'lazy'; img.decoding = 'async';
+      img.className = 'aspect-square w-full object-cover transition duration-500 group-hover:scale-110';
+      img.onerror = () => { img.removeAttribute('src'); img.classList.add('bg-[radial-gradient(circle,#2a2440,#0a0a14)]'); };
+      const meta = document.createElement('span');
+      meta.className = 'pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent px-2 pb-1.5 pt-6 font-mono text-[10px] leading-tight text-white/85';
+      meta.innerHTML = `${g.top ? `<span class="text-amber-300">#${g.top}</span> · ` : ''}${nf.format(g.dist)} Mly<br><span class="text-white/55">${g.con}</span>`;
+      b.append(img, meta);
+      b.addEventListener('mouseenter', () => { hover = g; drawMap(); });
+      b.addEventListener('focus', () => { hover = g; drawMap(); });
+      b.addEventListener('click', () => open(g));
+      li.append(b);
+      return li;
+    }
+
+    function open(g: G) {
+      const sign = g.dec < 0 ? '−' : '+', ra = g.ra / 15, dec = Math.abs(g.dec);
+      const hms = `${Math.floor(ra)}h ${String(Math.floor((ra % 1) * 60)).padStart(2, '0')}m`, dms = `${sign}${Math.floor(dec)}° ${String(Math.floor((dec % 1) * 60)).padStart(2, '0')}′`;
+      q<HTMLImageElement>('[data-d-img]').src = thumb(g.id);
+      q('[data-d-con]').textContent = g.con;
+      q('[data-d-title]').textContent = g.id;
+      const rows: [string, string][] = [
+        ...(g.top ? [[s.top, `#${g.top} / 20`] as [string, string]] : []),
+        [s.dist, `${nf.format(g.dist)} ${s.mly}`],
+        [s.size, `${nf.format(g.kly)} 000 ${lang === 'fr' ? 'a.-l.' : 'ly'} (${g.size}″)`],
+        [s.dust, `E(B−V) ${g.ebv}`],
+        [s.glat, `${g.b > 0 ? '+' : ''}${g.b}°`],
+        [s.snr, `S/N ${g.sn}`],
+        [s.offset, `${g.off}″`],
+        [s.band, g.band === 'nir' ? s.nir : s.optical],
+        [s.cls, g.cls],
+        [s.coords, `${hms}, ${dms}`],
+      ];
+      q('[data-d-list]').replaceChildren(...rows.flatMap(([k, v]) => {
+        const dt = document.createElement('dt'); dt.className = 'text-white/50'; dt.textContent = k;
+        const dd = document.createElement('dd'); dd.className = 'font-mono text-white/90'; dd.textContent = v;
+        return [dt, dd];
+      }));
+      q<HTMLAnchorElement>('[data-d-link]').href = `https://www.legacysurvey.org/viewer?ra=${g.ra}&dec=${g.dec}&layer=ls-dr10&zoom=15&mark=${g.ra},${g.dec}`;
+      dialog.showModal();
+    }
+
+    q('[data-d-close]').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    root.querySelectorAll<HTMLButtonElement>('[data-sort]').forEach((b) => b.addEventListener('click', () => {
+      sort = b.dataset.sort!; shown = PAGE;
+      root.querySelectorAll('[data-sort]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+      render();
+    }));
+    search.addEventListener('input', () => { shown = PAGE; render(); });
+    more.addEventListener('click', () => { shown += PAGE * 2; render(); });
+    map.addEventListener('mouseleave', () => { hover = null; drawMap(); });
+    render();
+  }
+</script>

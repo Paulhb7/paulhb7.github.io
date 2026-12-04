@@ -112,3 +112,36 @@ body {
     radial-gradient(1px 1px at 90% 30%, #fff 50%, transparent 51%),
     radial-gradient(1px 1px at 58% 86%, #fff 50%, transparent 51%);
 }
+
+/* Blog post body (markdown) */
+@layer components {
+  .post {
+    font-size: 1.1875rem;
+    line-height: 1.75;
+    color: rgb(255 255 255 / 0.85);
+  }
+  .post > * + * { margin-top: 1.25em; }
+  .post h2:not(.not-prose *) {
+    margin-top: 2.2em;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+  .post h3:not(.not-prose *) { margin-top: 1.8em; font-size: 1.2rem; font-weight: 600; color: #fff; }
+  .post a:not(.not-prose *) { color: #c4b5fd; text-decoration: underline; text-decoration-color: rgb(196 181 253 / 0.4); text-underline-offset: 4px; }
+  .post a:hover:not(.not-prose *) { color: #fff; text-decoration-color: #fff; }
+  .post strong:not(.not-prose *) { color: #fff; font-weight: 600; }
+  .post ul:not(.not-prose *), .post ol:not(.not-prose *) { padding-left: 1.4em; }
+  .post ul:not(.not-prose *) { list-style: disc; }
+  .post ol:not(.not-prose *) { list-style: decimal; }
+  .post li + li:not(.not-prose *) { margin-top: 0.4em; }
+  .post li:not(.not-prose *)::marker { color: var(--color-faint); }
+  .post blockquote:not(.not-prose *) { border-left: 2px solid rgb(139 92 246 / 0.6); padding-left: 1.1em; color: var(--color-muted); }
+  .post code:not(.not-prose *) { font-family: var(--font-mono); font-size: 0.9em; background: rgb(255 255 255 / 0.06); padding: 0.1em 0.35em; border-radius: 0.35em; }
+  .post hr:not(.not-prose *) { border-color: var(--color-line); margin: 2.5em 0; }
+  .post table:not(.not-prose *) { width: 100%; font-size: 0.95rem; border-collapse: collapse; }
+  .post th:not(.not-prose *), .post td:not(.not-prose *) { border-bottom: 1px solid var(--color-line); padding: 0.6em 0.5em; text-align: left; }
+  .post th:not(.not-prose *) { color: var(--color-muted); font-weight: 500; }
+}

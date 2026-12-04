@@ -31,6 +31,7 @@ export const ui = {
     projects: { en: 'Projects', fr: 'Projets' },
     awards: { en: 'Awards', fr: 'Prix' },
     press: { en: 'Press', fr: 'Presse' },
+    blog: { en: 'Blog', fr: 'Blog' },
     research: { en: 'Research', fr: 'Recherche' },
     contact: { en: 'Contact', fr: 'Contact' },
   },
@@ -162,6 +163,16 @@ export const ui = {
     other: { en: 'More projects', fr: 'Autres projets' },
     private: { en: 'Not public yet.', fr: 'Pas encore public.' },
   },
+  blog: {
+    kicker: { en: 'Blog', fr: 'Blog' },
+    title: { en: 'Notes on what I build and find.', fr: 'Notes sur ce que je construis et trouve.' },
+    sub: { en: 'Short posts on projects, research and agents.', fr: 'Des articles courts sur mes projets, la recherche et les agents.' },
+    back: { en: '← All posts', fr: '← Tous les articles' },
+    read: { en: 'Read', fr: 'Lire' },
+    all: { en: 'All posts', fr: 'Tous les articles' },
+    related: { en: 'Links', fr: 'Liens' },
+    other: { en: 'Other posts', fr: 'Autres articles' },
+  },
   footer: { en: 'Paul Barbaste · Paris, France', fr: 'Paul Barbaste · Paris, France' },
 };
 
@@ -288,25 +299,34 @@ export const projects: Project[] = [
       fr: 'Mille agents Holo qui cherchent de nouvelles planètes et des galaxies cachées dans des données de télescopes publiques.',
     },
     summary: {
-      en: 'An astronomer’s method, done carefully by hand on one star and one galaxy, then handed to a thousand Holo agents to repeat across the sky. Winner of H Company’s internal hackathon. Blog post coming soon.',
-      fr: 'Une méthode d’astronome, appliquée à la main sur une étoile et une galaxie, puis confiée à mille agents Holo pour la répéter sur tout le ciel. Vainqueur du hackathon interne de H Company. Article de blog à venir.',
+      en: 'I found one planet candidate and one hidden galaxy by hand in public telescope data, then gave the method to a thousand Holo 4 agents. Result: 3 new planet candidates and 465 candidate galaxies behind the Milky Way. Winner of H Company’s internal hackathon.',
+      fr: 'J’ai trouvé à la main une candidate planète et une galaxie cachée dans des données de télescopes publiques, puis j’ai confié la méthode à mille agents Holo 4. Résultat : 3 nouvelles candidates planètes et 465 candidates galaxies derrière la Voie lactée. Vainqueur du hackathon interne de H Company.',
     },
     story: {
       en: [
-        'Forward deployed engineers learn a task next to an expert, by hand, then scale it with agents. H.Astronomist applies that to the night sky: first find one planet candidate and one hidden galaxy by hand in public telescope data, then write the method down and give it to a thousand Holo agents.',
-        'For planets, the agents work through code: they query NASA archives, stack TESS light curves and look for the faint dip of a transit. For galaxies, they work with their eyes, on telescope images behind the Milky Way where catalogs are incomplete. Every candidate then has to survive a series of checks and a literature search.',
-        'The project won H Company’s internal hackathon. Results, data and code will be detailed in a post on H Company’s blog.',
+        'Forward deployed engineers learn a task next to an expert, by hand, then scale it with agents. H.Astronomist applies that to the night sky. By hand, I found a second planet candidate around TOI-2215, a star 231 light-years away (a 0.047% dip every 2.2 days, visible only once 37 passages are stacked), and Hermes, an edge-on spiral galaxy 270 million light-years away, half hidden behind a star of our own Galaxy.',
+        'Then the method became a checklist for 1,000 Holo 4 agents launched through H’s Agents API. In under three hours they searched 10,409 planetary systems for $192, found the known planets again, and brought back two more candidates (TOI-2289 and TOI-6871). Behind the Milky Way, each of 12,284 FAST hydrogen sources got three independent looks; 465 candidate galaxies survived every check.',
+        'The project won H Company’s internal hackathon. The full story is on H Company’s newsroom, and the data, fits and code are public on Zenodo.',
       ],
       fr: [
-        'Un forward deployed engineer apprend une tâche aux côtés d’un expert, à la main, puis la passe à l’échelle avec des agents. H.Astronomist applique cette idée au ciel : trouver d’abord à la main une candidate planète et une galaxie cachée dans des données de télescopes publiques, puis écrire la méthode et la confier à mille agents Holo.',
-        'Pour les planètes, les agents passent par le code : ils interrogent les archives de la NASA, empilent les courbes de lumière de TESS et cherchent le léger creux d’un transit. Pour les galaxies, ils regardent les images de télescopes derrière la Voie lactée, là où les catalogues sont incomplets. Chaque candidate doit ensuite résister à une série de tests et à une recherche dans la littérature.',
-        'Le projet a gagné le hackathon interne de H Company. Les résultats, les données et le code seront détaillés dans un article du blog de H Company.',
+        'Un forward deployed engineer apprend une tâche aux côtés d’un expert, à la main, puis la passe à l’échelle avec des agents. H.Astronomist applique cette idée au ciel. À la main, j’ai trouvé une deuxième candidate planète autour de TOI-2215, une étoile à 231 années-lumière (un creux de 0,047 % tous les 2,2 jours, visible seulement en empilant 37 passages), et Hermes, une galaxie spirale vue par la tranche à 270 millions d’années-lumière, à moitié cachée derrière une étoile de notre Galaxie.',
+        'La méthode est ensuite devenue une checklist pour 1 000 agents Holo 4 lancés via l’Agents API de H. En moins de trois heures, ils ont fouillé 10 409 systèmes planétaires pour 192 $, retrouvé les planètes connues et rapporté deux nouvelles candidates (TOI-2289 et TOI-6871). Derrière la Voie lactée, chacune des 12 284 sources d’hydrogène de FAST a eu trois regards indépendants ; 465 candidates galaxies ont passé tous les tests.',
+        'Le projet a gagné le hackathon interne de H Company. L’histoire complète est sur le newsroom de H Company, et les données, ajustements et code sont publics sur Zenodo.',
       ],
     },
-    stack: ['Holo agents', 'H Agents API', 'NASA TESS', 'FAST', 'Pan-STARRS', 'Python'],
-    links: [],
+    highlights: {
+      en: ['3 new planet candidates', '465 candidate galaxies', '10,409 systems searched for $192'],
+      fr: ['3 nouvelles candidates planètes', '465 candidates galaxies', '10 409 systèmes fouillés pour 192 $'],
+    },
+    stack: ['Holo 4 agents', 'H Agents API', 'NASA TESS', 'FAST', 'Pan-STARRS', 'Python'],
+    links: [
+      { label: 'Article on H Company', href: 'https://hcompany.ai/newsroom/a-thousand-pairs-of-eyes' },
+      { label: 'Blog post', href: '/blog/a-planet-and-a-galaxy-by-hand/' },
+      { label: 'Zenodo: planets', href: 'https://doi.org/10.5281/zenodo.24033274' },
+      { label: 'Zenodo: Hermes', href: 'https://doi.org/10.5281/zenodo.24031982' },
+      { label: 'Zenodo: galaxies', href: 'https://doi.org/10.5281/zenodo.24031885' },
+    ],
     accent: '#c4b5fd',
-    isPrivate: true,
   },
   {
     slug: 'prometheus-bci',
@@ -731,6 +751,7 @@ export const publicationPath = (slug: string, lang: Lang) => (lang === 'fr' ? `/
 
 export const t = (v: T, lang: Lang) => v[lang];
 export const homePath = (lang: Lang) => (lang === 'fr' ? '/fr/' : '/');
+export const blogPath = (lang: Lang, slug?: string) => `${lang === 'fr' ? '/fr' : ''}/blog/${slug ? `${slug}/` : ''}`;
 export const projectPath = (slug: string, lang: Lang) => (lang === 'fr' ? `/fr/projects/${slug}/` : `/projects/${slug}/`);
 
 export type TimelineItem = {
@@ -756,7 +777,7 @@ export const timeline: TimelineYear[] = [
     year: '2026',
     items: [
       { side: 'pro', period: span('2026'), title: 'H Company', role: { en: 'Senior AI Applied Engineer (FDE & research) & Computer Scientist', fr: 'Senior AI Applied Engineer (FDE & research) & Computer Scientist' }, text: { en: 'Deploying computer-use agents for enterprise customers.', fr: 'Déploiement d’agents computer-use chez des clients grands comptes.' } },
-      { side: 'project', context: 'H Company', period: one('2026'), title: 'H.Astronomist', slug: 'h-astronomist', text: { en: 'Holo agents searching telescope data for planets and hidden galaxies. Winner of H’s internal hackathon.', fr: 'Des agents Holo qui cherchent planètes et galaxies cachées dans les données de télescopes. Vainqueur du hackathon interne de H.' } },
+      { side: 'project', context: 'H Company', period: one('2026'), title: 'H.Astronomist', slug: 'h-astronomist', text: { en: '3 planet candidates and 465 candidate galaxies with 1,000 Holo agents. Winner of H’s internal hackathon.', fr: '3 candidates planètes et 465 candidates galaxies avec 1 000 agents Holo. Vainqueur du hackathon interne de H.' } },
       { side: 'project', context: 'H Company', period: one('2026'), title: 'Blinking Sky', slug: 'blinking-sky', text: { en: 'NASA SPHEREx images in the browser. NASA Space Apps 2026 Global Nominee.', fr: 'Les images SPHEREx de la NASA dans le navigateur. Global Nominee NASA Space Apps 2026.' } },
       { side: 'project', context: 'H Company', period: one('2026'), title: 'Project Atlas', slug: 'project-atlas', text: { en: 'A WebGPU atlas of the Universe.', fr: 'Un atlas WebGPU de l’Univers.' } },
     ],

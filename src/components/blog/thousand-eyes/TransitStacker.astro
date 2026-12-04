@@ -1,0 +1,159 @@
+---
+// Stacking passages: a planet crosses its star again and again; each passage adds noisy points to a folded curve until the 0.047% dip appears.
+interface Props { lang: 'en' | 'fr' }
+const { lang } = Astro.props;
+const s = {
+  en: { star: 'TOI-2215 · K dwarf · 231 light-years', passages: 'passages stacked', snr: 'signal / noise', depth: 'dip of 0.047%', time: 'hours from mid-transit', play: 'Play', pause: 'Pause', caption: 'How a shadow becomes a signal. Left: the planet crosses its star once every 2.2 days (planet drawn much larger than it is). Right: every passage adds its noisy measurements to the same folded curve. One passage shows nothing; after 37, the 0.047% dip stands out. Drag the slider to stack passages yourself. Simulated noise; the real curve is in the card below.' },
+  fr: { star: 'TOI-2215 · naine K · 231 années-lumière', passages: 'passages empilés', snr: 'signal / bruit', depth: 'creux de 0,047 %', time: 'heures depuis le milieu du transit', play: 'Lecture', pause: 'Pause', caption: 'Comment une ombre devient un signal. À gauche : la planète passe devant son étoile tous les 2,2 jours (planète dessinée bien plus grande qu’en réalité). À droite : chaque passage ajoute ses mesures bruitées à la même courbe repliée. Un passage ne montre rien ; après 37, le creux de 0,047 % ressort. Faites glisser le curseur pour empiler vous-même. Bruit simulé ; la vraie courbe est dans la fiche plus bas.' },
+}[lang];
+---
+
+<figure class="transit-stack not-prose my-14" data-lang={lang}>
+  <div class="overflow-hidden rounded-3xl border border-white/10 bg-[#05050c]">
+    <div class="grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div class="relative aspect-square border-b border-white/10 md:aspect-auto md:border-b-0 md:border-r">
+        <canvas data-star class="absolute inset-0 h-full w-full" aria-hidden="true"></canvas>
+        <div class="pointer-events-none absolute left-5 top-5 font-mono text-[11px] uppercase tracking-[0.18em] text-white/50">{s.star}</div>
+      </div>
+      <div class="relative aspect-[4/3]">
+        <canvas data-curve class="absolute inset-0 h-full w-full" role="img" aria-label={s.caption}></canvas>
+        <div class="pointer-events-none absolute right-5 top-5 text-right">
+          <div><span data-n class="font-mono text-3xl tabular-nums text-white">1</span><span class="font-mono text-lg text-white/40"> / 37</span></div>
+          <div class="text-xs text-white/55">{s.passages}</div>
+          <div class="mt-2"><span data-snr class="font-mono text-lg tabular-nums text-violet-300">0.4</span> <span class="text-xs text-white/55">{s.snr}</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="flex items-center gap-4 border-t border-white/10 px-5 py-4">
+      <button type="button" data-play class="glass grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm text-white" data-label-play={s.play} data-label-pause={s.pause} aria-label={s.pause}>❚❚</button>
+      <input data-scrub type="range" min="1" max="37" step="1" value="1" class="stack-range w-full" aria-label={s.passages} />
+    </div>
+  </div>
+  <figcaption class="mt-4 text-sm leading-relaxed text-muted" data-depth-label={s.depth} data-time-label={s.time}>{s.caption}</figcaption>
+</figure>
+
+<style>
+  .stack-range { appearance: none; height: 2px; background: rgb(255 255 255 / 0.18); border-radius: 2px; }
+  .stack-range::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #c4b5fd; box-shadow: 0 0 12px #a78bfa; cursor: pointer; }
+  .stack-range::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #c4b5fd; box-shadow: 0 0 12px #a78bfa; cursor: pointer; }
+</style>
+
+<script>
+  import { fitCanvas, loopWhenVisible, reducedMotion } from './sky';
+
+  const N_MAX = 37, PER_PASS = 120, DEPTH = 470, SIGMA = 1200, SPAN_H = 6, DUR_H = 1.9, BINS = 48; // ppm, hours
+  const PASS_S = 1.15;
+
+  // Deterministic noise so scrubbing back and forth shows the same points.
+  function gauss(seed: number) {
+    let a = (seed * 2654435761) >>> 0;
+    const rnd = () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    return () => Math.sqrt(-2 * Math.log(rnd() + 1e-12)) * Math.cos(6.2832 * rnd());
+  }
+  const model = (h: number) => {
+    const x = Math.abs(h) / (DUR_H / 2);
+    if (x >= 1) return 0;
+    return -DEPTH * Math.min(1, (1 - x) / 0.18); // short ingress and egress
+  };
+  const pts: { h: number; f: number }[][] = [];
+  for (let p = 0; p < N_MAX; p++) {
+    const g = gauss(p + 11), row = [];
+    for (let i = 0; i < PER_PASS; i++) { const h = -SPAN_H / 2 + (SPAN_H * (i + ((p * 0.618034) % 1))) / PER_PASS; row.push({ h, f: model(h) + SIGMA * g() }); }
+    pts.push(row);
+  }
+
+  for (const fig of document.querySelectorAll<HTMLElement>('.transit-stack')) mount(fig);
+
+  function mount(fig: HTMLElement) {
+    const starCv = fig.querySelector<HTMLCanvasElement>('[data-star]')!, curveCv = fig.querySelector<HTMLCanvasElement>('[data-curve]')!;
+    const sc = starCv.getContext('2d')!, cc = curveCv.getContext('2d')!;
+    const nEl = fig.querySelector<HTMLElement>('[data-n]')!, snrEl = fig.querySelector<HTMLElement>('[data-snr]')!;
+    const play = fig.querySelector<HTMLButtonElement>('[data-play]')!, scrub = fig.querySelector<HTMLInputElement>('[data-scrub]')!;
+    const cap = fig.querySelector<HTMLElement>('figcaption')!;
+    const lang = fig.dataset.lang ?? 'en';
+    const ss = fitCanvas(starCv), cs = fitCanvas(curveCv);
+    let playing = !reducedMotion(), stack = playing ? 0 : N_MAX - 1; // fractional passage index
+    const setPlaying = (p: boolean) => { playing = p; play.textContent = p ? '❚❚' : '▶'; play.setAttribute('aria-label', (p ? play.dataset.labelPause : play.dataset.labelPlay) ?? ''); };
+    setPlaying(playing);
+    play.addEventListener('click', () => { if (!playing && stack >= N_MAX - 1) stack = 0; setPlaying(!playing); });
+    scrub.addEventListener('input', () => { setPlaying(false); stack = Number(scrub.value) - 1; loop.redraw(); });
+
+    const loop = loopWhenVisible(fig, (t, dt) => {
+      if (playing) { stack += dt / PASS_S; if (stack > N_MAX + 2) stack = 0; }
+      drawStar(t); drawCurve();
+    });
+
+    function drawStar(t: number) {
+      const W = starCv.width, H = starCv.height, d = ss.dpr;
+      sc.setTransform(1, 0, 0, 1, 0, 0); sc.fillStyle = '#05050c'; sc.fillRect(0, 0, W, H);
+      const cx = W / 2, cy = H / 2 + 10 * d, R = Math.min(W, H) * 0.3;
+      const corona = sc.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * 2.1);
+      corona.addColorStop(0, 'rgba(255,170,90,0.35)'); corona.addColorStop(1, 'rgba(255,120,60,0)');
+      sc.fillStyle = corona; sc.fillRect(0, 0, W, H);
+      const disk = sc.createRadialGradient(cx, cy, 0, cx, cy, R);
+      disk.addColorStop(0, '#fff4dc'); disk.addColorStop(0.55, '#ffd29a'); disk.addColorStop(0.9, '#f59a4c'); disk.addColorStop(1, '#c8642c');
+      sc.fillStyle = disk; sc.beginPath(); sc.arc(cx, cy, R, 0, 6.2832); sc.fill();
+      // granulation shimmer
+      sc.globalCompositeOperation = 'overlay';
+      for (let i = 0; i < 40; i++) {
+        const a = i * 2.39996, r = R * Math.sqrt((i + 0.5) / 40) * 0.92, w = 0.5 + 0.5 * Math.sin(t * 1.3 + i);
+        sc.fillStyle = `rgba(255,255,255,${0.025 + 0.035 * w})`; sc.beginPath(); sc.arc(cx + r * Math.cos(a), cy + r * Math.sin(a), R * 0.12, 0, 6.2832); sc.fill();
+      }
+      sc.globalCompositeOperation = 'source-over';
+      // planet: one crossing per passage, orbit tilted slightly
+      const phase = stack % 1, x = cx + (phase * 2 - 1) * R * 1.9, y = cy + R * 0.18 + (phase - 0.5) * R * 0.1, pr = R * 0.11;
+      const front = Math.abs(x - cx) < R * 1.9;
+      if (front) {
+        sc.fillStyle = '#05050c'; sc.beginPath(); sc.arc(x, y, pr, 0, 6.2832); sc.fill();
+        sc.strokeStyle = 'rgba(196,181,253,0.55)'; sc.lineWidth = 1.2 * d; sc.stroke();
+      }
+      // dashed orbit path
+      sc.setLineDash([3 * d, 6 * d]); sc.strokeStyle = 'rgba(196,181,253,0.25)'; sc.lineWidth = d;
+      sc.beginPath(); sc.moveTo(cx - R * 1.9, cy + R * 0.13); sc.lineTo(cx + R * 1.9, cy + R * 0.23); sc.stroke(); sc.setLineDash([]);
+    }
+
+    function drawCurve() {
+      const W = curveCv.width, H = curveCv.height, d = cs.dpr;
+      const n = Math.max(1, Math.min(N_MAX, Math.floor(stack) + 1)), partial = Math.min(1, stack % 1 + (stack >= N_MAX ? 1 : 0));
+      cc.setTransform(1, 0, 0, 1, 0, 0); cc.fillStyle = '#05050c'; cc.fillRect(0, 0, W, H);
+      const L = 40 * d, Rm = 18 * d, T = 92 * d, B = 44 * d, pw = W - L - Rm, ph = H - T - B;
+      const yMin = -2600, yMax = 1800;
+      const X = (h: number) => L + ((h + SPAN_H / 2) / SPAN_H) * pw, Y = (f: number) => T + ((yMax - f) / (yMax - yMin)) * ph;
+      // axes
+      cc.strokeStyle = 'rgba(255,255,255,0.08)'; cc.lineWidth = d;
+      for (let h = -3; h <= 3; h++) { cc.beginPath(); cc.moveTo(X(h), T); cc.lineTo(X(h), T + ph); cc.stroke(); }
+      cc.strokeStyle = 'rgba(255,255,255,0.22)'; cc.beginPath(); cc.moveTo(L, Y(0)); cc.lineTo(L + pw, Y(0)); cc.stroke();
+      cc.fillStyle = 'rgba(255,255,255,0.4)'; cc.font = `${10 * d}px "Geist Mono", ui-monospace, monospace`; cc.textAlign = 'center';
+      for (let h = -3; h <= 3; h++) cc.fillText(`${h > 0 ? '+' : ''}${h}h`, X(h), T + ph + 16 * d);
+      cc.fillText(cap.dataset.timeLabel ?? '', L + pw / 2, T + ph + 34 * d);
+      // points: older passages fade, the newest is bright
+      const sums = new Float64Array(BINS), counts = new Float64Array(BINS);
+      for (let p = 0; p < n; p++) {
+        const row = pts[p], newest = p === n - 1, upto = newest ? Math.floor(row.length * (stack >= N_MAX - 1 ? 1 : partial)) : row.length;
+        cc.fillStyle = newest ? 'rgba(167,139,250,0.95)' : `rgba(125,211,252,${Math.max(0.1, 0.38 - n * 0.006)})`;
+        const r = (newest ? 1.8 : 1.2) * d;
+        for (let i = 0; i < upto; i++) {
+          const q = row[i];
+          if (q.f > yMin && q.f < yMax) cc.fillRect(X(q.h) - r / 2, Y(q.f) - r / 2, r, r);
+          const k = Math.min(BINS - 1, Math.floor(((q.h + SPAN_H / 2) / SPAN_H) * BINS)); sums[k] += q.f; counts[k]++;
+        }
+      }
+      // binned mean
+      cc.strokeStyle = '#fcd34d'; cc.lineWidth = 2.2 * d; cc.shadowColor = '#fbbf24'; cc.shadowBlur = 10 * d; cc.beginPath();
+      for (let k = 0; k < BINS; k++) { if (!counts[k]) continue; const h = -SPAN_H / 2 + (SPAN_H * (k + 0.5)) / BINS; const y = Y(sums[k] / counts[k]); k ? cc.lineTo(X(h), y) : cc.moveTo(X(h), y); }
+      cc.stroke(); cc.shadowBlur = 0;
+      const snr = (DEPTH / (SIGMA / Math.sqrt((PER_PASS * DUR_H) / SPAN_H))) * Math.sqrt(n);
+      if (snr > 7) {
+        const a = Math.min(1, (snr - 7) / 4);
+        cc.setLineDash([4 * d, 5 * d]); cc.strokeStyle = `rgba(252,211,77,${0.6 * a})`; cc.lineWidth = d;
+        cc.beginPath(); cc.moveTo(X(-DUR_H), Y(-DEPTH)); cc.lineTo(X(DUR_H), Y(-DEPTH)); cc.stroke(); cc.setLineDash([]);
+        cc.fillStyle = `rgba(252,211,77,${a})`; cc.textAlign = 'left'; cc.font = `${11 * d}px "Geist Mono", ui-monospace, monospace`;
+        cc.fillText(cap.dataset.depthLabel ?? '', X(DUR_H) + 8 * d, Y(-DEPTH) + 4 * d);
+      }
+      nEl.textContent = String(n);
+      snrEl.textContent = snr.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+      if (playing) scrub.value = String(n);
+    }
+    loop.redraw();
+  }
+</script>

@@ -1,0 +1,24 @@
+---
+// Headline trailer: plays muted on loop, with a button to turn the sound on.
+interface Props { src: string; poster: string; lang: 'en' | 'fr' }
+const { src, poster, lang } = Astro.props;
+const label = lang === 'fr' ? { on: 'Activer le son', off: 'Couper le son' } : { on: 'Sound on', off: 'Sound off' };
+---
+
+<div class="teaser relative -mx-5 overflow-hidden border-y border-white/10 bg-black sm:mx-0 sm:rounded-3xl sm:border" data-on={label.on} data-off={label.off}>
+  <div class="pointer-events-none absolute -inset-10 -z-10 bg-[radial-gradient(50%_50%_at_50%_50%,rgba(139,92,246,0.35),transparent_70%)] blur-2xl"></div>
+  <video class="aspect-video w-full" src={src} poster={poster} autoplay muted loop playsinline preload="metadata"></video>
+  <button type="button" class="glass absolute bottom-4 right-4 rounded-full px-4 py-2 font-mono text-xs uppercase tracking-wider text-white transition hover:bg-white hover:text-black">🔊 {label.on}</button>
+</div>
+
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('.teaser')) {
+    const video = box.querySelector('video')!, btn = box.querySelector('button')!;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { video.removeAttribute('autoplay'); video.pause(); video.controls = true; }
+    btn.addEventListener('click', () => {
+      video.muted = !video.muted;
+      if (!video.muted) { video.currentTime = 0; video.play(); }
+      btn.textContent = video.muted ? `🔊 ${box.dataset.on}` : `🔇 ${box.dataset.off}`;
+    });
+  }
+</script>
