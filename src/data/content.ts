@@ -65,7 +65,7 @@ export const ui = {
       { org: 'Google DeepMind', rank: { en: 'Top 10', fr: 'Top 10' } },
       { org: 'IBM', rank: { en: '1st place', fr: '1re place' } },
       { org: 'Hugging Face', rank: { en: '2nd place', fr: '2e place' } },
-      { org: 'NASA', rank: { en: 'Global Nominee', fr: 'Global Nominee' } },
+      { org: 'NASA', rank: { en: '2× Global Nominee', fr: '2× Global Nominee' } },
       { org: 'H Company', rank: { en: 'Hackathon winner', fr: 'Hackathon gagné' } },
       { org: 'USPTO', rank: { en: 'US patent', fr: 'Brevet US' } },
     ],
@@ -240,7 +240,7 @@ export const projects: Project[] = [
     context: 'H Company',
     name: 'Blinking Sky',
     year: '2026',
-    badge: { en: 'NASA Space Apps 2026', fr: 'NASA Space Apps 2026' },
+    badge: { en: 'NASA Global Nominee 2026', fr: 'NASA Global Nominee 2026' },
     tagline: {
       en: 'See how the SPHEREx sky changes, and look for cold brown dwarfs.',
       fr: 'Voir comment le ciel de SPHEREx change, et chercher des naines brunes froides.',
@@ -252,11 +252,13 @@ export const projects: Project[] = [
     story: {
       en: [
         'Built for the NASA Space Apps Challenge 2026 (“Planet X and SPHEREx”). The browser finds every SPHEREx exposure covering a position, reads a small window of each from NASA’s public bucket and stacks them while you watch (about 170 exposures in a minute).',
+        'Selected as a Global Nominee of the NASA Space Apps Challenge 2026, the second year in a row after The Astronomists in 2025.',
         'Blink across dates to see what moves; blink across colours (4 µm vs. the methane band) to see what an object is made of. A cold brown dwarf is bright in the first and almost gone in the second. The search surfaced twelve brown-dwarf candidates.',
         'One map covers three scales: the Solar System with 7,083 asteroids and comets, the Milky Way with 15,739 dwarfs, and 43,463 galaxies. A community review queue lists 382 sources nobody had examined in SPHEREx.',
       ],
       fr: [
         'Réalisé pour le NASA Space Apps Challenge 2026 (« Planet X and SPHEREx »). Le navigateur trouve toutes les poses SPHEREx qui couvrent une position, en lit une petite fenêtre depuis le bucket public de la NASA et les empile sous vos yeux (environ 170 poses en une minute).',
+        'Sélectionné Global Nominee du NASA Space Apps Challenge 2026, pour la deuxième année consécutive après The Astronomists en 2025.',
         'Faire clignoter entre dates montre ce qui bouge ; entre couleurs (4 µm contre la bande du méthane), ce dont l’objet est fait. Une naine brune froide est brillante dans la première et presque invisible dans la seconde. La recherche a fait ressortir douze candidates.',
         'Une seule carte couvre trois échelles : le Système solaire avec 7 083 astéroïdes et comètes, la Voie lactée avec 15 739 naines, et 43 463 galaxies. Une file de revue communautaire liste 382 sources jamais examinées dans SPHEREx.',
       ],
@@ -540,6 +542,7 @@ export const awards: Award[] = [
   { group: 'code', rank: { en: 'Top 10 winner', fr: 'Lauréat Top 10' }, year: '2026', title: 'Gemini 3 Hackathon', org: 'Google DeepMind', text: { en: 'Among ~35,000 developers with OrphaFold, a multi-agent catalyst for orphan diseases.', fr: 'Parmi ~35 000 développeurs avec OrphaFold, un catalyseur multi-agents pour les maladies orphelines.' } },
   { group: 'code', rank: { en: '1st place', fr: '1re place' }, year: '2025', title: 'TechXchange AI Agent Hackathon', org: 'IBM', text: { en: 'Among ~5,000 developers with Climate AI Hive, a multi-agent platform for sustainable cities.', fr: 'Parmi ~5 000 développeurs avec Climate AI Hive, une plateforme multi-agents pour les villes durables.' } },
   { group: 'code', rank: { en: '2nd place', fr: '2e place' }, year: '2025', title: 'MCP & Agents Hackathon', org: 'Hugging Face', text: { en: 'Silver medal with Sentinel One, an enterprise agentic security platform.', fr: 'Médaille d’argent avec Sentinel One, une plateforme de sécurité agentique.' } },
+  { group: 'code', rank: { en: 'Global Nominee', fr: 'Global Nominee' }, year: '2026', title: 'Space Apps Challenge', org: 'NASA', text: { en: 'Second year in a row, with Blinking Sky (team 102 Colours), a browser tool for NASA SPHEREx images.', fr: 'Deuxième année consécutive, avec Blinking Sky (équipe 102 Colours), un outil web pour les images SPHEREx de la NASA.' }, href: 'https://www.spaceappschallenge.org/2026/find-a-team/apolo-xxi/' },
   { group: 'code', rank: { en: 'Global Nominee', fr: 'Global Nominee' }, year: '2025', title: 'Space Apps Challenge', org: 'NASA', text: { en: 'Top 1% of 105,000+ participants with The Astronomists.', fr: 'Top 1 % de plus de 105 000 participants avec The Astronomists.' } },
   { group: 'code', rank: { en: 'Finalist', fr: 'Finaliste' }, year: '2025', title: 'Call for Code', org: 'United Nations · IBM', text: { en: 'Finalist among 50,000+ participants with an AI climate agent.', fr: 'Finaliste parmi plus de 50 000 participants avec un agent IA pour le climat.' } },
   { group: 'grant', rank: { en: 'Laureate', fr: 'Lauréat' }, year: '2026', title: 'Les 40 qui (re)créent du lien', org: 'Institut Choiseul', href: 'https://www.choiseul.info/palmares/les-40-qui-recreent-du-lien-2026/', text: { en: 'One of 40 under-40s strengthening social ties across France, for building accessibility through open source and agentic AI.', fr: 'Parmi les 40 moins de 40 ans qui renforcent le lien en France, pour l’accessibilité par l’open source et l’IA agentique.' } },
@@ -754,7 +757,7 @@ export const timeline: TimelineYear[] = [
     items: [
       { side: 'pro', period: span('2026'), title: 'H Company', role: { en: 'Senior AI Applied Engineer (FDE & research) & Computer Scientist', fr: 'Senior AI Applied Engineer (FDE & research) & Computer Scientist' }, text: { en: 'Deploying computer-use agents for enterprise customers.', fr: 'Déploiement d’agents computer-use chez des clients grands comptes.' } },
       { side: 'project', context: 'H Company', period: one('2026'), title: 'H.Astronomist', slug: 'h-astronomist', text: { en: 'Holo agents searching telescope data for planets and hidden galaxies. Winner of H’s internal hackathon.', fr: 'Des agents Holo qui cherchent planètes et galaxies cachées dans les données de télescopes. Vainqueur du hackathon interne de H.' } },
-      { side: 'project', context: 'H Company', period: one('2026'), title: 'Blinking Sky', slug: 'blinking-sky', text: { en: 'NASA SPHEREx images in the browser, for NASA Space Apps 2026.', fr: 'Les images SPHEREx de la NASA dans le navigateur, pour NASA Space Apps 2026.' } },
+      { side: 'project', context: 'H Company', period: one('2026'), title: 'Blinking Sky', slug: 'blinking-sky', text: { en: 'NASA SPHEREx images in the browser. NASA Space Apps 2026 Global Nominee.', fr: 'Les images SPHEREx de la NASA dans le navigateur. Global Nominee NASA Space Apps 2026.' } },
       { side: 'project', context: 'H Company', period: one('2026'), title: 'Project Atlas', slug: 'project-atlas', text: { en: 'A WebGPU atlas of the Universe.', fr: 'Un atlas WebGPU de l’Univers.' } },
     ],
   },
