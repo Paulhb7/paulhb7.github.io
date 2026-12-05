@@ -37,12 +37,12 @@ export const ui = {
   },
   meta: {
     title: {
-      en: 'Paul Barbaste · Senior AI Applied Engineer (FDE & research) & Computer Scientist',
-      fr: 'Paul Barbaste · Senior AI Applied Engineer (FDE & research) & Computer Scientist',
+      en: 'Paul Barbaste · Senior Applied AI Engineer (FDE) & Applied AI Scientist',
+      fr: 'Paul Barbaste · Senior Applied AI Engineer (FDE) & Applied AI Scientist',
     },
     description: {
-      en: 'Paul Barbaste, Senior AI Applied Engineer (FDE & research) & Computer Scientist at H Company, works on applied AI in production and applied research. Also co-founder of Inclusive Brains (brain-computer interfaces, Paris 2024 torch relay), US patent holder, hackathon awards from Google DeepMind, IBM, NASA and Hugging Face.',
-      fr: 'Paul Barbaste, Senior AI Applied Engineer (FDE & research) & Computer Scientist chez H Company, travaille entre l’IA appliquée en production et la recherche appliquée. Également cofondateur d’Inclusive Brains (interfaces cerveau-machine, relais de la flamme Paris 2024), titulaire d’un brevet américain, primé par Google DeepMind, IBM, NASA et Hugging Face.',
+      en: 'Paul Barbaste, Senior Applied AI Engineer (FDE) & Applied AI Scientist at H Company, works on applied AI in production and applied research. Also technical co-founder of Inclusive Brains (brain-computer interfaces, Paris 2024 torch relay), US patent holder, hackathon awards from Google DeepMind, IBM, NASA and Hugging Face.',
+      fr: 'Paul Barbaste, Senior Applied AI Engineer (FDE) & Applied AI Scientist chez H Company, travaille entre l’IA appliquée en production et la recherche appliquée. Également cofondateur technique d’Inclusive Brains (interfaces cerveau-machine, relais de la flamme Paris 2024), titulaire d’un brevet américain, primé par Google DeepMind, IBM, NASA et Hugging Face.',
     },
   },
   hero: {
@@ -53,15 +53,39 @@ export const ui = {
       fr: ['agents IA pour les entreprises', 'interfaces cerveau-machine', 'outils pour astronomes', 'outils de recherche sur les maladies rares'],
     },
     intro: {
-      en: 'Senior AI Applied Engineer (FDE & research) & Computer Scientist at H Company (leading French frontier AI lab, $220M raised in 2024). Co-founder of Inclusive Brains, whose brain-computer interface carried the Paris 2024 Olympic flame. I teach neuroscience & AI at HEC Paris × École Polytechnique.',
-      fr: 'Senior AI Applied Engineer (FDE & research) & Computer Scientist chez H Company (laboratoire d’IA de pointe français, 220 M$ levés en 2024). Cofondateur d’Inclusive Brains, dont l’interface cerveau-machine a porté la flamme olympique de Paris 2024. J’enseigne les neurosciences et l’IA à HEC Paris × École Polytechnique.',
+      en: 'Senior Applied AI Engineer (FDE) & Applied AI Scientist at H Company (leading French frontier AI lab, $220M raised in 2024). Technical co-founder of Inclusive Brains, whose brain-computer interface carried the Paris 2024 Olympic flame. I teach neuroscience & AI at HEC Paris × École Polytechnique.',
+      fr: 'Senior Applied AI Engineer (FDE) & Applied AI Scientist chez H Company (laboratoire d’IA de pointe français, 220 M$ levés en 2024). Cofondateur technique d’Inclusive Brains, dont l’interface cerveau-machine a porté la flamme olympique de Paris 2024. J’enseigne les neurosciences et l’IA à HEC Paris × École Polytechnique.',
     },
     ctaProjects: { en: 'See my projects', fr: 'Voir mes projets' },
     ctaContact: { en: 'Get in touch', fr: 'Me contacter' },
-    cardTitle: { en: 'Senior AI Applied Engineer (FDE & research) & Computer Scientist', fr: 'Senior AI Applied Engineer (FDE & research) & Computer Scientist' },
+    cardTitle: { en: 'Senior Applied AI Engineer (FDE) & Applied AI Scientist', fr: 'Senior Applied AI Engineer (FDE) & Applied AI Scientist' },
     cardStatus: { en: '@ H Company', fr: '@ H Company' },
     cardContact: { en: 'Email me', fr: 'M’écrire' },
     awardsLabel: { en: 'Awarded by', fr: 'Primé par' },
+    sky: {
+      en: {
+        milkyWay: ['Milky Way', 'our galaxy'], sun: 'You are here', andromeda: ['Andromeda', '2.5 million light-years'], lmc: ['Large Magellanic Cloud', '160,000 light-years'], smc: ['Small Magellanic Cloud', '200,000 light-years'],
+        exoStar: ['TOI-2215', 'K dwarf · 231 light-years'], exoPlanet: ['TOI-2215 c', 'artist’s impression'], signal: ['EEG signals', 'decoded into commands'],
+        hint: 'Drag to turn', more: 'See the project',
+        scenes: [
+          { tab: 'Galaxies', title: 'H.Astronomist', text: '465 candidate galaxies found behind the Milky Way with a thousand Holo agents.', href: '/blog/a-planet-and-a-galaxy-by-hand/', note: 'Distances compressed' },
+          { tab: 'Exoplanet', title: 'TOI-2215 c', text: 'A planet candidate I found by hand in NASA TESS data: a 0.047% dip every 2.2 days.', href: '/blog/a-planet-and-a-galaxy-by-hand/', note: 'Artist’s impression' },
+          { tab: 'BCI', title: 'Prometheus BCI', text: 'The brain-computer interface that carried the Paris 2024 Olympic flame.', href: '/projects/prometheus-bci/' },
+          { tab: 'DNA', title: 'OrphaFold', text: 'Research agents for rare diseases. Top 10 at the Google DeepMind Gemini 3 hackathon.', href: '/projects/orphafold/' },
+        ],
+      },
+      fr: {
+        milkyWay: ['Voie lactée', 'notre galaxie'], sun: 'Vous êtes ici', andromeda: ['Andromède', '2,5 millions d’années-lumière'], lmc: ['Grand Nuage de Magellan', '160 000 années-lumière'], smc: ['Petit Nuage de Magellan', '200 000 années-lumière'],
+        exoStar: ['TOI-2215', 'naine K · 231 années-lumière'], exoPlanet: ['TOI-2215 c', 'vue d’artiste'], signal: ['Signaux EEG', 'décodés en commandes'],
+        hint: 'Glissez pour tourner', more: 'Voir le projet',
+        scenes: [
+          { tab: 'Galaxies', title: 'H.Astronomist', text: '465 candidates galaxies trouvées derrière la Voie lactée avec mille agents Holo.', href: '/fr/blog/a-planet-and-a-galaxy-by-hand/', note: 'Distances compressées' },
+          { tab: 'Exoplanète', title: 'TOI-2215 c', text: 'Une candidate planète trouvée à la main dans les données TESS de la NASA : un creux de 0,047 % tous les 2,2 jours.', href: '/fr/blog/a-planet-and-a-galaxy-by-hand/', note: 'Vue d’artiste' },
+          { tab: 'BCI', title: 'Prometheus BCI', text: 'L’interface cerveau-machine qui a porté la flamme olympique de Paris 2024.', href: '/fr/projects/prometheus-bci/' },
+          { tab: 'ADN', title: 'OrphaFold', text: 'Des agents de recherche sur les maladies rares. Top 10 au hackathon Google DeepMind Gemini 3.', href: '/fr/projects/orphafold/' },
+        ],
+      },
+    },
     awards: [
       { org: 'Google DeepMind', rank: { en: 'Top 10', fr: 'Top 10' } },
       { org: 'IBM', rank: { en: '1st place', fr: '1re place' } },
@@ -189,7 +213,7 @@ export const experience: Experience[] = [
     period: { en: '2026 — Present', fr: '2026 — aujourd’hui' },
     org: 'H Company',
     url: 'https://www.hcompany.ai',
-    role: { en: 'Senior AI Applied Engineer (FDE & research) & Computer Scientist', fr: 'Senior AI Applied Engineer (FDE & research) & Computer Scientist' },
+    role: { en: 'Senior Applied AI Engineer (FDE) & Applied AI Scientist', fr: 'Senior Applied AI Engineer (FDE) & Applied AI Scientist' },
     text: {
       en: 'Turning H Company’s computer-use agents into working deployments for enterprise customers: scoping, architecture and security, hands-on building, and adoption once teams are live. Partner enablement on the Agent API.',
       fr: 'Je transforme les agents computer-use de H Company en déploiements concrets chez des clients grands comptes : cadrage, architecture et sécurité, développement, puis accompagnement des équipes une fois en production. Onboarding des partenaires sur l’Agent API.',
@@ -776,7 +800,7 @@ export const timeline: TimelineYear[] = [
   {
     year: '2026',
     items: [
-      { side: 'pro', period: span('2026'), title: 'H Company', role: { en: 'Senior AI Applied Engineer (FDE & research) & Computer Scientist', fr: 'Senior AI Applied Engineer (FDE & research) & Computer Scientist' }, text: { en: 'Deploying computer-use agents for enterprise customers.', fr: 'Déploiement d’agents computer-use chez des clients grands comptes.' } },
+      { side: 'pro', period: span('2026'), title: 'H Company', role: { en: 'Senior Applied AI Engineer (FDE) & Applied AI Scientist', fr: 'Senior Applied AI Engineer (FDE) & Applied AI Scientist' }, text: { en: 'Deploying computer-use agents for enterprise customers.', fr: 'Déploiement d’agents computer-use chez des clients grands comptes.' } },
       { side: 'project', context: 'H Company', period: one('2026'), title: 'H.Astronomist', slug: 'h-astronomist', text: { en: '3 planet candidates and 465 candidate galaxies with 1,000 Holo agents. Winner of H’s internal hackathon.', fr: '3 candidates planètes et 465 candidates galaxies avec 1 000 agents Holo. Vainqueur du hackathon interne de H.' } },
       { side: 'project', context: 'H Company', period: one('2026'), title: 'Blinking Sky', slug: 'blinking-sky', text: { en: 'NASA SPHEREx images in the browser. NASA Space Apps 2026 Global Nominee.', fr: 'Les images SPHEREx de la NASA dans le navigateur. Global Nominee NASA Space Apps 2026.' } },
       { side: 'project', context: 'H Company', period: one('2026'), title: 'Project Atlas', slug: 'project-atlas', text: { en: 'A WebGPU atlas of the Universe.', fr: 'Un atlas WebGPU de l’Univers.' } },

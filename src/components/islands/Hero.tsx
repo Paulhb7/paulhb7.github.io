@@ -1,9 +1,9 @@
 import BlurText from '../rb/BlurText';
 import RotatingText from '../rb/RotatingText';
 import ShinyText from '../rb/ShinyText';
-import ProfileCard from '../rb/ProfileCard';
+import { useEffect, useRef, useState } from 'react';
+import { mountScenes, ANCHORS } from './scenes-engine';
 import StarBorder from '../rb/StarBorder';
-import { mailto } from './mail';
 
 type Props = {
   eyebrow: string;
@@ -12,20 +12,59 @@ type Props = {
   intro: string;
   ctaProjects: string;
   ctaContact: string;
-  avatar: string;
-  cardTitle: string;
-  cardStatus: string;
-  cardContact: string;
+  sky: {
+    milkyWay: [string, string]; sun: string; andromeda: [string, string]; lmc: [string, string]; smc: [string, string];
+    exoStar: [string, string]; exoPlanet: [string, string]; signal: [string, string];
+    hint: string; more: string;
+    scenes: { tab: string; title: string; text: string; href: string; note?: string }[];
+  };
   awardsLabel: string;
   awards: { org: string; rank: string }[];
   awardsHref: string;
 };
 
 export default function Hero(p: Props) {
+  const stage = useRef<HTMLElement>(null), glc = useRef<HTMLCanvasElement>(null), labels = useRef<HTMLDivElement>(null);
+  const engine = useRef<ReturnType<typeof mountScenes>>(null);
+  const [scene, setScene] = useState(0);
+  useEffect(() => {
+    if (!stage.current || !glc.current || !labels.current) return;
+    const els = [...labels.current.querySelectorAll<HTMLElement>('[data-at]')];
+    engine.current = mountScenes(stage.current, glc.current, els.map((el) => ({ el, scene: Number(el.dataset.scene), at: ANCHORS[el.dataset.at!] })), { onScene: setScene });
+    return () => engine.current?.dispose();
+  }, []);
+  const sc = p.sky.scenes[scene];
+  const tag = (scene: number, at: string, [name, sub]: [string, string], align: 'left' | 'right' = 'left') => (
+    <div data-at={at} data-scene={scene} className="pointer-events-none absolute left-0 top-0 opacity-0 will-change-transform">
+      <div className={`absolute top-0 flex items-center gap-2 whitespace-nowrap ${align === 'left' ? 'left-0 -translate-y-1/2' : 'right-0 -translate-y-1/2 flex-row-reverse'}`}>
+        <span className="h-px w-8 bg-white/40" />
+        <span className="leading-tight">
+          <span className="block text-[12px] font-medium text-white/90">{name}</span>
+          <span className="block font-mono text-[10px] uppercase tracking-wider text-white/45">{sub}</span>
+        </span>
+      </div>
+    </div>
+  );
   return (
-    <section id="about" className="relative isolate flex min-h-[100svh] items-center overflow-hidden pt-28 pb-16">
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.25fr_0.75fr]">
-        <div className="pointer-events-none [&_a]:pointer-events-auto">
+    <section ref={stage} id="about" className="relative isolate flex min-h-[100svh] items-center overflow-hidden pt-28 pb-16 select-none">
+      <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-40 -z-10 h-[38rem] w-[38rem] rounded-full bg-[radial-gradient(circle,rgba(255,236,200,0.55)_0%,rgba(253,186,116,0.18)_18%,rgba(139,92,246,0.08)_40%,transparent_65%)] blur-2xl" />
+      <div aria-hidden="true" className="exo-rays pointer-events-none absolute inset-0 -z-10" />
+      <canvas ref={glc} aria-hidden="true" className="absolute inset-0 h-full w-full" />
+      <div ref={labels} aria-hidden="true" className="pointer-events-none absolute inset-0 hidden lg:block">
+        {tag(0, 'andromeda', p.sky.andromeda, 'right')}
+        {tag(0, 'milkyWay', p.sky.milkyWay)}
+        {tag(0, 'lmc', p.sky.lmc, 'right')}
+        {tag(0, 'smc', p.sky.smc)}
+        <div data-at="sun" data-scene="0" className="pointer-events-none absolute left-0 top-0 opacity-0 will-change-transform">
+          <span className="absolute -left-1 -top-1 h-2 w-2 rounded-full bg-amber-200 shadow-[0_0_10px_3px_rgba(253,230,138,0.7)]" />
+          <span className="absolute left-3 -top-2 whitespace-nowrap font-mono text-[10px] uppercase tracking-wider text-amber-100/80">{p.sky.sun}</span>
+        </div>
+        {tag(1, 'exoStar', p.sky.exoStar)}
+        {tag(1, 'exoPlanet', p.sky.exoPlanet, 'right')}
+        {tag(2, 'signal', p.sky.signal)}
+      </div>
+      <div className="relative mx-auto w-full max-w-6xl px-5 sm:px-8">
+        <div className="pointer-events-none max-w-2xl [&_a]:pointer-events-auto">
           <ShinyText
             text={p.eyebrow}
             className="font-mono text-xs uppercase tracking-[0.2em]"
@@ -84,22 +123,22 @@ export default function Hero(p: Props) {
           </div>
         </div>
 
-        <div className="mx-auto w-full max-w-[340px]">
-          <ProfileCard
-            avatarUrl={p.avatar}
-            miniAvatarUrl={p.avatar}
-            name="Paul Barbaste"
-            title={p.cardTitle}
-            handle="paulbarbaste"
-            status={p.cardStatus}
-            statusColor="#a78bfa"
-            contactText={p.cardContact}
-            onContactClick={mailto}
-            enableTilt
-            holo={0.7}
-            glare={0.45}
-          />
+      </div>
+      <div className="absolute bottom-8 right-8 z-10 hidden w-[23rem] lg:block">
+        <div className="glass flex rounded-full p-1" role="tablist">
+          {p.sky.scenes.map((x, i) => (
+            <button key={x.tab} type="button" role="tab" aria-selected={i === scene} onClick={() => engine.current?.go(i)}
+              className={`flex-1 rounded-full px-2 py-1.5 text-xs transition ${i === scene ? 'bg-white text-black' : 'text-white/70 hover:text-white'}`}>{x.tab}</button>
+          ))}
         </div>
+        <a href={sc.href} className="glass mt-2 block rounded-2xl p-4 transition hover:border-white/25">
+          <div className="text-sm font-semibold text-white">{sc.title}</div>
+          <p className="mt-1 text-xs leading-relaxed text-white/65">{sc.text}</p>
+          <div className="mt-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-wider">
+            <span className="text-violet-200">{p.sky.more} →</span>
+            <span className="text-white/35">{sc.note ?? p.sky.hint}</span>
+          </div>
+        </a>
       </div>
     </section>
   );

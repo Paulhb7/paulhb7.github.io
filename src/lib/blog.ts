@@ -7,7 +7,7 @@ export const postLang = (p: Post) => p.id.split('/')[0] as Lang;
 export const postSlug = (p: Post) => p.id.split('/').slice(1).join('/');
 
 export async function getPosts(lang: Lang) {
-  const posts = await getCollection('blog', (p) => !p.data.draft && postLang(p) === lang);
+  const posts = await getCollection('blog', (p) => (!p.data.draft || import.meta.env.DEV) && postLang(p) === lang);
   return posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
 

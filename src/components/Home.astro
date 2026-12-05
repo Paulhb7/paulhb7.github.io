@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Hero from './islands/Hero';
+import Profile from './islands/Profile';
 import Stats from './islands/Stats';
 import Contact from './islands/Contact';
 import PressLoop from './islands/PressLoop';
@@ -36,7 +37,7 @@ const personLd = {
   name: 'Paul Barbaste',
   url: SITE,
   image: new URL(paul.src, SITE).href,
-  jobTitle: 'Senior AI Applied Engineer (FDE & research) & Computer Scientist',
+  jobTitle: 'Senior Applied AI Engineer (FDE) & Applied AI Scientist',
   description: t(ui.meta.description, lang),
   worksFor: { '@type': 'Organization', name: 'H Company', url: 'https://www.hcompany.ai' },
   alumniOf: [
@@ -83,10 +84,7 @@ const grantAwards = awards.filter((a) => a.group === 'grant');
     intro={t(ui.hero.intro, lang)}
     ctaProjects={t(ui.hero.ctaProjects, lang)}
     ctaContact={t(ui.hero.ctaContact, lang)}
-    avatar={paul.src}
-    cardTitle={t(ui.hero.cardTitle, lang)}
-    cardStatus={t(ui.hero.cardStatus, lang)}
-    cardContact={t(ui.hero.cardContact, lang)}
+    sky={ui.hero.sky[lang]}
     awardsLabel={t(ui.hero.awardsLabel, lang)}
     awards={ui.hero.awards.map((a) => ({ org: a.org, rank: t(a.rank, lang) }))}
     awardsHref="#awards"
@@ -98,6 +96,8 @@ const grantAwards = awards.filter((a) => a.group === 'grant');
 
   <!-- ABOUT -->
   <section class="mx-auto max-w-6xl px-5 pt-32 pb-4 sm:px-8">
+    <div class="grid items-center gap-14 lg:grid-cols-[1.4fr_0.6fr]">
+    <div>
     <span class="kicker">{t(ui.about.kicker, lang)}</span>
     {ui.about.text[lang].map((para, i) => (
       <BlurText
@@ -110,6 +110,11 @@ const grantAwards = awards.filter((a) => a.group === 'grant');
         className={`${i === 0 ? 'mt-6' : 'mt-5'} max-w-4xl text-[clamp(1.1rem,1.9vw,1.5rem)] font-normal leading-[1.45] tracking-[-0.01em] text-white/85`}
       />
     ))}
+    </div>
+    <div class="mx-auto w-full max-w-[320px]">
+      <Profile client:visible avatar={paul.src} title={t(ui.hero.cardTitle, lang)} status={t(ui.hero.cardStatus, lang)} contact={t(ui.hero.cardContact, lang)} />
+    </div>
+    </div>
     <div class="mt-14 grid gap-4 md:grid-cols-3">
       {ui.about.pillars.map((p, i) => (
         <Reveal delay={i * 90}>

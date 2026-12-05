@@ -18,8 +18,8 @@ export const GET: APIRoute = async () => {
   );
   lines.push(
     'Paul Barbaste is based in Paris. He works between applied AI in production and applied research.',
-    'Currently Senior AI Applied Engineer (FDE & research) & Computer Scientist at H Company (computer-use agents for enterprise customers).',
-    'Co-founder of Inclusive Brains (brain-computer interfaces, Paris 2024 Olympic torch relay), US patent holder, Head of Track Neuroscience & AI at HEC Paris × École Polytechnique.',
+    'Currently Senior Applied AI Engineer (FDE) & Applied AI Scientist at H Company (computer-use agents for enterprise customers).',
+    'Technical co-founder of Inclusive Brains (brain-computer interfaces, Paris 2024 Olympic torch relay), US patent holder, Head of Track Neuroscience & AI at HEC Paris × École Polytechnique.',
     `The site exists in English (${url('/')}) and French (${url('/fr/')}). Full text for language models: ${url('/llms-full.txt')}.`,
     '',
   );
