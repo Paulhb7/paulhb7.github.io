@@ -6,6 +6,7 @@ import { mountScenes, ANCHORS } from './scenes-engine';
 import StarBorder from '../rb/StarBorder';
 
 type Props = {
+  scrollLabel: string;
   eyebrow: string;
   lead: string;
   rotating: string[];
@@ -13,7 +14,7 @@ type Props = {
   ctaProjects: string;
   ctaContact: string;
   sky: {
-    milkyWay: [string, string]; sun: string; andromeda: [string, string]; lmc: [string, string]; smc: [string, string];
+    sun: string;
     exoStar: [string, string]; exoPlanet: [string, string]; signal: [string, string];
     hint: string; more: string;
     scenes: { tab: string; title: string; text: string; href: string; note?: string }[];
@@ -51,10 +52,6 @@ export default function Hero(p: Props) {
       <div aria-hidden="true" className="exo-rays pointer-events-none absolute inset-0 -z-10" />
       <canvas ref={glc} aria-hidden="true" className="absolute inset-0 h-full w-full" />
       <div ref={labels} aria-hidden="true" className="pointer-events-none absolute inset-0 hidden lg:block">
-        {tag(0, 'andromeda', p.sky.andromeda, 'right')}
-        {tag(0, 'milkyWay', p.sky.milkyWay)}
-        {tag(0, 'lmc', p.sky.lmc, 'right')}
-        {tag(0, 'smc', p.sky.smc)}
         <div data-at="sun" data-scene="0" className="pointer-events-none absolute left-0 top-0 opacity-0 will-change-transform">
           <span className="absolute -left-1 -top-1 h-2 w-2 rounded-full bg-amber-200 shadow-[0_0_10px_3px_rgba(253,230,138,0.7)]" />
           <span className="absolute left-3 -top-2 whitespace-nowrap font-mono text-[10px] uppercase tracking-wider text-amber-100/80">{p.sky.sun}</span>
@@ -124,6 +121,9 @@ export default function Hero(p: Props) {
         </div>
 
       </div>
+      <a href="#next" aria-label={p.scrollLabel} className="group absolute bottom-6 left-1/2 z-10 grid h-11 w-11 -translate-x-1/2 place-items-center rounded-full border border-white/15 text-white/60 transition hover:border-white/40 hover:text-white">
+        <svg viewBox="0 0 24 24" className="h-5 w-5 animate-bounce motion-reduce:animate-none" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+      </a>
       <div className="absolute bottom-8 right-8 z-10 hidden w-[23rem] lg:block">
         <div className="glass flex rounded-full p-1" role="tablist">
           {p.sky.scenes.map((x, i) => (

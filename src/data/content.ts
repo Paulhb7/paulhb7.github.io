@@ -64,22 +64,22 @@ export const ui = {
     awardsLabel: { en: 'Awarded by', fr: 'Primé par' },
     sky: {
       en: {
-        milkyWay: ['Milky Way', 'our galaxy'], sun: 'You are here', andromeda: ['Andromeda', '2.5 million light-years'], lmc: ['Large Magellanic Cloud', '160,000 light-years'], smc: ['Small Magellanic Cloud', '200,000 light-years'],
+        sun: 'You are here',
         exoStar: ['TOI-2215', 'K dwarf · 231 light-years'], exoPlanet: ['TOI-2215 c', 'artist’s impression'], signal: ['EEG signals', 'decoded into commands'],
         hint: 'Drag to turn', more: 'See the project',
         scenes: [
-          { tab: 'Galaxies', title: 'H.Astronomist', text: '465 candidate galaxies found behind the Milky Way with a thousand Holo agents.', href: '/blog/a-planet-and-a-galaxy-by-hand/', note: 'Distances compressed' },
+          { tab: 'Milky Way', title: 'Hermes', text: 'Behind our Galaxy’s disk I found Hermes by hand: a spiral 270 million light-years away, then 465 more candidates with Holo agents.', href: '/blog/a-planet-and-a-galaxy-by-hand/', note: 'Model of the Milky Way' },
           { tab: 'Exoplanet', title: 'TOI-2215 c', text: 'A planet candidate I found by hand in NASA TESS data: a 0.047% dip every 2.2 days.', href: '/blog/a-planet-and-a-galaxy-by-hand/', note: 'Artist’s impression' },
           { tab: 'BCI', title: 'Prometheus BCI', text: 'The brain-computer interface that carried the Paris 2024 Olympic flame.', href: '/projects/prometheus-bci/' },
           { tab: 'DNA', title: 'OrphaFold', text: 'Research agents for rare diseases. Top 10 at the Google DeepMind Gemini 3 hackathon.', href: '/projects/orphafold/' },
         ],
       },
       fr: {
-        milkyWay: ['Voie lactée', 'notre galaxie'], sun: 'Vous êtes ici', andromeda: ['Andromède', '2,5 millions d’années-lumière'], lmc: ['Grand Nuage de Magellan', '160 000 années-lumière'], smc: ['Petit Nuage de Magellan', '200 000 années-lumière'],
+        sun: 'Vous êtes ici',
         exoStar: ['TOI-2215', 'naine K · 231 années-lumière'], exoPlanet: ['TOI-2215 c', 'vue d’artiste'], signal: ['Signaux EEG', 'décodés en commandes'],
         hint: 'Glissez pour tourner', more: 'Voir le projet',
         scenes: [
-          { tab: 'Galaxies', title: 'H.Astronomist', text: '465 candidates galaxies trouvées derrière la Voie lactée avec mille agents Holo.', href: '/fr/blog/a-planet-and-a-galaxy-by-hand/', note: 'Distances compressées' },
+          { tab: 'Voie lactée', title: 'Hermes', text: 'Derrière le disque de notre Galaxie, j’ai trouvé Hermes à la main : une spirale à 270 millions d’années-lumière, puis 465 autres candidates avec des agents Holo.', href: '/fr/blog/a-planet-and-a-galaxy-by-hand/', note: 'Modèle de la Voie lactée' },
           { tab: 'Exoplanète', title: 'TOI-2215 c', text: 'Une candidate planète trouvée à la main dans les données TESS de la NASA : un creux de 0,047 % tous les 2,2 jours.', href: '/fr/blog/a-planet-and-a-galaxy-by-hand/', note: 'Vue d’artiste' },
           { tab: 'BCI', title: 'Prometheus BCI', text: 'L’interface cerveau-machine qui a porté la flamme olympique de Paris 2024.', href: '/fr/projects/prometheus-bci/' },
           { tab: 'ADN', title: 'OrphaFold', text: 'Des agents de recherche sur les maladies rares. Top 10 au hackathon Google DeepMind Gemini 3.', href: '/fr/projects/orphafold/' },

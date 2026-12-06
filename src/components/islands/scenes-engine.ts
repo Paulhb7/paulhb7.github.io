@@ -84,19 +84,6 @@ function spiral(o: Spiral, out: number[], col: number[]) {
   }
 }
 
-// An irregular dwarf: an off-centre bar inside a lumpy cloud.
-function cloud(n: number, size: number, stretch: RGB, out: number[], col: number[]) {
-  for (let i = 0; i < n; i++) {
-    const bar = rand() < 0.35;
-    let x = gauss() * size * (bar ? 0.5 : 1) * stretch[0], y = gauss() * size * (bar ? 0.12 : 0.35) * stretch[1], z = gauss() * size * (bar ? 0.12 : 0.7) * stretch[2];
-    if (bar) x += size * 0.2;
-    const hii = rand() < 0.05;
-    const c: RGB = hii ? [1, 0.5, 0.75] : lerp([0.95, 0.88, 0.8], [0.6, 0.72, 1], rand());
-    const f = 0.55 + 0.45 * Math.exp(-(x * x + z * z) / (size * size));
-    out.push(x, y, z); col.push(c[0] * f, c[1] * f, c[2] * f);
-  }
-}
-
 function place(src: number[], from: number, rotX: number, rotZ: number, at: RGB) {
   const cx = Math.cos(rotX), sx = Math.sin(rotX), cz = Math.cos(rotZ), sz = Math.sin(rotZ);
   for (let i = from; i < src.length; i += 3) {
@@ -108,33 +95,52 @@ function place(src: number[], from: number, rotX: number, rotZ: number, at: RGB)
 }
 
 // Scene layout, in units of the Milky Way's disk radius. Anchors are exported for the labels.
-const GAL_ANCHORS = { milkyWay: [-0.55, 0.1, -0.85] as [number, number, number], sun: [0.5, 0.02, 0.18] as [number, number, number], andromeda: [-1.8, 0.8, -2.1] as [number, number, number], lmc: [0.55, -0.78, 0.95] as [number, number, number], smc: [1.55, -1.0, 0.15] as [number, number, number] };
-const M31: RGB = [-1.0, 1.0, -2.1], LMC: RGB = [0.55, -0.78, 0.95], SMC: RGB = [1.55, -1.0, 0.15];
+// The Milky Way on its own: a barred spiral with two bright major arms, two fainter ones, dark dust lanes on the inner
+// edge of the arms, pink star-forming knots and a golden bar. The Sun is marked.
+const SUN: RGB = [0.52, 0.02, 0.16];
+const GAL_ANCHORS = { sun: SUN };
 
 function buildGalaxies(scale: number) {
   const pos: number[] = [], col: number[] = [];
-  const mw = (k: number) => Math.round(k * scale);
-  // Milky Way: barred spiral, two major and two minor arms
-  spiral({ n: mw(48000), radius: 1, pitch: 12.5, bar: 0.24, bulge: 0.2, thick: 0.03, core: [1, 0.82, 0.55], arm: [0.6, 0.72, 1], hii: 0.05,
-    arms: [{ phase: 0, weight: 1 }, { phase: Math.PI, weight: 1 }, { phase: Math.PI / 2, weight: 0.55 }, { phase: -Math.PI / 2, weight: 0.55 }] }, pos, col);
-  place(pos, 0, 0.1, 0.05, [0, 0, 0]);
-  // Andromeda: larger, ring-like arms, seen almost edge-on from Earth
-  let start = pos.length;
-  spiral({ n: mw(34000), radius: 1.2, pitch: 9, bar: 0.08, bulge: 0.24, thick: 0.03, core: [1, 0.8, 0.55], arm: [0.7, 0.75, 1], hii: 0.03, ring: 0.75,
-    arms: [{ phase: 0.4, weight: 1 }, { phase: 0.4 + Math.PI, weight: 1 }] }, pos, col);
-  place(pos, start, 0.5, 0.6, M31);
-  // M32 and M110, Andromeda's bright companions
-  start = pos.length; cloud(mw(900), 0.05, [1, 1, 1], pos, col); place(pos, start, 0, 0, [M31[0] + 0.3, M31[1] + 0.05, M31[2] + 0.25]);
-  start = pos.length; cloud(mw(1300), 0.09, [1.6, 1, 0.8], pos, col); place(pos, start, 0, 0.5, [M31[0] - 0.55, M31[1] - 0.45, M31[2]]);
-  // Large and Small Magellanic Clouds
-  start = pos.length; cloud(mw(9000), 0.17, [0.8, 1, 1.1], pos, col); place(pos, start, 0.9, -0.2, LMC);
-  start = pos.length; cloud(mw(4500), 0.1, [1.2, 1, 1.8], pos, col); place(pos, start, 0.3, 0.4, SMC);
-  // a light veil of foreground stars spread through the whole volume
-  start = pos.length;
-  for (let i = 0; i < mw(2500); i++) { pos.push((rand() - 0.5) * 9, (rand() - 0.5) * 6, (rand() - 0.5) * 7); const b = 0.15 + rand() * 0.35; col.push(b, b, b * 1.1); }
+  const k = (n: number) => Math.round(n * scale);
+  const PITCH = Math.tan((12.5 * Math.PI) / 180), R0 = 0.17;
+  const ARMS = [{ phase: 0, w: 1 }, { phase: Math.PI, w: 1 }, { phase: Math.PI / 2, w: 0.5 }, { phase: -Math.PI / 2, w: 0.5 }];
+  const armAt = (r: number, phase: number) => phase + Math.log(r / R0) / PITCH;
+  // arms
+  for (let i = 0; i < k(46000); i++) {
+    const a = rand() < 0.68 ? ARMS[rand() < 0.5 ? 0 : 1] : ARMS[rand() < 0.5 ? 2 : 3];
+    const r = R0 + Math.pow(rand(), 0.85) * (1.05 - R0), th = armAt(r, a.phase);
+    const off = gauss() * (0.025 + 0.05 * r), along = gauss() * 0.04;
+    const x = Math.cos(th) * r + Math.cos(th + 1.5708) * off + Math.cos(th) * along, z = Math.sin(th) * r + Math.sin(th + 1.5708) * off + Math.sin(th) * along;
+    const y = gauss() * (0.012 + 0.012 * (1 - r)), t = r / 1.05;
+    let c = lerp([1, 0.86, 0.66], [0.5, 0.66, 1], Math.min(1, t * 1.8)), f = (0.46 - 0.2 * t) * (0.5 + 0.5 * a.w);
+    // dust lane: the inner (trailing) edge of each arm is darker and redder
+    if (off < -0.012 && off > -0.045 && r > 0.25) { c = [0.75, 0.5, 0.38]; f *= 0.22; }
+    pos.push(x, y, z); col.push(c[0] * f, c[1] * f, c[2] * f);
+  }
+  // star-forming knots strung along the major arms
+  for (let n = 0; n < 70; n++) {
+    const a = ARMS[n % 2], r = 0.3 + rand() * 0.7, th = armAt(r, a.phase) + gauss() * 0.04;
+    const cx = Math.cos(th) * r, cz = Math.sin(th) * r, size = 0.008 + rand() * 0.014;
+    const knot = 0.35 + rand() * 0.55; // uneven brightness so the knots do not look like a string of beads
+    for (let i = 0; i < k(40 + rand() * 60); i++) { pos.push(cx + gauss() * size, gauss() * 0.004, cz + gauss() * size); const f = knot * (0.8 + rand() * 0.6); col.push(1 * f, 0.4 * f, 0.72 * f); }
+  }
+  // the bar and the bulge
+  for (let i = 0; i < k(11000); i++) {
+    const bar = rand() < 0.5;
+    let x: number, y: number, z: number;
+    if (bar) { x = gauss() * 0.11; z = gauss() * 0.032; y = gauss() * 0.025; const ba = 0.45; [x, z] = [x * Math.cos(ba) - z * Math.sin(ba), x * Math.sin(ba) + z * Math.cos(ba)]; }
+    else { const d = sphereDir(), r = Math.abs(gauss()) * 0.075; x = d[0] * r; y = d[1] * r * 0.7; z = d[2] * r; }
+    const rr = Math.hypot(x, z), c = lerp([1, 0.92, 0.78], [1, 0.68, 0.32], Math.min(1, rr / 0.16));
+    const f = 0.55; pos.push(x, y, z); col.push(c[0] * f, c[1] * f, c[2] * f);
+  }
+  // faint inter-arm disk
+  for (let i = 0; i < k(9000); i++) {
+    const r = Math.abs(gauss()) * 0.5, a = rand() * 6.2832, f = 0.16 + 0.12 * Math.exp(-r * 3);
+    pos.push(Math.cos(a) * r, gauss() * 0.02, Math.sin(a) * r); col.push(0.85 * f, 0.82 * f, 0.9 * f);
+  }
   return { pos: new Float32Array(pos), col: new Float32Array(col), cen: new Float32Array((pos.length / 3) * 4) };
 }
-
 
 function makeNoise(seed: number) {
   const perm = new Uint8Array(512), g = new Float32Array(256);
@@ -156,7 +162,8 @@ function makeNoise(seed: number) {
 const sphereDir = (): RGB => { const a = rand() * 6.2832, b = Math.acos(2 * rand() - 1); return [Math.sin(b) * Math.cos(a), Math.cos(b), Math.sin(b) * Math.sin(a)]; };
 // faint background stars, used to fill every scene up to the same particle count
 function fill(pos: number[], col: number[], n: number, cen?: Float32Array) {
-  while (pos.length < n * 3) { pos.push((rand() - 0.5) * 9, (rand() - 0.5) * 6, (rand() - 0.5) * 7); const b = 0.12 + rand() * 0.3; col.push(b, b, b * 1.1); }
+  // padding particles are black, so invisible with additive blending: no stray stars over the page background
+  while (pos.length < n * 3) { const d = sphereDir(), r = 0.3 + rand() * 0.9; pos.push(d[0] * r, d[1] * r, d[2] * r); col.push(0, 0, 0); }
   pos.length = n * 3; col.length = n * 3;
   const c = new Float32Array(n * 4);
   if (cen) c.set(cen.subarray(0, Math.min(cen.length, n * 4)));
@@ -281,10 +288,10 @@ function buildDna(n: number) {
 export const ANCHORS: Record<string, RGB> = { ...GAL_ANCHORS, exoStar: EXO_ANCHORS.star, exoPlanet: EXO_ANCHORS.planet, brain: BCI_ANCHORS.brain, signal: BCI_ANCHORS.signal, helix: DNA_ANCHORS.helix };
 // per scene: resting view and how it moves
 const VIEWS = [
-  { yaw: -0.35, pitch: 0.38, sway: 0.32, spin: 0 },
-  { yaw: 0.25, pitch: 0.12, sway: 0.25, spin: 0 },
-  { yaw: 0.55, pitch: 0.1, sway: 0.3, spin: 0 },
-  { yaw: 0, pitch: 0.05, sway: 0, spin: 0.22 },
+  { yaw: -0.3, pitch: 0.72, sway: 0.1, spin: 0.025, zoom: 1.55, dy: -0.06 },
+  { yaw: 0.25, pitch: 0.12, sway: 0.25, spin: 0, zoom: 1, dy: 0 },
+  { yaw: 0.55, pitch: 0.1, sway: 0.3, spin: 0, zoom: 1, dy: 0 },
+  { yaw: 0, pitch: 0.05, sway: 0, spin: 0.22, zoom: 1, dy: 0 },
 ];
 
 export function mountScenes(stage: HTMLElement, canvas: HTMLCanvasElement, labels: Label[], opts: { onScene?: (i: number) => void; auto?: number } = {}) {
@@ -320,11 +327,11 @@ export function mountScenes(stage: HTMLElement, canvas: HTMLCanvasElement, label
     if (cur === 2) { upload(bPosB, scenes[2].pos); upload(bColB, scenes[2].col); upload(bCenB, scenes[2].cen); }
   }).catch(() => {}));
   const FOCAL = 4.2, DIST = 5.2, AUTO = opts.auto ?? 9;
-  let cur = 0, mix = 1, yaw = VIEWS[0].yaw, pitch = VIEWS[0].pitch, spinA = 0, t = 0, last = 0, raf = 0, visible = true, intro = still ? 1 : 0, idle = 99, since = 0, pulse = 0, auto = !still;
+  let cur = 0, mix = 1, zoom = VIEWS[0].zoom, dy = VIEWS[0].dy, yaw = VIEWS[0].yaw, pitch = VIEWS[0].pitch, spinA = 0, t = 0, last = 0, raf = 0, visible = true, intro = still ? 1 : 0, idle = 99, since = 0, pulse = 0, auto = !still;
   let W = 0, H = 0, dpr = 1;
   const resize = () => { dpr = Math.min(window.devicePixelRatio || 1, 2); W = stage.clientWidth * dpr; H = stage.clientHeight * dpr; canvas.width = W; canvas.height = H; gl.viewport(0, 0, W, H); };
   const ro = new ResizeObserver(resize); ro.observe(stage); resize();
-  const layout = () => small() ? { cx: W * 0.6, cy: H * 0.22, s: Math.min(W, H) * 0.2 } : { cx: W * 0.7, cy: H * 0.52, s: Math.min(W * 0.17, H * 0.27) };
+  const layout = () => small() ? { cx: W * 0.6, cy: H * 0.22, s: Math.min(W, H) * 0.2 * zoom } : { cx: W * 0.7, cy: H * (0.52 + dy), s: Math.min(W * 0.17, H * 0.27) * zoom };
 
   const go = (i: number, user = true) => {
     const next = ((i % scenes.length) + scenes.length) % scenes.length;
@@ -363,6 +370,8 @@ export function mountScenes(stage: HTMLElement, canvas: HTMLCanvasElement, label
       pitch += (V.pitch + 0.04 * Math.sin(t * 0.08) - pitch) * ease;
     }
     if (!still) spinA += dt * V.spin;
+    zoom += (V.zoom - zoom) * Math.min(1, still ? 1 : dt * 1.5);
+    dy += (V.dy - dy) * Math.min(1, still ? 1 : dt * 1.5);
     pulse += ((cur === 2 && mix > 0.8 ? 1 : 0) - pulse) * Math.min(1, dt * 2);
     const L = layout(), m = view(yaw + spinA, pitch);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);

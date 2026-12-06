@@ -85,12 +85,13 @@ const grantAwards = awards.filter((a) => a.group === 'grant');
     ctaProjects={t(ui.hero.ctaProjects, lang)}
     ctaContact={t(ui.hero.ctaContact, lang)}
     sky={ui.hero.sky[lang]}
+    scrollLabel={lang === 'fr' ? 'Descendre' : 'Scroll down'}
     awardsLabel={t(ui.hero.awardsLabel, lang)}
     awards={ui.hero.awards.map((a) => ({ org: a.org, rank: t(a.rank, lang) }))}
     awardsHref="#awards"
   />
 
-  <section class="px-5 sm:px-8" aria-label={lang === 'fr' ? 'Chiffres clés' : 'Key numbers'}>
+  <section id="next" class="px-5 sm:px-8" aria-label={lang === 'fr' ? 'Chiffres clés' : 'Key numbers'}>
     <Reveal><Stats client:visible stats={stats} lang={lang} /></Reveal>
   </section>
 
