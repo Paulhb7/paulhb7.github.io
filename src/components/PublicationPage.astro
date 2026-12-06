@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Reveal from './Reveal.astro';
 import SpotlightCard from './rb/SpotlightCard';
-import { SITE, ui, publications, t, homePath, publicationPath, type Lang, type Publication } from '../data/content';
+import { SITE, ui, publications, t, homePath, aboutPath, publicationPath, type Lang, type Publication } from '../data/content';
 
 interface Props { lang: Lang; pub: Publication }
 const { lang, pub: p } = Astro.props;
@@ -39,7 +39,7 @@ const ld = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Paul Barbaste', item: new URL(homePath(lang), SITE).href },
-      { '@type': 'ListItem', position: 2, name: ui.nav.research[lang], item: new URL(`${homePath(lang)}#research`, SITE).href },
+      { '@type': 'ListItem', position: 2, name: ui.nav.research[lang], item: new URL(`${aboutPath(lang)}#research`, SITE).href },
       { '@type': 'ListItem', position: 3, name: short, item: new URL(path, SITE).href },
     ],
   },
@@ -51,7 +51,7 @@ const ld = [
     <header class="relative isolate pt-36 pb-12">
       <div class="absolute inset-0 -z-10 bg-[radial-gradient(60%_60%_at_15%_0%,rgba(139,92,246,0.22),transparent_60%)]" />
       <div class="mx-auto max-w-4xl px-5 sm:px-8">
-        <a href={`${homePath(lang)}#research`} class="font-mono text-xs uppercase tracking-widest text-muted transition hover:text-white">{t(ui.publication.back, lang)}</a>
+        <a href={`${aboutPath(lang)}#research`} class="font-mono text-xs uppercase tracking-widest text-muted transition hover:text-white">{t(ui.publication.back, lang)}</a>
         <div class="mt-10 flex flex-wrap items-center gap-2">
           <span class="rounded-full border border-violet-400/30 bg-violet-500/10 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-violet-200">{t(p.kind, lang)}</span>
           {p.topic && <span class="rounded-full border border-white/15 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-white/70">{t(p.topic, lang)}</span>}

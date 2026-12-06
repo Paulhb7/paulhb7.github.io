@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import Profile from '../islands/Profile';
+import Contact from '../islands/Contact';
+import PressLoop from '../islands/PressLoop';
+import BlurText from '../rb/BlurText';
+import SpotlightCard from '../rb/SpotlightCard';
+import Reveal from '../Reveal.astro';
+import paul from '../../assets/paul.jpg';
+import { links, ui, projects, awards, press, publications, t, projectPath, publicationPath, type Lang } from '../../data/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const codeAwards = awards.filter((a) => a.group === 'code');
+const grantAwards = awards.filter((a) => a.group === 'grant');
+---
+
+  <!-- RESEARCH -->
+  <section id="research" class="mx-auto max-w-6xl px-5 pt-36 sm:px-8">
+    <span class="kicker">{t(ui.sections.research.kicker, lang)}</span>
+    <h2 class="section-title mt-5" set:html={lang === 'fr' ? 'Publications & <em class="text-gradient">brevets</em>.' : 'Publications & <em class="text-gradient">patents</em>.'} />
+    <ul class="mt-14 border-t border-line">
+      {publications.map((p) => (
+        <li class="border-b border-line">
+          <Reveal class="grid gap-3 py-7 md:grid-cols-[180px_1fr] md:gap-10">
+            <div class="flex items-center gap-3 md:block">
+              <span class="font-mono text-xs text-faint">{p.year}</span>
+              <span class="rounded-full border border-violet-400/30 bg-violet-500/10 px-2.5 py-0.5 font-mono text-[11px] text-violet-200 md:ml-3">{t(p.kind, lang)}</span>
+            </div>
+            <div>
+              <div class="text-lg leading-snug">{p.slug ? <a href={publicationPath(p.slug, lang)} class="hover:text-violet-300">{p.title} →</a> : p.href ? <a href={p.href} target="_blank" rel="noopener" class="hover:text-violet-300">{p.title} ↗</a> : p.title}</div>
+              {p.authors && <div class="mt-1.5 text-sm text-white/60">{p.authors}</div>}
+              <div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted">
+                {p.slug && p.href ? <a href={p.href} target="_blank" rel="noopener" class="hover:text-white">{p.venue} ↗</a> : <span>{p.venue}</span>}
+                {p.links?.map((l) => <a href={l.href} target="_blank" rel="noopener" class="text-violet-200 hover:text-white">{l.label} ↗</a>)}
+                {p.note && <span class="rounded-full border border-amber-300/30 bg-amber-300/10 px-2.5 py-0.5 font-mono text-[11px] text-amber-200">{t(p.note, lang)}</span>}
+              </div>
+            </div>
+          </Reveal>
+        </li>
+      ))}
+    </ul>
+  </section>
+

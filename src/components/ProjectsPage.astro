@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectsSection from './sections/ProjectsSection.astro';
+import ContactSection from './sections/ContactSection.astro';
+import { SITE, ui, t, homePath, projectsPath, type Lang } from '../data/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const path = projectsPath(lang), altPath = projectsPath(lang === 'fr' ? 'en' : 'fr');
+const ld = [{
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Paul Barbaste', item: new URL(homePath(lang), SITE).href },
+    { '@type': 'ListItem', position: 2, name: t(ui.nav.projects, lang), item: new URL(path, SITE).href },
+  ],
+}];
+---
+<Base lang={lang} title={`${t(ui.nav.projects, lang)} | Paul Barbaste`} description={t(ui.sections.projects.sub, lang)} path={path} altPath={altPath} jsonLd={ld}>
+  <div class="pt-20">
+    <ProjectsSection lang={lang} />
+  </div>
+  <ContactSection lang={lang} />
+</Base>

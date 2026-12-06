@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import AboutSection from './sections/AboutSection.astro';
+import AwardsSection from './sections/AwardsSection.astro';
+import PressSection from './sections/PressSection.astro';
+import ResearchSection from './sections/ResearchSection.astro';
+import ContactSection from './sections/ContactSection.astro';
+import { SITE, ui, t, homePath, aboutPath, type Lang } from '../data/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const path = aboutPath(lang), altPath = aboutPath(lang === 'fr' ? 'en' : 'fr');
+const ld = [{
+  '@context': 'https://schema.org', '@type': 'AboutPage', url: new URL(path, SITE).href, inLanguage: lang,
+  mainEntity: { '@id': `${SITE}/#person` },
+}, {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Paul Barbaste', item: new URL(homePath(lang), SITE).href },
+    { '@type': 'ListItem', position: 2, name: t(ui.nav.about, lang), item: new URL(path, SITE).href },
+  ],
+}];
+---
+<Base lang={lang} title={`${t(ui.nav.about, lang)} | Paul Barbaste`} description={t(ui.meta.description, lang)} path={path} altPath={altPath} jsonLd={ld}>
+  <div class="pt-8">
+    <AboutSection lang={lang} />
+  </div>
+  <AwardsSection lang={lang} />
+  <PressSection lang={lang} />
+  <ResearchSection lang={lang} />
+  <ContactSection lang={lang} />
+</Base>

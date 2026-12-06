@@ -15,6 +15,10 @@ const path = blogPath(lang, slug);
 const altPath = hasTranslation ? blogPath(otherLang, slug) : blogPath(otherLang);
 const others = (await getPosts(lang)).filter((p) => postSlug(p) !== slug).slice(0, 3);
 const date = post.data.date.toISOString().slice(0, 10);
+const year = post.data.date.getUTCFullYear();
+const url = new URL(path, SITE).href;
+const citation = `Barbaste, P. (${year}). ${post.data.title}. paulbarbaste.com. ${url}`;
+const notice = `\n  © ${year} Paul Barbaste. Original article: ${url}\n  Written by Paul Barbaste (${date}). Reuse or quotation requires attribution with a link to the original.\n`;
 
 const ld = [
   {
@@ -27,6 +31,9 @@ const ld = [
     url: new URL(path, SITE).href,
     mainEntityOfPage: new URL(path, SITE).href,
     author: { '@type': 'Person', '@id': `${SITE}/#person`, name: 'Paul Barbaste', url: SITE },
+    copyrightHolder: { '@id': `${SITE}/#person` },
+    copyrightYear: post.data.date.getUTCFullYear(),
+    copyrightNotice: `© ${post.data.date.getUTCFullYear()} Paul Barbaste. All rights reserved.`,
     ...(post.data.related.length ? { citation: post.data.related.map((l) => l.href) } : {}),
   },
   {
@@ -42,6 +49,16 @@ const ld = [
 ---
 
 <Base lang={lang} title={`${post.data.title} | Paul Barbaste`} description={post.data.description} path={path} altPath={altPath} jsonLd={ld} type="article" image={post.data.video?.poster}>
+  <Fragment slot="head">
+    <Fragment set:html={`<!--${notice}-->`} />
+    <meta name="citation_title" content={post.data.title} />
+    <meta name="citation_author" content="Barbaste, Paul" />
+    <meta name="citation_publication_date" content={date.replaceAll('-', '/')} />
+    <meta name="citation_public_url" content={url} />
+    <meta name="copyright" content={`© ${year} Paul Barbaste`} />
+    <meta property="article:author" content="Paul Barbaste" />
+    <meta property="article:published_time" content={date} />
+  </Fragment>
   <article>
     <header class="relative isolate pt-36 pb-10">
       <div class="absolute inset-0 -z-10 bg-[radial-gradient(60%_60%_at_15%_0%,rgba(139,92,246,0.22),transparent_60%)]" />
@@ -64,6 +81,17 @@ const ld = [
       {/* figures inside the post may break out of this column */}
       <Content />
     </div>
+
+    <aside class="mx-auto max-w-5xl px-5 pb-10 sm:px-8" aria-labelledby="cite-title">
+      <div class="rounded-2xl border border-white/10 bg-white/[0.02] p-5">
+        <div class="flex items-center justify-between gap-4">
+          <h2 id="cite-title" class="font-mono text-xs uppercase tracking-widest text-faint">{t(ui.blog.cite, lang)}</h2>
+          <button type="button" data-copy={citation} class="font-mono text-[11px] uppercase tracking-wider text-violet-200 transition hover:text-white">{t(ui.blog.copy, lang)}</button>
+        </div>
+        <p class="mt-3 font-mono text-sm leading-relaxed text-white/75">{citation}</p>
+        <p class="mt-3 text-xs text-white/45">{t(ui.blog.rights, lang).replace('{year}', String(year))}</p>
+      </div>
+    </aside>
 
     {post.data.related.length > 0 && (
       <aside class="mx-auto max-w-5xl px-5 pb-10 sm:px-8">
@@ -92,3 +120,13 @@ const ld = [
     </section>
   )}
 </Base>
+
+<script>
+  for (const b of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+    const label = b.textContent;
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.copy ?? ''); b.textContent = '✓'; } catch { b.textContent = '×'; }
+      setTimeout(() => { b.textContent = label; }, 1500);
+    });
+  }
+</script>

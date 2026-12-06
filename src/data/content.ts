@@ -34,6 +34,7 @@ export const ui = {
     blog: { en: 'Blog', fr: 'Blog' },
     research: { en: 'Research', fr: 'Recherche' },
     contact: { en: 'Contact', fr: 'Contact' },
+    more: { en: 'More about me', fr: 'En savoir plus' },
   },
   meta: {
     title: {
@@ -47,56 +48,45 @@ export const ui = {
   },
   hero: {
     eyebrow: { en: 'Applied AI in production · Applied research · Paris', fr: 'IA appliquée en production · Recherche appliquée · Paris' },
-    lead: { en: 'I build', fr: 'Je construis des' },
-    rotating: {
-      en: ['AI agents for companies', 'brain-computer interfaces', 'tools for astronomers', 'rare-disease research tools'],
-      fr: ['agents IA pour les entreprises', 'interfaces cerveau-machine', 'outils pour astronomes', 'outils de recherche sur les maladies rares'],
-    },
-    intro: {
-      en: 'Senior Applied AI Engineer (FDE) & Applied AI Scientist at H Company (leading French frontier AI lab, $220M raised in 2024). Technical co-founder of Inclusive Brains, whose brain-computer interface carried the Paris 2024 Olympic flame. I teach neuroscience & AI at HEC Paris × École Polytechnique.',
-      fr: 'Senior Applied AI Engineer (FDE) & Applied AI Scientist chez H Company (laboratoire d’IA de pointe français, 220 M$ levés en 2024). Cofondateur technique d’Inclusive Brains, dont l’interface cerveau-machine a porté la flamme olympique de Paris 2024. J’enseigne les neurosciences et l’IA à HEC Paris × École Polytechnique.',
-    },
+    tagline: { en: 'Applied AI – Engineering & Science', fr: 'Applied AI – Engineering & Science' },
     ctaProjects: { en: 'See my projects', fr: 'Voir mes projets' },
     ctaContact: { en: 'Get in touch', fr: 'Me contacter' },
     cardTitle: { en: 'Senior Applied AI Engineer (FDE) & Applied AI Scientist', fr: 'Senior Applied AI Engineer (FDE) & Applied AI Scientist' },
     cardStatus: { en: '@ H Company', fr: '@ H Company' },
     cardContact: { en: 'Email me', fr: 'M’écrire' },
-    awardsLabel: { en: 'Awarded by', fr: 'Primé par' },
+    awardsLabel: { en: 'Awards', fr: 'Prix' },
+    awardsIntro: { en: 'I’ve been lucky to take part in many coding challenges and to win several of them, along with prizes and grants:', fr: 'J’ai eu la chance de participer à de nombreux challenges de code et d’en remporter plusieurs, ainsi que des prix et des bourses :' },
     sky: {
       en: {
-        sun: 'You are here',
-        exoStar: ['TOI-2215', 'K dwarf · 231 light-years'], exoPlanet: ['TOI-2215 c', 'artist’s impression'], signal: ['EEG signals', 'decoded into commands'],
-        hint: 'Drag to turn', more: 'See the project',
+        exoStar: ['TOI-2215', 'K dwarf · 231 light-years'], exoPlanet: ['TOI-2215 c', 'artist’s impression'],
         scenes: [
-          { tab: 'Milky Way', title: 'Hermes', text: 'Behind our Galaxy’s disk I found Hermes by hand: a spiral 270 million light-years away, then 465 more candidates with Holo agents.', href: '/blog/a-planet-and-a-galaxy-by-hand/', note: 'Model of the Milky Way' },
-          { tab: 'Exoplanet', title: 'TOI-2215 c', text: 'A planet candidate I found by hand in NASA TESS data: a 0.047% dip every 2.2 days.', href: '/blog/a-planet-and-a-galaxy-by-hand/', note: 'Artist’s impression' },
-          { tab: 'BCI', title: 'Prometheus BCI', text: 'The brain-computer interface that carried the Paris 2024 Olympic flame.', href: '/projects/prometheus-bci/' },
-          { tab: 'DNA', title: 'OrphaFold', text: 'Research agents for rare diseases. Top 10 at the Google DeepMind Gemini 3 hackathon.', href: '/projects/orphafold/' },
+          { tab: 'Milky Way', title: 'Hermes', text: 'A galaxy I found by hand behind the Milky Way.', href: '/blog/a-planet-and-a-galaxy-by-hand/' },
+          { tab: 'Exoplanet', title: 'TOI-2215 c', text: 'A planet candidate I found by hand in NASA TESS data.', href: '/blog/a-planet-and-a-galaxy-by-hand/', note: 'Artist’s impression' },
+          { tab: 'BCI', title: 'Prometheus BCI', text: 'The brain-computer interface that carried the Paris 2024 flame.', href: '/projects/prometheus-bci/' },
+          { tab: 'DNA', title: 'OrphaFold', text: 'Research agents for rare diseases. Top 10 at Google DeepMind’s hackathon.', href: '/projects/orphafold/' },
         ],
       },
       fr: {
-        sun: 'Vous êtes ici',
-        exoStar: ['TOI-2215', 'naine K · 231 années-lumière'], exoPlanet: ['TOI-2215 c', 'vue d’artiste'], signal: ['Signaux EEG', 'décodés en commandes'],
-        hint: 'Glissez pour tourner', more: 'Voir le projet',
+        exoStar: ['TOI-2215', 'naine K · 231 années-lumière'], exoPlanet: ['TOI-2215 c', 'vue d’artiste'],
         scenes: [
-          { tab: 'Voie lactée', title: 'Hermes', text: 'Derrière le disque de notre Galaxie, j’ai trouvé Hermes à la main : une spirale à 270 millions d’années-lumière, puis 465 autres candidates avec des agents Holo.', href: '/fr/blog/a-planet-and-a-galaxy-by-hand/', note: 'Modèle de la Voie lactée' },
-          { tab: 'Exoplanète', title: 'TOI-2215 c', text: 'Une candidate planète trouvée à la main dans les données TESS de la NASA : un creux de 0,047 % tous les 2,2 jours.', href: '/fr/blog/a-planet-and-a-galaxy-by-hand/', note: 'Vue d’artiste' },
-          { tab: 'BCI', title: 'Prometheus BCI', text: 'L’interface cerveau-machine qui a porté la flamme olympique de Paris 2024.', href: '/fr/projects/prometheus-bci/' },
-          { tab: 'ADN', title: 'OrphaFold', text: 'Des agents de recherche sur les maladies rares. Top 10 au hackathon Google DeepMind Gemini 3.', href: '/fr/projects/orphafold/' },
+          { tab: 'Voie lactée', title: 'Hermes', text: 'Une galaxie trouvée à la main derrière la Voie lactée.', href: '/fr/blog/a-planet-and-a-galaxy-by-hand/' },
+          { tab: 'Exoplanète', title: 'TOI-2215 c', text: 'Une candidate planète trouvée à la main dans les données TESS de la NASA.', href: '/fr/blog/a-planet-and-a-galaxy-by-hand/', note: 'Vue d’artiste' },
+          { tab: 'BCI', title: 'Prometheus BCI', text: 'L’interface cerveau-machine qui a porté la flamme de Paris 2024.', href: '/fr/projects/prometheus-bci/' },
+          { tab: 'ADN', title: 'OrphaFold', text: 'Des agents de recherche sur les maladies rares. Top 10 au hackathon Google DeepMind.', href: '/fr/projects/orphafold/' },
         ],
       },
     },
     awards: [
-      { org: 'Google DeepMind', rank: { en: 'Top 10', fr: 'Top 10' } },
+      { org: 'Google DeepMind', logo: '/logos/deepmind.svg', rank: { en: 'Top 10', fr: 'Top 10' } },
       { org: 'IBM', rank: { en: '1st place', fr: '1re place' } },
-      { org: 'Hugging Face', rank: { en: '2nd place', fr: '2e place' } },
-      { org: 'NASA', rank: { en: '2× Global Nominee', fr: '2× Global Nominee' } },
-      { org: 'H Company', rank: { en: 'Hackathon winner', fr: 'Hackathon gagné' } },
+      { org: 'Hugging Face', logo: '/logos/huggingface.svg', rank: { en: '2nd place', fr: '2e place' } },
+      { org: 'NASA', logo: '/logos/nasa.svg', rank: { en: '2× Global Nominee', fr: '2× Global Nominee' } },
+      { org: 'H Company', logo: '/logos/h.svg', rank: { en: '1st place', fr: '1re place' } },
       { org: 'USPTO', rank: { en: 'US patent', fr: 'Brevet US' } },
     ],
   },
   stats: {
-    hackathons: { en: 'hackathon awards: H Company, Google DeepMind, IBM, Hugging Face, NASA, United Nations', fr: 'hackathons primés : H Company, Google DeepMind, IBM, Hugging Face, NASA, ONU' },
+    hackathons: { en: 'hackathon awards: H Company, Google DeepMind, IBM, Hugging Face, NASA, United Nations, Arctic Express', fr: 'hackathons primés : H Company, Google DeepMind, IBM, Hugging Face, NASA, ONU, Arctic Express' },
     prizes: { en: 'prizes & grants: Institut Choiseul, Le Point, Bpifrance, Polytechnique, HEC', fr: 'prix & bourses : Institut Choiseul, Le Point, Bpifrance, Polytechnique, HEC' },
     patents: { en: 'US patent on generative-AI brain-computer interfaces', fr: 'brevet américain sur les interfaces cerveau-machine à IA générative' },
     papers: { en: 'scientific papers on brain-computer interfaces and coding agents', fr: 'articles scientifiques sur les interfaces cerveau-machine et les agents de code' },
@@ -105,11 +95,11 @@ export const ui = {
     kicker: { en: 'About', fr: 'À propos' },
     text: {
       en: [
-        'My work is split between applied AI in production and applied research. On the production side, I deploy computer-use agents for enterprise customers at H Company, after leading applied AI projects at Wavestone.',
+        'I am a Senior Applied AI Engineer (FDE) & Applied AI Scientist at H Company, a leading French frontier AI lab ($220M raised in 2024). My work is split between applied AI in production and applied research: I deploy computer-use agents for enterprise customers, after leading applied AI projects at Wavestone.',
         'On the research side, I co-founded Inclusive Brains and built the brain-computer interface used at the Paris 2024 torch relay, which led to a US patent and scientific papers. I also teach neuroscience & AI at HEC × Polytechnique. In between: hackathons and open-source science tools.',
       ],
       fr: [
-        'Mon travail se partage entre l’IA appliquée en production et la recherche appliquée. Côté production, je déploie des agents computer-use chez des clients grands comptes avec H Company, après avoir dirigé des projets d’IA appliquée chez Wavestone.',
+        'Je suis Senior Applied AI Engineer (FDE) & Applied AI Scientist chez H Company, laboratoire d’IA de pointe français (220 M$ levés en 2024). Mon travail se partage entre l’IA appliquée en production et la recherche appliquée : je déploie des agents computer-use chez des clients grands comptes, après avoir dirigé des projets d’IA appliquée chez Wavestone.',
         'Côté recherche, j’ai cofondé Inclusive Brains et construit l’interface cerveau-machine utilisée au relais de la flamme de Paris 2024, ce qui a donné un brevet américain et des articles scientifiques. J’enseigne aussi les neurosciences et l’IA à HEC × Polytechnique. Entre les deux : des hackathons et des outils scientifiques open source.',
       ],
     },
@@ -196,6 +186,9 @@ export const ui = {
     all: { en: 'All posts', fr: 'Tous les articles' },
     related: { en: 'Links', fr: 'Liens' },
     other: { en: 'Other posts', fr: 'Autres articles' },
+    cite: { en: 'Cite this article', fr: 'Citer cet article' },
+    copy: { en: 'Copy', fr: 'Copier' },
+    rights: { en: '© {year} Paul Barbaste. All rights reserved. Quoting is welcome with attribution and a link to this page.', fr: '© {year} Paul Barbaste. Tous droits réservés. Les citations sont bienvenues avec mention de l’auteur et un lien vers cette page.' },
   },
   footer: { en: 'Paul Barbaste · Paris, France', fr: 'Paul Barbaste · Paris, France' },
 };
@@ -317,14 +310,14 @@ export const projects: Project[] = [
     context: 'H Company',
     name: 'H.Astronomist',
     year: '2026',
-    badge: { en: 'Winner, H Company internal hackathon', fr: 'Vainqueur du hackathon interne H Company' },
+    badge: { en: '1st place, H Company internal hackathon', fr: '1re place au hackathon interne H Company' },
     tagline: {
       en: 'A thousand Holo agents searching public telescope data for new planets and hidden galaxies.',
       fr: 'Mille agents Holo qui cherchent de nouvelles planètes et des galaxies cachées dans des données de télescopes publiques.',
     },
     summary: {
-      en: 'I found one planet candidate and one hidden galaxy by hand in public telescope data, then gave the method to a thousand Holo 4 agents. Result: 3 new planet candidates and 465 candidate galaxies behind the Milky Way. Winner of H Company’s internal hackathon.',
-      fr: 'J’ai trouvé à la main une candidate planète et une galaxie cachée dans des données de télescopes publiques, puis j’ai confié la méthode à mille agents Holo 4. Résultat : 3 nouvelles candidates planètes et 465 candidates galaxies derrière la Voie lactée. Vainqueur du hackathon interne de H Company.',
+      en: 'I found one planet candidate and one hidden galaxy by hand in public telescope data, then gave the method to a thousand Holo 4 agents. Result: 3 new planet candidates and 465 candidate galaxies behind the Milky Way. 1st place at H Company’s internal hackathon.',
+      fr: 'J’ai trouvé à la main une candidate planète et une galaxie cachée dans des données de télescopes publiques, puis j’ai confié la méthode à mille agents Holo 4. Résultat : 3 nouvelles candidates planètes et 465 candidates galaxies derrière la Voie lactée. 1re place au hackathon interne de H Company.',
     },
     story: {
       en: [
@@ -582,12 +575,13 @@ export const projects: Project[] = [
 export type Award = { rank: T; year: string; title: string; org: string; text: T; group: 'code' | 'grant'; href?: string };
 
 export const awards: Award[] = [
-  { group: 'code', rank: { en: 'Winner', fr: 'Vainqueur' }, year: '2026', title: 'Internal hackathon', org: 'H Company', text: { en: 'Won with H.Astronomist: Holo agents searching public telescope data for planets and hidden galaxies.', fr: 'Gagné avec H.Astronomist : des agents Holo qui cherchent planètes et galaxies cachées dans des données de télescopes publiques.' } },
+  { group: 'code', rank: { en: '1st place', fr: '1re place' }, year: '2026', title: 'Internal hackathon', org: 'H Company', text: { en: 'With H.Astronomist: Holo agents searching public telescope data for planets and hidden galaxies.', fr: 'Avec H.Astronomist : des agents Holo qui cherchent planètes et galaxies cachées dans des données de télescopes publiques.' } },
   { group: 'code', rank: { en: 'Top 10 winner', fr: 'Lauréat Top 10' }, year: '2026', title: 'Gemini 3 Hackathon', org: 'Google DeepMind', text: { en: 'Among ~35,000 developers with OrphaFold, a multi-agent catalyst for orphan diseases.', fr: 'Parmi ~35 000 développeurs avec OrphaFold, un catalyseur multi-agents pour les maladies orphelines.' } },
   { group: 'code', rank: { en: '1st place', fr: '1re place' }, year: '2025', title: 'TechXchange AI Agent Hackathon', org: 'IBM', text: { en: 'Among ~5,000 developers with Climate AI Hive, a multi-agent platform for sustainable cities.', fr: 'Parmi ~5 000 développeurs avec Climate AI Hive, une plateforme multi-agents pour les villes durables.' } },
   { group: 'code', rank: { en: '2nd place', fr: '2e place' }, year: '2025', title: 'MCP & Agents Hackathon', org: 'Hugging Face', text: { en: 'Silver medal with Sentinel One, an enterprise agentic security platform.', fr: 'Médaille d’argent avec Sentinel One, une plateforme de sécurité agentique.' } },
   { group: 'code', rank: { en: 'Global Nominee', fr: 'Global Nominee' }, year: '2026', title: 'Space Apps Challenge', org: 'NASA', text: { en: 'Second year in a row, with Blinking Sky (team 102 Colours), a browser tool for NASA SPHEREx images.', fr: 'Deuxième année consécutive, avec Blinking Sky (équipe 102 Colours), un outil web pour les images SPHEREx de la NASA.' }, href: 'https://www.spaceappschallenge.org/2026/find-a-team/apolo-xxi/' },
   { group: 'code', rank: { en: 'Global Nominee', fr: 'Global Nominee' }, year: '2025', title: 'Space Apps Challenge', org: 'NASA', text: { en: 'Top 1% of 105,000+ participants with The Astronomists.', fr: 'Top 1 % de plus de 105 000 participants avec The Astronomists.' } },
+  { group: 'code', rank: { en: 'Finalist', fr: 'Finaliste' }, year: '2026', title: 'Arctic Express Hackathon', org: 'Iterate', href: 'https://www.husky-ai.xyz/', text: { en: 'Finalist among 1,500+ applicants and 200 participants, with Husky: a pack of AI agents that finds copies of a product across the web and prepares the takedown files. Built in one day.', fr: 'Finaliste parmi plus de 1 500 candidatures et 200 participants, avec Husky : une meute d’agents IA qui trouve les copies d’un produit sur le web et prépare les dossiers de retrait. Construit en une journée.' } },
   { group: 'code', rank: { en: 'Finalist', fr: 'Finaliste' }, year: '2025', title: 'Call for Code', org: 'United Nations · IBM', text: { en: 'Finalist among 50,000+ participants with an AI climate agent.', fr: 'Finaliste parmi plus de 50 000 participants avec un agent IA pour le climat.' } },
   { group: 'grant', rank: { en: 'Laureate', fr: 'Lauréat' }, year: '2026', title: 'Les 40 qui (re)créent du lien', org: 'Institut Choiseul', href: 'https://www.choiseul.info/palmares/les-40-qui-recreent-du-lien-2026/', text: { en: 'One of 40 under-40s strengthening social ties across France, for building accessibility through open source and agentic AI.', fr: 'Parmi les 40 moins de 40 ans qui renforcent le lien en France, pour l’accessibilité par l’open source et l’IA agentique.' } },
   { group: 'grant', rank: { en: 'Top 100', fr: 'Top 100' }, year: '2024', title: 'French Inventors — AI', org: 'Le Point', text: { en: 'Listed among France’s top 100 inventors in AI for the Inclusive Brains BCIs.', fr: 'Classé parmi les 100 inventeurs français de l’IA pour les BCI d’Inclusive Brains.' } },
@@ -776,6 +770,8 @@ export const publicationPath = (slug: string, lang: Lang) => (lang === 'fr' ? `/
 export const t = (v: T, lang: Lang) => v[lang];
 export const homePath = (lang: Lang) => (lang === 'fr' ? '/fr/' : '/');
 export const blogPath = (lang: Lang, slug?: string) => `${lang === 'fr' ? '/fr' : ''}/blog/${slug ? `${slug}/` : ''}`;
+export const aboutPath = (lang: Lang) => (lang === 'fr' ? '/fr/about/' : '/about/');
+export const projectsPath = (lang: Lang) => (lang === 'fr' ? '/fr/projects/' : '/projects/');
 export const projectPath = (slug: string, lang: Lang) => (lang === 'fr' ? `/fr/projects/${slug}/` : `/projects/${slug}/`);
 
 export type TimelineItem = {
@@ -801,7 +797,7 @@ export const timeline: TimelineYear[] = [
     year: '2026',
     items: [
       { side: 'pro', period: span('2026'), title: 'H Company', role: { en: 'Senior Applied AI Engineer (FDE) & Applied AI Scientist', fr: 'Senior Applied AI Engineer (FDE) & Applied AI Scientist' }, text: { en: 'Deploying computer-use agents for enterprise customers.', fr: 'Déploiement d’agents computer-use chez des clients grands comptes.' } },
-      { side: 'project', context: 'H Company', period: one('2026'), title: 'H.Astronomist', slug: 'h-astronomist', text: { en: '3 planet candidates and 465 candidate galaxies with 1,000 Holo agents. Winner of H’s internal hackathon.', fr: '3 candidates planètes et 465 candidates galaxies avec 1 000 agents Holo. Vainqueur du hackathon interne de H.' } },
+      { side: 'project', context: 'H Company', period: one('2026'), title: 'H.Astronomist', slug: 'h-astronomist', text: { en: '3 planet candidates and 465 candidate galaxies with 1,000 Holo agents. 1st place at H’s internal hackathon.', fr: '3 candidates planètes et 465 candidates galaxies avec 1 000 agents Holo. 1re place au hackathon interne de H.' } },
       { side: 'project', context: 'H Company', period: one('2026'), title: 'Blinking Sky', slug: 'blinking-sky', text: { en: 'NASA SPHEREx images in the browser. NASA Space Apps 2026 Global Nominee.', fr: 'Les images SPHEREx de la NASA dans le navigateur. Global Nominee NASA Space Apps 2026.' } },
       { side: 'project', context: 'H Company', period: one('2026'), title: 'Project Atlas', slug: 'project-atlas', text: { en: 'A WebGPU atlas of the Universe.', fr: 'Un atlas WebGPU de l’Univers.' } },
     ],

@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import Profile from '../islands/Profile';
+import Contact from '../islands/Contact';
+import PressLoop from '../islands/PressLoop';
+import BlurText from '../rb/BlurText';
+import SpotlightCard from '../rb/SpotlightCard';
+import Reveal from '../Reveal.astro';
+import paul from '../../assets/paul.jpg';
+import { links, ui, projects, awards, press, publications, t, projectPath, publicationPath, type Lang } from '../../data/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const codeAwards = awards.filter((a) => a.group === 'code');
+const grantAwards = awards.filter((a) => a.group === 'grant');
+---
+
+  <!-- AWARDS -->
+  <section id="awards" class="mx-auto max-w-6xl px-5 pt-36 sm:px-8">
+    <span class="kicker">{t(ui.sections.awards.kicker, lang)}</span>
+    <h2 class="section-title mt-5" set:html={lang === 'fr' ? 'Prix & <em class="text-gradient">distinctions</em>.' : 'Awards & <em class="text-gradient">grants</em>.'} />
+    <div class="mt-14 grid gap-12 lg:grid-cols-2">
+      {[
+        { label: lang === 'fr' ? 'Compétitions' : 'Competitions', items: codeAwards },
+        { label: lang === 'fr' ? 'Prix & bourses' : 'Prizes & grants', items: grantAwards },
+      ].map((g) => (
+        <div>
+          <h3 class="font-mono text-xs uppercase tracking-widest text-faint">{g.label}</h3>
+          <ul class="mt-4 border-t border-line">
+            {g.items.map((a) => (
+              <li class="border-b border-line">
+                <Reveal class="grid grid-cols-[110px_1fr] gap-5 py-6">
+                  <div>
+                    <div class="text-gradient text-sm font-semibold">{t(a.rank, lang)}</div>
+                    <div class="mt-1 font-mono text-xs text-faint">{a.year}</div>
+                  </div>
+                  <div>
+                    <div class="font-medium">
+                      {a.href ? <a href={a.href} target="_blank" rel="noopener" class="hover:text-violet-300">{a.title} ↗</a> : a.title}
+                      <span class="text-faint"> · {a.org}</span>
+                    </div>
+                    <p class="mt-1.5 text-sm leading-relaxed text-muted">{t(a.text, lang)}</p>
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+

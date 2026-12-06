@@ -1,5 +1,4 @@
 import BlurText from '../rb/BlurText';
-import RotatingText from '../rb/RotatingText';
 import ShinyText from '../rb/ShinyText';
 import { useEffect, useRef, useState } from 'react';
 import { mountScenes, ANCHORS } from './scenes-engine';
@@ -8,20 +7,14 @@ import StarBorder from '../rb/StarBorder';
 type Props = {
   scrollLabel: string;
   eyebrow: string;
-  lead: string;
-  rotating: string[];
-  intro: string;
+  tagline: string;
   ctaProjects: string;
   ctaContact: string;
   sky: {
-    sun: string;
-    exoStar: [string, string]; exoPlanet: [string, string]; signal: [string, string];
-    hint: string; more: string;
+    exoStar: [string, string]; exoPlanet: [string, string];
     scenes: { tab: string; title: string; text: string; href: string; note?: string }[];
   };
-  awardsLabel: string;
-  awards: { org: string; rank: string }[];
-  awardsHref: string;
+  projectsHref: string;
 };
 
 export default function Hero(p: Props) {
@@ -48,19 +41,12 @@ export default function Hero(p: Props) {
   );
   return (
     <section ref={stage} id="about" className="relative isolate flex min-h-[100svh] items-center overflow-hidden pt-28 pb-16 select-none">
-      <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-40 -z-10 h-[38rem] w-[38rem] rounded-full bg-[radial-gradient(circle,rgba(255,236,200,0.55)_0%,rgba(253,186,116,0.18)_18%,rgba(139,92,246,0.08)_40%,transparent_65%)] blur-2xl" />
-      <div aria-hidden="true" className="exo-rays pointer-events-none absolute inset-0 -z-10" />
       <canvas ref={glc} aria-hidden="true" className="absolute inset-0 h-full w-full" />
       <div ref={labels} aria-hidden="true" className="pointer-events-none absolute inset-0 hidden lg:block">
-        <div data-at="sun" data-scene="0" className="pointer-events-none absolute left-0 top-0 opacity-0 will-change-transform">
-          <span className="absolute -left-1 -top-1 h-2 w-2 rounded-full bg-amber-200 shadow-[0_0_10px_3px_rgba(253,230,138,0.7)]" />
-          <span className="absolute left-3 -top-2 whitespace-nowrap font-mono text-[10px] uppercase tracking-wider text-amber-100/80">{p.sky.sun}</span>
-        </div>
         {tag(1, 'exoStar', p.sky.exoStar)}
         {tag(1, 'exoPlanet', p.sky.exoPlanet, 'right')}
-        {tag(2, 'signal', p.sky.signal)}
       </div>
-      <div className="relative mx-auto w-full max-w-6xl px-5 sm:px-8">
+      <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="pointer-events-none max-w-2xl [&_a]:pointer-events-auto">
           <ShinyText
             text={p.eyebrow}
@@ -78,68 +64,29 @@ export default function Hero(p: Props) {
             direction="top"
             className="mt-5 text-[clamp(3.25rem,10vw,7.5rem)] font-semibold leading-[0.9] tracking-[-0.05em] text-white"
           />
-          <p className="mt-6 text-[clamp(1.35rem,3vw,2.1rem)] leading-tight tracking-tight text-white/90">
-            <span>{p.lead} </span>
-            <RotatingText
-              texts={p.rotating}
-              mainClassName="inline-flex overflow-hidden rounded-xl bg-violet-500/15 px-2.5 py-0.5 align-bottom font-serif italic text-violet-200 ring-1 ring-violet-400/30"
-              staggerFrom="last"
-              staggerDuration={0.02}
-              rotationInterval={2600}
-              splitLevelClassName="overflow-hidden pb-0.5"
-            />
-          </p>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">{p.intro}</p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <StarBorder as="a" href="#projects" color="#a78bfa" duration={5} className="text-sm font-medium">
-              {p.ctaProjects} ↓
+          <p className="mt-5 text-[clamp(1.05rem,1.8vw,1.35rem)] tracking-tight text-white/75">{p.tagline}</p>
+          <div className="mt-9 flex flex-wrap items-center gap-3">
+            <StarBorder as="a" href={p.projectsHref} color="#a78bfa" duration={5} className="text-sm font-medium">
+              {p.ctaProjects} →
             </StarBorder>
             <a
               href="#contact"
-              className="inline-flex items-center rounded-[20px] border border-white/10 px-6 py-3 text-sm font-medium text-white/80 transition hover:border-white/25 hover:text-white"
+              className="inline-flex items-center justify-center gap-2 rounded-[12px] px-6 py-3.5 text-sm font-medium leading-tight text-white/80 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)] transition hover:text-white hover:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.3)]"
             >
               {p.ctaContact}
             </a>
           </div>
-          <div className="mt-9">
-            <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-faint">{p.awardsLabel}</div>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {p.awards.map((a) => (
-                <li key={a.org}>
-                  <a
-                    href={p.awardsHref}
-                    className="group inline-flex items-center gap-2 rounded-full border border-amber-200/20 bg-amber-200/[0.06] px-3 py-1.5 text-xs text-white/85 backdrop-blur transition hover:border-amber-200/45 hover:text-white"
-                  >
-                    <span className="h-1.5 w-1.5 rounded-full bg-amber-300 shadow-[0_0_8px_rgba(252,211,77,0.9)]" />
-                    <span className="font-medium">{a.org}</span>
-                    <span className="text-amber-200/80">{a.rank}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
 
       </div>
-      <a href="#next" aria-label={p.scrollLabel} className="group absolute bottom-6 left-1/2 z-10 grid h-11 w-11 -translate-x-1/2 place-items-center rounded-full border border-white/15 text-white/60 transition hover:border-white/40 hover:text-white">
+      <a href="#next" aria-label={p.scrollLabel} className="group absolute bottom-10 left-1/2 z-10 grid h-11 w-11 -translate-x-1/2 place-items-center rounded-full border border-white/15 text-white/60 transition hover:border-white/40 hover:text-white">
         <svg viewBox="0 0 24 24" className="h-5 w-5 animate-bounce motion-reduce:animate-none" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
       </a>
-      <div className="absolute bottom-8 right-8 z-10 hidden w-[23rem] lg:block">
-        <div className="glass flex rounded-full p-1" role="tablist">
-          {p.sky.scenes.map((x, i) => (
-            <button key={x.tab} type="button" role="tab" aria-selected={i === scene} onClick={() => engine.current?.go(i)}
-              className={`flex-1 rounded-full px-2 py-1.5 text-xs transition ${i === scene ? 'bg-white text-black' : 'text-white/70 hover:text-white'}`}>{x.tab}</button>
-          ))}
-        </div>
-        <a href={sc.href} className="glass mt-2 block rounded-2xl p-4 transition hover:border-white/25">
-          <div className="text-sm font-semibold text-white">{sc.title}</div>
-          <p className="mt-1 text-xs leading-relaxed text-white/65">{sc.text}</p>
-          <div className="mt-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-wider">
-            <span className="text-violet-200">{p.sky.more} →</span>
-            <span className="text-white/35">{sc.note ?? p.sky.hint}</span>
-          </div>
-        </a>
-      </div>
+      <a key={scene} href={sc.href} className="hero-caption absolute bottom-10 left-[70%] z-10 hidden w-[34vw] max-w-[36rem] -translate-x-1/2 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-center backdrop-blur-sm transition hover:border-white/25 lg:block">
+        <div className="text-sm font-medium text-white/90">{sc.title}</div>
+        <p className="mt-0.5 text-sm leading-relaxed text-white/60">{sc.text}</p>
+        {sc.note && <div className="mt-1 font-mono text-[10px] uppercase tracking-wider text-white/30">{sc.note}</div>}
+      </a>
     </section>
   );
 }

@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import Profile from '../islands/Profile';
+import Contact from '../islands/Contact';
+import PressLoop from '../islands/PressLoop';
+import BlurText from '../rb/BlurText';
+import SpotlightCard from '../rb/SpotlightCard';
+import Reveal from '../Reveal.astro';
+import paul from '../../assets/paul.jpg';
+import { links, ui, projects, awards, press, publications, t, projectPath, publicationPath, type Lang } from '../../data/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const codeAwards = awards.filter((a) => a.group === 'code');
+const grantAwards = awards.filter((a) => a.group === 'grant');
+---
+
+  <!-- CONTACT -->
+  <section id="contact" class="relative mt-24 overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_60%_at_50%_100%,rgba(139,92,246,0.25),transparent_70%)]" />
+    <Contact
+      client:visible
+      title={t(ui.sections.contact.title, lang)}
+      sub={t(ui.sections.contact.sub, lang)}
+      email={t(ui.sections.contact.email, lang)}
+      links={[
+        { label: 'LinkedIn', href: links.linkedin },
+        { label: 'GitHub', href: links.github },
+        { label: 'Google Scholar', href: links.scholar },
+        { label: 'alphaXiv', href: links.alphaxiv },
+      ]}
+    />
+  </section>

@@ -95,10 +95,9 @@ function place(src: number[], from: number, rotX: number, rotZ: number, at: RGB)
 }
 
 // Scene layout, in units of the Milky Way's disk radius. Anchors are exported for the labels.
-// The Milky Way on its own: a barred spiral with two bright major arms, two fainter ones, dark dust lanes on the inner
-// edge of the arms, pink star-forming knots and a golden bar. The Sun is marked.
-const SUN: RGB = [0.52, 0.02, 0.16];
-const GAL_ANCHORS = { sun: SUN };
+// The Milky Way on its own, in violet so it stands apart from the white starfield behind: a barred spiral with two
+// bright major arms, two fainter ones, dark dust lanes on the inner edge of the arms, pink knots and a pale bar.
+const GAL_ANCHORS: Record<string, RGB> = {};
 
 function buildGalaxies(scale: number) {
   const pos: number[] = [], col: number[] = [];
@@ -107,15 +106,15 @@ function buildGalaxies(scale: number) {
   const ARMS = [{ phase: 0, w: 1 }, { phase: Math.PI, w: 1 }, { phase: Math.PI / 2, w: 0.5 }, { phase: -Math.PI / 2, w: 0.5 }];
   const armAt = (r: number, phase: number) => phase + Math.log(r / R0) / PITCH;
   // arms
-  for (let i = 0; i < k(46000); i++) {
+  for (let i = 0; i < k(125000); i++) {
     const a = rand() < 0.68 ? ARMS[rand() < 0.5 ? 0 : 1] : ARMS[rand() < 0.5 ? 2 : 3];
     const r = R0 + Math.pow(rand(), 0.85) * (1.05 - R0), th = armAt(r, a.phase);
     const off = gauss() * (0.025 + 0.05 * r), along = gauss() * 0.04;
     const x = Math.cos(th) * r + Math.cos(th + 1.5708) * off + Math.cos(th) * along, z = Math.sin(th) * r + Math.sin(th + 1.5708) * off + Math.sin(th) * along;
     const y = gauss() * (0.012 + 0.012 * (1 - r)), t = r / 1.05;
-    let c = lerp([1, 0.86, 0.66], [0.5, 0.66, 1], Math.min(1, t * 1.8)), f = (0.46 - 0.2 * t) * (0.5 + 0.5 * a.w);
+    let c = lerp([0.88, 0.8, 1], [0.42, 0.42, 1], Math.min(1, t * 1.8)), f = (0.27 - 0.11 * t) * (0.5 + 0.5 * a.w);
     // dust lane: the inner (trailing) edge of each arm is darker and redder
-    if (off < -0.012 && off > -0.045 && r > 0.25) { c = [0.75, 0.5, 0.38]; f *= 0.22; }
+    if (off < -0.012 && off > -0.045 && r > 0.25) { c = [0.55, 0.3, 0.6]; f *= 0.22; }
     pos.push(x, y, z); col.push(c[0] * f, c[1] * f, c[2] * f);
   }
   // star-forming knots strung along the major arms
@@ -123,21 +122,21 @@ function buildGalaxies(scale: number) {
     const a = ARMS[n % 2], r = 0.3 + rand() * 0.7, th = armAt(r, a.phase) + gauss() * 0.04;
     const cx = Math.cos(th) * r, cz = Math.sin(th) * r, size = 0.008 + rand() * 0.014;
     const knot = 0.35 + rand() * 0.55; // uneven brightness so the knots do not look like a string of beads
-    for (let i = 0; i < k(40 + rand() * 60); i++) { pos.push(cx + gauss() * size, gauss() * 0.004, cz + gauss() * size); const f = knot * (0.8 + rand() * 0.6); col.push(1 * f, 0.4 * f, 0.72 * f); }
+    for (let i = 0; i < k(70 + rand() * 90); i++) { pos.push(cx + gauss() * size, gauss() * 0.004, cz + gauss() * size); const f = knot * (0.8 + rand() * 0.6); col.push(0.85 * f, 0.45 * f, 1 * f); }
   }
   // the bar and the bulge
-  for (let i = 0; i < k(11000); i++) {
+  for (let i = 0; i < k(20000); i++) {
     const bar = rand() < 0.5;
     let x: number, y: number, z: number;
     if (bar) { x = gauss() * 0.11; z = gauss() * 0.032; y = gauss() * 0.025; const ba = 0.45; [x, z] = [x * Math.cos(ba) - z * Math.sin(ba), x * Math.sin(ba) + z * Math.cos(ba)]; }
     else { const d = sphereDir(), r = Math.abs(gauss()) * 0.075; x = d[0] * r; y = d[1] * r * 0.7; z = d[2] * r; }
-    const rr = Math.hypot(x, z), c = lerp([1, 0.92, 0.78], [1, 0.68, 0.32], Math.min(1, rr / 0.16));
-    const f = 0.55; pos.push(x, y, z); col.push(c[0] * f, c[1] * f, c[2] * f);
+    const rr = Math.hypot(x, z), c = lerp([0.95, 0.93, 1], [0.7, 0.6, 1], Math.min(1, rr / 0.16));
+    const f = 0.34; pos.push(x, y, z); col.push(c[0] * f, c[1] * f, c[2] * f);
   }
   // faint inter-arm disk
-  for (let i = 0; i < k(9000); i++) {
-    const r = Math.abs(gauss()) * 0.5, a = rand() * 6.2832, f = 0.16 + 0.12 * Math.exp(-r * 3);
-    pos.push(Math.cos(a) * r, gauss() * 0.02, Math.sin(a) * r); col.push(0.85 * f, 0.82 * f, 0.9 * f);
+  for (let i = 0; i < k(26000); i++) {
+    const r = Math.abs(gauss()) * 0.5, a = rand() * 6.2832, f = 0.11 + 0.09 * Math.exp(-r * 3);
+    pos.push(Math.cos(a) * r, gauss() * 0.02, Math.sin(a) * r); col.push(0.55 * f, 0.55 * f, 1 * f);
   }
   return { pos: new Float32Array(pos), col: new Float32Array(col), cen: new Float32Array((pos.length / 3) * 4) };
 }
@@ -207,13 +206,12 @@ function buildExo(n: number) {
   return fill(pos, col, n, cen);
 }
 
-// A brain with EEG electrodes and four signal traces leaving the head. With the cortex sample loaded
+// The brain on its own. With the cortex sample loaded
 // (fsLR 32k midthickness surface, 40k points with curvature), the brain is the real cortical surface.
-const BCI_ANCHORS = { brain: [-0.15, 0.95, 0] as RGB, signal: [2.0, -0.1, 0] as RGB };
+
 function buildBci(n: number, cortex: DataView | null) {
   const pos: number[] = [], col: number[] = [];
-  const S = 1.15, OX = -0.3, OY = 0.05;
-  const brainPts: RGB[] = [];
+  const S = 1.2, OX = 0, OY = 0.05;
   if (cortex) {
     const m = cortex.byteLength / 7;
     for (let i = 0; i < n * 0.68; i++) {
@@ -221,7 +219,7 @@ function buildBci(n: number, cortex: DataView | null) {
       const x = cortex.getInt16(o, true) / 32767, y = cortex.getInt16(o + 2, true) / 32767, z = cortex.getInt16(o + 4, true) / 32767, c = cortex.getInt8(o + 6) / 127;
       const j = i < m ? 0 : 0.006;
       const p: RGB = [x * S + OX + gauss() * j, y * S + OY + gauss() * j, z * S + gauss() * j];
-      pos.push(...p); if (i < m) brainPts.push(p);
+      pos.push(...p);
       // gyral crowns pale and bright, sulcal fundi deep violet
       const g = Math.max(0, Math.min(1, 0.5 - c * 0.5));
       const tint = lerp([0.38, 0.26, 0.72], [0.92, 0.86, 1], g);
@@ -230,29 +228,8 @@ function buildBci(n: number, cortex: DataView | null) {
   } else {
     for (let i = 0; i < n * 0.68; i++) { // placeholder until the cortex loads: a soft brain-shaped cloud
       const d = sphereDir(), p: RGB = [d[0] * 0.62 * S + OX, d[1] * 0.5 * S + OY, d[2] * 0.82 * S];
-      pos.push(...p); brainPts.push(p); col.push(0.45, 0.38, 0.8);
+      pos.push(...p); col.push(0.45, 0.38, 0.8);
     }
-  }
-  // electrodes: 10-20-like directions, each placed just outside the outermost brain point in that direction
-  const centre: RGB = [OX, OY, 0];
-  const dirs: RGB[] = [];
-  for (const [lat, count] of [[85, 1], [55, 6], [28, 10], [4, 8]] as [number, number][]) for (let k = 0; k < count; k++) {
-    const a = (k / count) * 6.2832 + (count === 6 ? 0.5 : 0), b = ((90 - lat) * Math.PI) / 180;
-    dirs.push([Math.sin(b) * Math.sin(a), Math.cos(b), Math.sin(b) * Math.cos(a)]);
-  }
-  const per = Math.floor((n * 0.06) / dirs.length);
-  for (const d of dirs) {
-    let best = 0;
-    for (let i = 0; i < brainPts.length; i += 7) { const p = brainPts[i], v = (p[0] - centre[0]) * d[0] + (p[1] - centre[1]) * d[1] + (p[2] - centre[2]) * d[2]; if (v > best) best = v; }
-    const e: RGB = [centre[0] + d[0] * best * 1.08, centre[1] + d[1] * best * 1.08, centre[2] + d[2] * best * 1.08];
-    for (let i = 0; i < per; i++) { const r = Math.abs(gauss()) * 0.02, q = sphereDir(); pos.push(e[0] + q[0] * r, e[1] + q[1] * r, e[2] + q[2] * r); col.push(0.5, 0.95, 1); }
-  }
-  // four EEG channels leaving the head to the right
-  for (let i = 0; i < n * 0.12; i++) {
-    const ch = Math.floor(rand() * 4), t = rand(), x = 0.72 + t * 1.5, f = [9, 14, 22, 6][ch], amp = [0.05, 0.035, 0.025, 0.07][ch];
-    const y = 0.32 - ch * 0.2 + Math.sin(t * f + ch) * amp * (0.6 + 0.4 * Math.sin(t * 3.1 + ch)) + gauss() * 0.004;
-    pos.push(x, y, 0.1 * ch - 0.15); const c = [[0.5, 0.95, 1], [0.75, 0.6, 1], [1, 0.55, 0.8], [0.6, 0.8, 1]][ch];
-    const fade = 1 - t * 0.6; col.push(c[0] * fade, c[1] * fade, c[2] * fade);
   }
   return fill(pos, col, n);
 }
@@ -285,11 +262,11 @@ function buildDna(n: number) {
   return fill(pos, col, n);
 }
 
-export const ANCHORS: Record<string, RGB> = { ...GAL_ANCHORS, exoStar: EXO_ANCHORS.star, exoPlanet: EXO_ANCHORS.planet, brain: BCI_ANCHORS.brain, signal: BCI_ANCHORS.signal, helix: DNA_ANCHORS.helix };
+export const ANCHORS: Record<string, RGB> = { ...GAL_ANCHORS, exoStar: EXO_ANCHORS.star, exoPlanet: EXO_ANCHORS.planet, helix: DNA_ANCHORS.helix };
 // per scene: resting view and how it moves
 const VIEWS = [
-  { yaw: -0.3, pitch: 0.72, sway: 0.1, spin: 0.025, zoom: 1.55, dy: -0.06 },
-  { yaw: 0.25, pitch: 0.12, sway: 0.25, spin: 0, zoom: 1, dy: 0 },
+  { yaw: -0.3, pitch: 0.22, sway: 0.1, spin: 0.025, zoom: 2.05, dy: -0.03 }, // close to edge-on
+  { yaw: 0.25, pitch: 0.12, sway: 0.25, spin: 0, zoom: 0.78, dy: 0 },
   { yaw: 0.55, pitch: 0.1, sway: 0.3, spin: 0, zoom: 1, dy: 0 },
   { yaw: 0, pitch: 0.05, sway: 0, spin: 0.22, zoom: 1, dy: 0 },
 ];
@@ -326,7 +303,7 @@ export function mountScenes(stage: HTMLElement, canvas: HTMLCanvasElement, label
     scenes[2] = buildBci(N, new DataView(buf));
     if (cur === 2) { upload(bPosB, scenes[2].pos); upload(bColB, scenes[2].col); upload(bCenB, scenes[2].cen); }
   }).catch(() => {}));
-  const FOCAL = 4.2, DIST = 5.2, AUTO = opts.auto ?? 9;
+  const FOCAL = 4.2, DIST = 5.2, AUTO = opts.auto ?? 3.8;
   let cur = 0, mix = 1, zoom = VIEWS[0].zoom, dy = VIEWS[0].dy, yaw = VIEWS[0].yaw, pitch = VIEWS[0].pitch, spinA = 0, t = 0, last = 0, raf = 0, visible = true, intro = still ? 1 : 0, idle = 99, since = 0, pulse = 0, auto = !still;
   let W = 0, H = 0, dpr = 1;
   const resize = () => { dpr = Math.min(window.devicePixelRatio || 1, 2); W = stage.clientWidth * dpr; H = stage.clientHeight * dpr; canvas.width = W; canvas.height = H; gl.viewport(0, 0, W, H); };
@@ -344,7 +321,7 @@ export function mountScenes(stage: HTMLElement, canvas: HTMLCanvasElement, label
   };
 
   let drag: { x: number; y: number; yaw: number; pitch: number } | null = null;
-  const onDown = (e: PointerEvent) => { if ((e.target as HTMLElement).closest('a,button')) return; const r = stage.getBoundingClientRect(); if (e.clientX - r.left < r.width * (small() ? 0 : 0.45)) return; drag = { x: e.clientX, y: e.clientY, yaw, pitch }; auto = false; };
+  const onDown = (e: PointerEvent) => { if ((e.target as HTMLElement).closest('a,button')) return; const r = stage.getBoundingClientRect(); if (e.clientX - r.left < r.width * (small() ? 0 : 0.45)) return; drag = { x: e.clientX, y: e.clientY, yaw, pitch }; };
   const onMove = (e: PointerEvent) => { if (!drag) return; yaw = drag.yaw + (e.clientX - drag.x) * 0.005; pitch = Math.max(-0.4, Math.min(1.2, drag.pitch + (e.clientY - drag.y) * 0.004)); idle = 0; };
   const onUp = () => { drag = null; };
   stage.addEventListener('pointerdown', onDown); window.addEventListener('pointermove', onMove); window.addEventListener('pointerup', onUp);
@@ -361,8 +338,8 @@ export function mountScenes(stage: HTMLElement, canvas: HTMLCanvasElement, label
     if (!visible || document.hidden) return;
     const dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now; t += dt; idle += dt; since += dt;
     intro = Math.min(1, intro + dt * 0.5);
-    mix = Math.min(1, mix + dt / 2.4);
-    if (auto && since > AUTO && mix >= 1) go(cur + 1, false);
+    mix = Math.min(1, mix + dt / 1.6);
+    if (auto && !drag && since > AUTO && mix >= 1) go(cur + 1, false);
     const V = VIEWS[cur];
     if (!still && !drag && idle > 3) {
       const ease = Math.min(1, dt * 0.9);

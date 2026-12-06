@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
-import Galaxy from '../rb/Galaxy';
+import StarField from './StarField';
 
-// One fixed WebGL starfield behind the whole page. Full strength at the top,
+// One fixed starfield behind the whole page, drawn like the hero scenes. Full strength at the top,
 // dimmed as the visitor scrolls so the rest of the page keeps a faint sky.
 export default function SkyBackground({ maxDim = 0.62, minDim = 0 }: { maxDim?: number; minDim?: number }) {
   const veil = useRef<HTMLDivElement>(null);
@@ -30,20 +30,7 @@ export default function SkyBackground({ maxDim = 0.62, minDim = 0 }: { maxDim?: 
 
   return (
     <div className="pointer-events-none fixed inset-0 -z-10" aria-hidden="true">
-      <Galaxy
-        mouseRepulsion
-        mouseInteraction
-        density={1.1}
-        glowIntensity={0.35}
-        saturation={0.55}
-        hueShift={250}
-        twinkleIntensity={0.4}
-        rotationSpeed={0.04}
-        starSpeed={0.4}
-        transparent={false}
-        backgroundColor="#05050a"
-        dpr={1}
-      />
+      <StarField />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(5,5,10,0.35)_65%,rgba(5,5,10,0.8)_100%)]" />
       <div ref={veil} className="absolute inset-0 bg-[#05050a]" style={{ opacity: minDim }} />
     </div>

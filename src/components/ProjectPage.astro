@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import Reveal from './Reveal.astro';
 import SpotlightCard from './rb/SpotlightCard';
 import ShinyText from './rb/ShinyText';
-import { SITE, ui, projects, t, projectPath, homePath, type Lang, type Project } from '../data/content';
+import { projectsPath, SITE, ui, projects, t, projectPath, homePath, type Lang, type Project } from '../data/content';
 
 interface Props { lang: Lang; project: Project }
 const { lang, project: p } = Astro.props;
@@ -40,7 +40,7 @@ const ld = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Paul Barbaste', item: new URL(homePath(lang), SITE).href },
-      { '@type': 'ListItem', position: 2, name: ui.nav.projects[lang], item: new URL(`${homePath(lang)}#projects`, SITE).href },
+      { '@type': 'ListItem', position: 2, name: ui.nav.projects[lang], item: new URL(projectsPath(lang), SITE).href },
       { '@type': 'ListItem', position: 3, name: p.name, item: new URL(path, SITE).href },
     ],
   },
@@ -52,7 +52,7 @@ const ld = [
     <header class="relative isolate overflow-hidden pt-36 pb-16">
       <div class="absolute inset-0 -z-10" style={`background: radial-gradient(70% 60% at 15% 0%, ${p.accent}33 0%, transparent 60%), radial-gradient(60% 60% at 100% 20%, #8b5cf622 0%, transparent 60%);`} />
       <div class="mx-auto max-w-5xl px-5 sm:px-8">
-        <a href={`${homePath(lang)}#projects`} class="font-mono text-xs uppercase tracking-widest text-muted transition hover:text-white">{t(ui.project.back, lang)}</a>
+        <a href={projectsPath(lang)} class="font-mono text-xs uppercase tracking-widest text-muted transition hover:text-white">{t(ui.project.back, lang)}</a>
         <div class="mt-10 flex flex-wrap items-center gap-3">
           <span class="rounded-full border border-white/15 bg-white/5 px-3 py-1 font-mono text-[11px] uppercase tracking-wider">
             <span class="mr-1.5 inline-block h-1.5 w-1.5 rounded-full align-middle" style={`background:${p.accent}`} />
