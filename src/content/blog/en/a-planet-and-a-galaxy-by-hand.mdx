@@ -27,78 +27,78 @@ import hermesSpectrum from '../../../assets/blog/thousand-eyes/hermes_spectrum.j
 import hermesArtist from '../../../assets/blog/thousand-eyes/hermes_artist.jpg';
 import top20 from '../../../assets/blog/thousand-eyes/top20_atlas.jpg';
 
-I joined H Company in the forward deployed engineering team, but I come from research, mostly on EEG signals: I co-founded [Inclusive Brains](/projects/prometheus-bci/) and built the brain-computer interface used at the Paris 2024 torch relay. The way of working I kept from both is the same: find a complex process that an expert does by hand, learn it by doing it yourself, then scale it with agents. This post is me trying that method on astronomy.
+I work at H Company as a forward deployed engineer. In practice, I go to clients, watch how their experts do a complicated task by hand, and then hand that task to agents. Before that, I spent several years doing research on EEG signals with [Inclusive Brains](/projects/prometheus-bci/), and it was really the same approach: first you understand the signal by hand, and only then do you automate. I wanted to see whether this way of working would also hold up on a subject I love, the night sky.
 
-H Company published the full story last week: [A thousand pairs of eyes on the sky](https://hcompany.ai/newsroom/a-thousand-pairs-of-eyes). This is my version: what I found by hand, what a thousand agents found after, and every one of the 465 galaxies at the end.
+H Company published the full story, [A thousand pairs of eyes on the sky](https://hcompany.ai/newsroom/a-thousand-pairs-of-eyes). This is my version, told more simply, with a few animations so you can play with the data.
 
-## It started at NASA Space Apps
+## Where the idea came from
 
-In 2025 I entered the NASA Space Apps Challenge with [The Astronomists](/projects/the-astronomists/), agents that help classify exoplanet candidates. It was selected as a Global Nominee. The idea I kept from it is simple: search public data for what no list contains, then try hard to make each find go away.
+It all started at the NASA Space Apps Challenge 2025. With [The Astronomists](/projects/the-astronomists/), we built agents that help classify exoplanet candidates, and the project was selected as a Global Nominee. What I kept from it is a way of searching: dig through public data for things no catalog contains, then try every way you can think of to prove they are nothing. If a signal survives all that, it gets interesting.
 
-The night sky was a good test for the method: the data are public, the checks are well known, and the expert never answers questions.
+<Figure src={wholeSky} alt="The whole sky with the 10,409 planetary systems searched and the three stars with a new planet candidate, then a zoom on one of them" caption="The whole sky, with the 10,409 planetary systems searched (blue) and the three stars with a new planet candidate, then a zoom on one of them down to the shadow of its planet. Credit: TESS (NASA / MAST), Pan-STARRS1 (STScI), unWISE and WISE (NASA / IPAC). Composition: H Company." />
 
-<Figure wide src={wholeSky} alt="The whole sky with the 10,409 planetary systems searched and the three stars with a new planet candidate, then a zoom on one of them" caption="The whole sky, with the 10,409 planetary systems searched (blue) and the three stars with a new planet candidate, then a zoom on one of them down to the shadow of its planet. Credit: TESS (NASA / MAST), Pan-STARRS1 (STScI), unWISE and WISE (NASA / IPAC). Composition: H Company." />
+## A first planet, by hand
 
-## One planet, by hand
+You never see a planet around another star directly. You see its shadow: when it passes in front of its star, the light drops very slightly for a few hours. NASA’s TESS satellite measures these small drops on stars all over the sky, and its data is open to everyone.
 
-Nobody sees a planet around another star. You see its shadow: when the planet passes in front, the star dims a little for a few hours. NASA's TESS satellite records those dips on stars across the whole sky.
-
-Looking at TOI-2215, a star 231 light-years away, I found a dip that was on no list. The star dims by 0.047% every 2.2 days. That is too small to see in a single passage: it only appears once 37 passages are stacked on top of each other. Try it below.
+Going through the data for TOI-2215, a star 231 light-years away, I came across a dip that wasn’t on any list, a drop of 0.047% every 2.2 days. It is so faint that you can’t see it in a single passage; you have to stack 37 of them before it rises out of the noise. You can try it yourself just below.
 
 <TransitStacker lang="en" />
 
-Finding the dip was quick. Checking it took hours. Two stars eclipsing each other, a flickering star or a jolt of the spacecraft can all draw the same shape. So the signal had to pass a series of tests: odd and even passages with the same depth, the dip present in every stretch of data, a worse fit at half and double the period, and no report of it in the literature. It passed.
+Finding the dip didn’t take long, checking it took a lot longer. Two stars eclipsing each other, a slightly unstable star or a movement of the satellite can all produce exactly the same shape. So I put the signal through a series of tests: do odd and even passages have the same depth, does it show up in every observing period, does a period twice as short or twice as long fit worse, and has anyone already published it. It passed every one.
 
-<Figure src={toiCard} alt="Identity card of the TOI-2215 candidate: star field, folded light curve and key numbers" caption="The candidate found by hand. Left: the star. Right: 37 passages stacked, with the 0.047% dip. Credit: TESS (NASA / MAST), DSS2 (STScI). Composition: H Company." />
+<Figure src={toiCard} alt="Identity card of the TOI-2215 candidate: star field, folded light curve and key numbers" caption="The candidate found by hand. Left, the star. Right, the 37 passages stacked, with the 0.047% dip. Credit: TESS (NASA / MAST), DSS2 (STScI). Composition: H Company." />
 
-## One night, the whole sky
+## A thousand agents in one night
 
-Once the method worked by hand, I wrote it down as a checklist and gave it to 1,000 Holo 4 agents through H's Agents API, each with its own cloud workstation and about eleven stars. Five hundred ran at the same time. The run started at 23:49 on November 3.
+Once the method worked on one star, I wrote it down as a checklist and handed it to 1,000 Holo 4 agents, launched through H’s Agents API. Each agent had its own cloud workstation and about ten stars to look at, with 500 running at the same time. The run started on November 3 at 23:49.
 
 <SkyGlobe lang="en" />
 
-In under three hours the agents searched 10,409 planetary systems, for $192. They first found the 1,300 or so known planets and candidates again, which is the test that matters: a search that misses known planets cannot be trusted with new ones. Of 334 signals that matched nothing on record, eight passed every automated test. I checked those eight against the literature and kept two: TOI-2289 and TOI-6871.
+In under three hours, the agents went through 10,409 planetary systems, for a total cost of $192. The first and most important check was that they found the roughly 1,300 known planets and candidates again. A method that can’t find what we already know doesn’t deserve our trust for the rest. Of the 334 signals that matched nothing on record, eight passed every automated test. I went through those eight one by one in the literature and kept two, TOI-2289 and TOI-6871.
 
-| New candidate around | Period | Size | Passages | Found by |
+| New candidate around | Period | Size | Passages | Found |
 | --- | --- | --- | --- | --- |
-| TOI-2215 | 2.22 days | 1.71 Earth radii | 37 | hand |
-| TOI-2289 | 14.68 days | 2.26 Earth radii | 10 | agents |
-| TOI-6871 | 17.47 days | 2.06 Earth radii | 3 | agents |
+| TOI-2215 | 2.22 days | 1.71 Earth radii | 37 | by hand |
+| TOI-2289 | 14.68 days | 2.26 Earth radii | 10 | by the agents |
+| TOI-6871 | 17.47 days | 2.06 Earth radii | 3 | by the agents |
 
-## One galaxy, by hand
+To give a sense of scale, doing this first pass by hand would have taken about 2,600 hours, more than a year of full-time work.
 
-The second find came from a single image. Dust in the Milky Way hides the galaxies behind it, and catalogs are thin there. Radio waves go through dust, and China's FAST telescope lists sources of cold hydrogen in that band. But each source is a blurred patch three arcminutes wide, with no picture of a galaxy.
+## Hermes, a galaxy hiding behind a star
 
-I was looking at one of those patches: a crowded field of stars. One star looked wrong. It sat on a thin, faint streak of light that ran straight through it.
+The second find came from a single image. Dust in the Milky Way hides the galaxies behind it, and catalogs are very incomplete in that part of the sky. Radio waves, though, go straight through dust, and China’s FAST radio telescope has picked up sources of cold hydrogen in that band. But each one is just a blurred patch, with no picture of a galaxy.
+
+I was looking at one of those patches, in the middle of a very crowded star field, when one star looked odd to me. It sat on a thin streak of light that ran straight through it.
 
 <Figure wide src={hermesZoom} alt="From the whole sky to Hermes, in five real views of the same direction" caption="From the whole sky to one hidden galaxy: dust, ionised hydrogen and infrared starlight from all-sky maps, then Pan-STARRS images of the star field. Credit: SFD dust map, Hα (Finkbeiner 2003), unWISE, Pan-STARRS1 (STScI / MAST). Composition: H Company." />
 
-The streak was a spiral galaxy seen edge-on, 270 million light-years away, half hidden behind a star of our own Galaxy. It shows up in visible light, in the infrared and in radio, and no catalog I queried lists it. It is nicknamed Hermes.
+That streak was a spiral galaxy seen edge-on, 270 million light-years away, half hidden behind a star of our own Galaxy. It shows up in visible light, in the infrared and in radio, and none of the catalogs I checked mention it. It now goes by the nickname Hermes.
 
 <Figure wide src={hermesSpectrum} alt="Hermes in ultraviolet, visible, near-infrared and radio light" caption="The same patch of sky at four wavelengths. In ultraviolet the dust hides everything; in the infrared and in radio the disk comes through. Credit: GALEX (NASA), Pan-STARRS1, UKIDSS GPS, LOFAR LoTSS-DR3. Composition: H Company." />
 
-Then a surprise. In 2017 the Gaia satellite recorded a brief flash at that exact position (Gaia17bwp), filed with no host galaxy. It lies on the disk of Hermes.
+And there was a nice surprise. In 2017, the Gaia satellite had spotted a brief flash of light at that exact position (Gaia17bwp), without being able to tie it to a galaxy. That flash actually sits on the disk of Hermes.
 
-<Figure narrow src={hermesArtist} alt="Artist's impression of Hermes: a thin spiral galaxy seen edge-on behind a bright foreground star" caption="Artist's impression, not an observation: only the edge-on shape and the bright star in front come from the real infrared image." />
+<Figure narrow src={hermesArtist} alt="Artist's impression of Hermes: a thin spiral galaxy seen edge-on behind a bright foreground star" caption="Artist's impression, not an observation. Only the edge-on shape and the bright star in front come from the real infrared image." />
 
-## Then, twelve thousand fields
+## Twelve thousand sources behind the Milky Way
 
-Why hydrogen? Most galaxies, spirals especially, hold large amounts of cold hydrogen gas. That gas gives off a faint radio line at a wavelength of 21 cm, which goes straight through the dust that hides starlight. And because galaxies move away from us with the expansion of the Universe, the line arrives shifted: the shift gives the galaxy's speed, and the speed gives its distance. So a hydrogen source behind the Milky Way says that something is there, and how far away, even when no image shows it. What it does not give is a picture of the galaxy.
+Why is hydrogen so useful? Most galaxies, spirals especially, hold a lot of cold hydrogen, which gives off a faint radio wave at 21 cm. That wave goes through dust, and because galaxies are moving away from us with the expansion of the Universe, it reaches us slightly shifted. The shift gives the galaxy’s speed, and so its distance. A hydrogen source tells us that something is there, and how far away, even when we can’t see anything. Only the picture is missing.
 
-Behind the Milky Way, FAST lists 12,284 hydrogen sources with no known galaxy. With Holo agents, each of them got the same careful look I had given Hermes, in visible and in infrared light. One look can be wrong, so each field got three independent looks, and a galaxy was kept only when two of three agreed.
+FAST lists 12,284 such sources behind the Milky Way with no known galaxy. I asked the Holo agents to give each one the same careful look I had given Hermes, in visible and infrared light. Since a single look can be wrong, every field was examined three times independently, and a galaxy was kept only if at least two of the three looks agreed.
+
+A small anecdote: internally, this project was called "Order 66", and the agents sent out over the fields were the "armada". When you’re sending legions of agents out into space, the reference was too tempting to resist.
 
 <GalaxyScan lang="en" />
 
-Then the list shrank, and that is where most of the "new" galaxies stopped being new. One rule did most of the work: an empty answer from a catalog had to be proved empty, by also asking for a position where the catalog is known to have an entry. In the end 465 candidates survived, and 874 turned out to be known already and are not counted.
+The list then shrank a lot, and that’s where most of the "new" galaxies turned out to be known already. The most useful rule was never to trust an empty answer from a catalog: each time, we checked that the catalog did return a known galaxy right next to it. In the end, 465 candidates remain, and 874 others were already listed.
 
 <Figure wide src={top20} alt="The 20 best-ranked candidate galaxies on a panorama of the Milky Way towards the anticentre" caption="The 20 best-ranked of the 465 candidates, on the band of the Milky Way they hide behind. Credit: SFD dust map, Hα (Finkbeiner 2003), unWISE, Pan-STARRS1 (STScI / MAST). Composition: H Company." />
 
 <GalaxyCatalog lang="en" />
 
-## What this is, and what it is not
+## What comes next
 
-These are candidates, not discoveries. TOI-6871 rests on only three passages. Each galaxy candidate still needs a spectrum or a sharper radio map to be tied to its hydrogen. Some will turn out to be known already. The data, fits and code are public on Zenodo so anyone can check them, research notes are pending, and the candidates will go to ExoFOP and to the CDS databases so that other teams can observe them.
+It’s worth staying careful: these are candidates, not confirmed discoveries. TOI-6871 rests on only three passages, and each galaxy will need a spectrum or a sharper radio map to be confirmed. Some will surely turn out to be known already. All the data and code are public on Zenodo, research notes are in preparation, and the candidates will be sent to ExoFOP and the CDS so that other teams can observe them.
 
-By hand, the first pass on the planets alone would take about 2,600 hours, more than a year of one person's working time. Nobody was going to spend that year.
-
-The project won H Company's internal hackathon. And this year, my Space Apps 2026 project, [Blinking Sky](/projects/blinking-sky/), was selected as a Global Nominee again.
+The project took 1st place at H Company’s internal hackathon, and this year my Space Apps 2026 project, [Blinking Sky](/projects/blinking-sky/), was selected as a Global Nominee again. I’m happy to see the method hold up, from TESS data all the way to FAST, and I can’t wait to see what other teams do with it.
