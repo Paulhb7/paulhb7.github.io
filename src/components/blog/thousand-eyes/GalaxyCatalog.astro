@@ -9,6 +9,13 @@ const s = {
     search: 'Search a constellation or a name', more: 'Show more', of: 'of', close: 'Close', viewer: 'Open in the Legacy Survey viewer',
     mly: 'million light-years', dist: 'Distance', size: 'Size', dust: 'Dust in front', snr: 'Hydrogen signal', offset: 'Offset from the radio position', coords: 'Position (J2000)', band: 'Seen best in', glat: 'Galactic latitude', cls: 'Class', top: 'Rank',
     optical: 'visible light', nir: 'near-infrared', none: 'No galaxy matches.',
+    candidate: 'Candidate', rank: 'rank', con: 'Constellation', hydrogen: 'Hydrogen', zenodo: 'Full record on Zenodo', ir: 'infrared',
+    sheetAlt: 'Pan-STARRS1 colour, Pan-STARRS1 deep and unWISE infrared images of the candidate galaxy',
+    sheetCap: 'The galaxy is the faint extended object near the centre of each panel, within about 20″ of it. Behind heavy dust it may show only in the deep or infrared panels. Panels of 90″, north up, east left: Pan-STARRS1 colour, Pan-STARRS1 deep stack (inverted), unWISE infrared and, where available, UKIDSS near-infrared. Credit: Pan-STARRS1 (STScI), unWISE (Lang 2014) via the Legacy Survey viewer, UKIDSS Galactic Plane Survey (Lucas et al. 2008).',
+    ifHolds: 'if the association holds', lowV: 'uncertain at this low velocity, where the galaxy’s own motion matters', about: 'About', across: 'thousand light-years across',
+    fromPlane: 'from the plane of the Milky Way', loses: 'it loses about', mag: 'magnitudes in visible light', fromGal: 'from the galaxy',
+    clsA: 'A: every look and both classifiers agree', clsB: 'B: both classifiers agree on the position', firstPass: 'first pass, within about 20″',
+    caveat: 'A candidate: the images show a galaxy, but only a spectrum or a sharper radio map can tie it to the hydrogen.',
     note: 'Distances come from the hydrogen line (H0 = 70 km/s/Mpc) and hold only if each association is confirmed. Images: Pan-STARRS1 (STScI / MAST), unWISE and UKIDSS. Catalog: Zenodo, doi:10.5281/zenodo.24031885.',
   },
   fr: {
@@ -17,6 +24,13 @@ const s = {
     search: 'Chercher une constellation ou un nom', more: 'Voir plus', of: 'sur', close: 'Fermer', viewer: 'Ouvrir dans le Legacy Survey viewer',
     mly: 'millions d’années-lumière', dist: 'Distance', size: 'Taille', dust: 'Poussière devant', snr: 'Signal de l’hydrogène', offset: 'Écart à la position radio', coords: 'Position (J2000)', band: 'Mieux vue en', glat: 'Latitude galactique', cls: 'Classe', top: 'Rang',
     optical: 'lumière visible', nir: 'proche infrarouge', none: 'Aucune galaxie ne correspond.',
+    candidate: 'Candidate', rank: 'rang', con: 'Constellation', hydrogen: 'Hydrogène', zenodo: 'Fiche complète sur Zenodo', ir: 'infrarouge',
+    sheetAlt: 'Images Pan-STARRS1 couleur, Pan-STARRS1 profonde et unWISE infrarouge de la galaxie candidate',
+    sheetCap: 'La galaxie est l’objet diffus près du centre de chaque vue, à moins de 20″ environ. Derrière beaucoup de poussière, elle n’apparaît parfois que dans les vues profondes ou infrarouges. Vues de 90″, nord en haut, est à gauche : Pan-STARRS1 couleur, empilement profond Pan-STARRS1 (inversé), unWISE infrarouge et, quand il existe, UKIDSS proche infrarouge. Crédit : Pan-STARRS1 (STScI), unWISE (Lang 2014) via le Legacy Survey viewer, UKIDSS Galactic Plane Survey (Lucas et al. 2008).',
+    ifHolds: 'si l’association se confirme', lowV: 'incertain à cette faible vitesse, où le mouvement propre de la galaxie compte', about: 'Environ', across: 'milliers d’années-lumière de diamètre',
+    fromPlane: 'par rapport au plan de la Voie lactée', loses: 'elle perd environ', mag: 'magnitudes en lumière visible', fromGal: 'de la galaxie',
+    clsA: 'A : tous les examens et les deux classifieurs sont d’accord', clsB: 'B : les deux classifieurs s’accordent sur la position', firstPass: 'première passe, à 20″ près',
+    caveat: 'Une candidate : les images montrent une galaxie, mais seul un spectre ou une carte radio plus fine pourra la relier à l’hydrogène.',
     note: 'Distances tirées de la raie de l’hydrogène (H0 = 70 km/s/Mpc), valables seulement si chaque association est confirmée. Images : Pan-STARRS1 (STScI / MAST), unWISE et UKIDSS. Catalogue : Zenodo, doi:10.5281/zenodo.24031885.',
   },
 }[lang];
@@ -46,19 +60,23 @@ const s = {
   </div>
   <p class="mt-6 px-5 text-xs leading-relaxed text-faint sm:px-0">{s.note}</p>
 
-  <dialog data-dialog class="m-auto w-[min(94vw,54rem)] rounded-3xl border border-white/15 bg-[#0a0a14] p-0 text-white shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-sm">
-    <div class="grid gap-0 sm:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-      <img data-d-img alt="" class="aspect-square w-full object-cover sm:aspect-auto sm:h-full" width="240" height="240" />
-      <div class="p-6">
-        <div class="flex items-start justify-between gap-4">
-          <div>
-            <div data-d-con class="font-mono text-[11px] uppercase tracking-[0.18em] text-amber-300"></div>
-            <h3 data-d-title class="mt-1 font-mono text-lg"></h3>
-          </div>
-          <button type="button" data-d-close class="text-2xl leading-none text-white/50 hover:text-white" aria-label={s.close}>×</button>
+  <dialog data-dialog class="m-auto max-h-[92vh] w-[min(94vw,56rem)] overflow-y-auto rounded-3xl border border-white/15 bg-[#0a0a14] p-0 text-white shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-sm">
+    <div class="flex flex-col gap-4 p-5 sm:p-6">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span data-d-badge class="inline-block rounded-full border border-white/15 px-2.5 py-0.5 text-xs text-white/70"></span>
+          <h3 data-d-title class="mt-2 font-mono text-lg"></h3>
+          <div data-d-con class="mt-0.5 font-mono text-[11px] uppercase tracking-[0.18em] text-amber-300"></div>
         </div>
-        <dl data-d-list class="mt-5 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm"></dl>
-        <a data-d-link target="_blank" rel="noopener" class="mt-6 inline-flex rounded-full bg-white px-4 py-2 text-sm font-medium text-black transition hover:bg-violet-200">{s.viewer} ↗</a>
+        <button type="button" data-d-close class="text-2xl leading-none text-white/50 hover:text-white" aria-label={s.close}>×</button>
+      </div>
+      <img data-d-img alt="" class="h-auto w-full rounded-xl bg-black" width="960" height="257" />
+      <p class="text-xs leading-relaxed text-white/45">{s.sheetCap}</p>
+      <dl data-d-list class="grid grid-cols-1 gap-x-6 gap-y-1.5 text-sm sm:grid-cols-[max-content_1fr]"></dl>
+      <p class="text-sm text-white/60">{s.caveat}</p>
+      <div class="flex flex-wrap gap-3">
+        <a data-d-link target="_blank" rel="noopener" class="inline-flex rounded-full bg-white px-4 py-2 text-sm font-medium text-black transition hover:bg-violet-200">{s.viewer} ↗</a>
+        <a href="https://doi.org/10.5281/zenodo.24031885" target="_blank" rel="noopener" class="glass inline-flex rounded-full px-4 py-2 text-sm text-white/80 transition hover:text-white">{s.zenodo} ↗</a>
       </div>
     </div>
   </dialog>
@@ -67,13 +85,14 @@ const s = {
 <script>
   import { loadSky, loadJson, fitCanvas, starRgb, DATA } from './sky';
 
-  type G = { id: string; ra: number; dec: number; l: number; b: number; cz: number; dist: number; size: number; kly: number; cls: string; sn: number; ebv: number; off: number; con: string; top: number | null; band: string };
+  type G = { id: string; ra: number; dec: number; l: number; b: number; cz: number; dist: number; size: number; kly: number | null; cls: string; sn: number; ebv: number; off: number; con: string; top: number | null; band: string };
   const PAGE = 48;
   const thumb = (id: string) => `${DATA}/thumb/${id.replace('+', 'p')}.webp`;
+  const sheet = (id: string) => `${DATA}/sheet/${id.replace('+', 'p')}.webp`;
   const sorters: Record<string, (a: G, b: G) => number> = {
     ranked: (a, b) => (a.top ?? 999) - (b.top ?? 999) || b.sn - a.sn,
     nearest: (a, b) => a.dist - b.dist,
-    largest: (a, b) => b.kly - a.kly,
+    largest: (a, b) => (b.kly ?? 0) - (a.kly ?? 0),
     dusty: (a, b) => b.ebv - a.ebv,
   };
 
@@ -145,6 +164,12 @@ const s = {
       meta.className = 'pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent px-2 pb-1.5 pt-6 font-mono text-[10px] leading-tight text-white/85';
       meta.innerHTML = `${g.top ? `<span class="text-amber-300">#${g.top}</span> · ` : ''}${nf.format(g.dist)} Mly<br><span class="text-white/55">${g.con}</span>`;
       b.append(img, meta);
+      if (g.band === 'nir') {
+        const ir = document.createElement('span');
+        ir.className = 'pointer-events-none absolute right-1.5 top-1.5 rounded-full bg-black/60 px-1.5 text-[10px] text-white';
+        ir.textContent = s.ir;
+        b.append(ir);
+      }
       b.addEventListener('mouseenter', () => { hover = g; drawMap(); });
       b.addEventListener('focus', () => { hover = g; drawMap(); });
       b.addEventListener('click', () => open(g));
@@ -153,26 +178,30 @@ const s = {
     }
 
     function open(g: G) {
-      const sign = g.dec < 0 ? '−' : '+', ra = g.ra / 15, dec = Math.abs(g.dec);
-      const hms = `${Math.floor(ra)}h ${String(Math.floor((ra % 1) * 60)).padStart(2, '0')}m`, dms = `${sign}${Math.floor(dec)}° ${String(Math.floor((dec % 1) * 60)).padStart(2, '0')}′`;
-      q<HTMLImageElement>('[data-d-img]').src = thumb(g.id);
+      const p2 = (n: number) => String(n).padStart(2, '0');
+      const ra = g.ra / 15, rh = Math.floor(ra), rm = Math.floor((ra - rh) * 60), rs = ((ra - rh) * 60 - rm) * 60;
+      const dec = Math.abs(g.dec), dd = Math.floor(dec), dm = Math.floor((dec - dd) * 60), ds = Math.round(((dec - dd) * 60 - dm) * 60);
+      const pos = `${p2(rh)}h ${p2(rm)}m ${rs.toFixed(1)}s, ${g.dec < 0 ? '−' : '+'}${p2(dd)}° ${p2(dm)}′ ${p2(ds)}″`;
+      const mly = `${nf.format(g.dist)} ${s.mly}`;
+      const img = q<HTMLImageElement>('[data-d-img]');
+      img.src = sheet(g.id); img.alt = `${s.sheetAlt} FASHI ${g.id}`;
+      q('[data-d-badge]').textContent = `${s.candidate}${g.top ? ` · ${s.rank} ${g.top}` : ''}`;
+      q('[data-d-title]').textContent = `FASHI ${g.id}`;
       q('[data-d-con]').textContent = g.con;
-      q('[data-d-title]').textContent = g.id;
       const rows: [string, string][] = [
-        ...(g.top ? [[s.top, `#${g.top} / 20`] as [string, string]] : []),
-        [s.dist, `${nf.format(g.dist)} ${s.mly}`],
-        [s.size, `${nf.format(g.kly)} 000 ${lang === 'fr' ? 'a.-l.' : 'ly'} (${g.size}″)`],
-        [s.dust, `E(B−V) ${g.ebv}`],
-        [s.glat, `${g.b > 0 ? '+' : ''}${g.b}°`],
-        [s.snr, `S/N ${g.sn}`],
-        [s.offset, `${g.off}″`],
+        [s.dist, g.cz < 1500 ? `${s.about} ${mly}, ${s.ifHolds}, ${s.lowV}` : `${mly}, ${s.ifHolds}`],
+        [s.size, g.kly == null ? `${g.size}″` : `${g.size}″, ${lang === 'fr' ? 'environ' : 'about'} ${nf.format(g.kly)} ${s.across}`],
+        [s.con, g.con],
+        [s.coords, `${pos}, ${s.firstPass}`],
+        [s.glat, `${g.b > 0 ? '+' : ''}${nf.format(g.b)}° ${s.fromPlane}`],
+        [s.dust, `E(B−V) = ${nf.format(g.ebv)}, ${s.loses} ${nf.format(Math.round(31 * g.ebv) / 10)} ${s.mag}`],
+        [s.hydrogen, `${nf.format(g.cz)} km/s, S/N ${nf.format(g.sn)}, ${nf.format(g.off)}″ ${s.fromGal}`],
         [s.band, g.band === 'nir' ? s.nir : s.optical],
-        [s.cls, g.cls],
-        [s.coords, `${hms}, ${dms}`],
+        [s.cls, g.cls === 'A' ? s.clsA : s.clsB],
       ];
       q('[data-d-list]').replaceChildren(...rows.flatMap(([k, v]) => {
-        const dt = document.createElement('dt'); dt.className = 'text-white/50'; dt.textContent = k;
-        const dd = document.createElement('dd'); dd.className = 'font-mono text-white/90'; dd.textContent = v;
+        const dt = document.createElement('dt'); dt.className = 'font-medium text-white/90'; dt.textContent = k;
+        const dd = document.createElement('dd'); dd.className = 'text-white/60 sm:mb-0 mb-1.5'; dd.textContent = v;
         return [dt, dd];
       }));
       q<HTMLAnchorElement>('[data-d-link]').href = `https://www.legacysurvey.org/viewer?ra=${g.ra}&dec=${g.dec}&layer=ls-dr10&zoom=15&mark=${g.ra},${g.dec}`;
