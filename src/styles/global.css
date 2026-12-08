@@ -144,6 +144,11 @@ body {
   .post table:not(.not-prose *) { width: 100%; font-size: 0.95rem; border-collapse: collapse; }
   .post th:not(.not-prose *), .post td:not(.not-prose *) { border-bottom: 1px solid var(--color-line); padding: 0.6em 0.5em; text-align: left; }
   .post th:not(.not-prose *) { color: var(--color-muted); font-weight: 500; }
+  /* small screens: wide tables scroll sideways instead of widening the page */
+  @media (max-width: 639px) {
+    .post table:not(.not-prose *) { display: block; overflow-x: auto; font-size: 0.85rem; }
+    .post th:not(.not-prose *), .post td:not(.not-prose *) { padding: 0.5em 0.4em; }
+  }
 }
 
 
