@@ -30,19 +30,17 @@ import top20 from '../../../assets/blog/thousand-eyes/top20_atlas.jpg';
 
 **A planet, a galaxy, and a thousand agents launched one November night at 23:49.**
 
-I work on the FDE team at H Company. The job fits in one sentence: watch experts do a complicated task by hand, then hand it to agents.
+I work on the FDE team at H Company. In practice, I watch experts do a complicated task by hand, then hand it to agents.
 
-Before H, I spent several years on EEG signals with [Inclusive Brains](/projects/prometheus-bci/). Same approach, different material. First you understand the signal by hand, then you automate. Never the other way round.
+Before H, I spent several years on EEG signals with [Inclusive Brains](/projects/prometheus-bci/), with the same approach: first you understand the signal by hand, then you automate. I wanted to see whether that would work on the sky too.
 
-Which left one question. Does it work on the sky too?
-
-H Company published the full story, [A thousand pairs of eyes on the sky](https://hcompany.ai/newsroom/a-thousand-pairs-of-eyes). This is my version. Shorter, more personal, with a few animations so you can play with the data.
+H Company published the full story, [A thousand pairs of eyes on the sky](https://hcompany.ai/newsroom/a-thousand-pairs-of-eyes). This is my version, shorter, with a few animations so you can play with the data.
 
 ## Where the idea came from
 
 It all started at the NASA Space Apps Challenge 2025. With [The Astronomists](/projects/the-astronomists/), we built agents that help classify exoplanet candidates. The project was selected as a Global Nominee.
 
-I kept a method from it, almost a discipline. Dig through public data for things no catalog contains. Then try every way you can think of to prove they are nothing. If the signal holds up, it gets interesting.
+What I kept from it is a way of searching: dig through public data for things no catalog contains, then try every way you can think of to prove they are nothing. If the signal holds up, it gets interesting.
 
 <Figure src={wholeSky} alt="The whole sky with the 10,409 planetary systems searched and the three stars with a new planet candidate, then a zoom on one of them" caption="The whole sky, with the 10,409 planetary systems searched (blue) and the three stars with a new planet candidate, then a zoom on one of them down to the shadow of its planet. Credit: TESS (NASA / MAST), Pan-STARRS1 (STScI), unWISE and WISE (NASA / IPAC). Composition: H Company." />
 
@@ -56,23 +54,19 @@ Going through the data for TOI-2215, a star 231 light-years away, I came across 
 
 Finding the dip didn’t take long. Checking it took much longer.
 
-Two stars eclipsing each other, a slightly unstable star, a satellite that moves: any of these can draw exactly the same shape. So the signal went through a series of tests. Do odd and even passages have the same depth? Does the dip show up in every observing period? Does a period twice as short, or twice as long, fit worse? Has anyone published it already?
-
-It passed every one.
+Two stars eclipsing each other, a slightly unstable star, a satellite that moves: any of these can draw exactly the same shape. So the signal went through a series of tests. Do odd and even passages have the same depth? Does the dip show up in every observing period? Does a period twice as short, or twice as long, fit worse? Has anyone published it already? It passed every one.
 
 <Figure src={toiCard} alt="Identity card of the TOI-2215 candidate: star field, folded light curve and key numbers" caption="The candidate found by hand. Left, the star. Right, the 37 passages stacked, with the 0.047% dip. Credit: TESS (NASA / MAST), DSS2 (STScI). Composition: H Company." />
 
 ## A thousand agents in one night
 
-A method that works on one star is an anecdote. On ten thousand, it becomes a result.
-
-So I wrote the method down as a checklist and handed it to 1,000 Holo 4 agents, launched through H’s Agents API. Each agent had its own cloud workstation and about ten stars to look at. 500 ran at the same time. Start time: November 3, 23:49.
+Once the method worked on one star, I wrote it down as a checklist and handed it to 1,000 Holo 4 agents, launched through H’s Agents API. Each agent had its own cloud workstation and about ten stars to look at. 500 ran at the same time. Start time: November 3, 23:49.
 
 <SkyGlobe lang="en" />
 
-Less than three hours later: 10,409 planetary systems analysed, for $192 in total.
+In under three hours, the agents analysed 10,409 planetary systems, for $192 in total.
 
-The first check was also the most important one. Did the agents find the roughly 1,300 known planets and candidates again? They did. That is the real test. A method that can’t find what we already know doesn’t deserve any trust for the rest.
+The first check was also the most important one: the agents did find the roughly 1,300 known planets and candidates again. A method that can’t find what we already know doesn’t deserve our trust for the rest.
 
 That left 334 signals that matched nothing on record. Eight passed every automated test. I went through them one by one in the literature and kept two: TOI-2289 and TOI-6871.
 
@@ -82,13 +76,11 @@ That left 334 signals that matched nothing on record. Eight passed every automat
 | TOI-2289 | 14.68 days | 2.26 Earth radii | 10 | by the agents |
 | TOI-6871 | 17.47 days | 2.06 Earth radii | 3 | by the agents |
 
-For scale, doing this first pass by hand would have taken about 2,600 hours. More than a year of full-time work.
+Done by hand, this first pass would have taken about 2,600 hours, more than a year of full-time work.
 
 ## Hermes, a galaxy hiding behind a star
 
-The second find comes down to a single image.
-
-Dust in the Milky Way hides the galaxies behind it. In that part of the sky, catalogs are full of holes. Radio waves, though, go straight through dust, and China’s FAST radio telescope has picked up sources of cold hydrogen there. The catch: each one is just a blurred patch. There is a signal, but no picture.
+The second find came from a single image. Dust in the Milky Way hides the galaxies behind it. In that part of the sky, catalogs are full of holes. Radio waves, though, go straight through dust, and China’s FAST radio telescope has picked up sources of cold hydrogen there. But each one is just a blurred patch, with no picture of a galaxy.
 
 I was looking at one of those patches, lost in a very crowded star field, when one star looked odd. It sat on a thin streak of light that ran straight through it.
 
@@ -104,21 +96,21 @@ Then a nice surprise. In 2017, the Gaia satellite had spotted a brief flash of l
 
 ## Twelve thousand sources behind the Milky Way
 
-Why hydrogen? Because most galaxies, spirals especially, hold a lot of it in cold form. That hydrogen gives off a faint radio wave, at 21 cm, which goes through dust. And because galaxies are moving away from us with the expansion of the Universe, the wave reaches us slightly shifted. The shift gives the speed, and so the distance.
+Hydrogen is so useful because most galaxies, spirals especially, hold a lot of it in cold form. That hydrogen gives off a faint radio wave, at 21 cm, which goes through dust. And because galaxies are moving away from us with the expansion of the Universe, the wave reaches us slightly shifted. The shift gives the speed, and so the distance.
 
-In other words, a hydrogen source tells you that something is there, and how far away, even when you can’t see anything. Only the picture is missing.
+So a hydrogen source tells you that something is there, and how far away, even when you can’t see anything. Only the picture is missing.
 
-FAST lists 12,284 such sources behind the Milky Way with no known galaxy. I asked the Holo agents to give each one the same look I had given Hermes, in visible and infrared light. A single look can be wrong. So every field was examined three times, independently, and a galaxy was kept only if at least two of the three looks agreed.
+FAST lists 12,284 such sources behind the Milky Way with no known galaxy. I asked the Holo agents to give each one the same look I had given Hermes, in visible and infrared light. Since a single look can be wrong, every field was examined three times, independently, and a galaxy was kept only if at least two of the three looks agreed.
 
-Internally, this project was called Order 66, and the agents were the armada. I’m not sure George Lucas would approve. But when you send legions out to search the Milky Way, the reference more or less picks itself. One small difference with the film: ours didn’t turn on anyone.
+Internally, this project was called Order 66, and the agents were the armada. When you send legions of agents out to search the Milky Way, the reference was too tempting. One small difference with the film: ours didn’t turn on anyone.
 
 <GalaxyScan lang="en" />
 
-Then the list shrank a lot. That’s where most of the "new" galaxies turned out to be known already.
+Then the list shrank a lot: most of the "new" galaxies turned out to be known already.
 
-The most useful rule fits in one line: never trust a catalog that returns nothing. Each time, we checked that it did return a known galaxy right next door. Silence is not a discovery.
+The most useful rule was never to trust a catalog that returns nothing: each time, we checked that it did return a known galaxy right next door.
 
-In the end: 465 candidates. And 874 others, already listed.
+In the end, 465 candidates remain, and 874 others were already listed.
 
 <Figure wide src={top20} alt="The 20 best-ranked candidate galaxies on a panorama of the Milky Way towards the anticentre" caption="The 20 best-ranked of the 465 candidates, on the band of the Milky Way they hide behind. Credit: SFD dust map, Hα (Finkbeiner 2003), unWISE, Pan-STARRS1 (STScI / MAST). Composition: H Company." />
 
@@ -126,10 +118,10 @@ In the end: 465 candidates. And 874 others, already listed.
 
 ## What comes next
 
-Caution first. These are candidates, not confirmed discoveries. TOI-6871 rests on only three passages. Each galaxy will need a spectrum or a sharper radio map to be confirmed, and some will surely turn out to be known already.
+It’s worth staying careful: these are candidates, not confirmed discoveries. TOI-6871 rests on only three passages. Each galaxy will need a spectrum or a sharper radio map to be confirmed, and some will surely turn out to be known already.
 
 All the data and code are public on Zenodo. Research notes are in preparation, and the candidates will be sent to ExoFOP and the CDS so that other teams can observe them.
 
 The project took 1st place at H Company’s internal hackathon. And this year, [Blinking Sky](/projects/blinking-sky/), my Space Apps 2026 project, was selected as a Global Nominee again.
 
-What I take from it? The method holds, from TESS data all the way to FAST. Start by hand, check everything, then scale. I can’t wait to see what other teams do with it.
+I’m happy to see the method hold up, from TESS data all the way to FAST, and I can’t wait to see what other teams do with it.

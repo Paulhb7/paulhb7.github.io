@@ -95,12 +95,12 @@ export const ui = {
     kicker: { en: 'About', fr: 'À propos' },
     text: {
       en: [
-        'I am a Senior Applied AI Engineer (FDE) & Applied AI Scientist at H Company, a leading French frontier AI lab ($220M raised in 2024). The job: take computer-use agents and make them work for real, inside large companies. Before H, I led applied AI projects at Wavestone.',
-        'The other half is research. I co-founded Inclusive Brains and built the brain-computer interface that let Nathalie Labrégère carry the Paris 2024 Olympic flame. A US patent and several papers came out of it. I also teach neuroscience and AI at HEC × Polytechnique. The rest of the time goes to hackathons and open-source science tools, often pointed at the sky.',
+        'I am a Senior Applied AI Engineer (FDE) & Applied AI Scientist at H Company, a leading French frontier AI lab ($220M raised in 2024). I make computer-use agents work for real inside large companies. Before H, I led applied AI projects at Wavestone.',
+        'On the research side, I co-founded Inclusive Brains and built the brain-computer interface that let Nathalie Labrégère carry the Paris 2024 Olympic flame. A US patent and several papers came out of it. I also teach neuroscience and AI at HEC × Polytechnique. The rest of the time goes to hackathons and open-source science tools, often pointed at the sky.',
       ],
       fr: [
-        'Je suis Senior Applied AI Engineer (FDE) & Applied AI Scientist chez H Company, laboratoire d’IA de pointe français (220 M$ levés en 2024). Mon métier : prendre des agents computer-use et les faire marcher pour de vrai, chez des clients grands comptes. Avant H, je dirigeais des projets d’IA appliquée chez Wavestone.',
-        'L’autre moitié, c’est la recherche. J’ai cofondé Inclusive Brains et construit l’interface cerveau-machine qui a permis à Nathalie Labrégère de porter la flamme olympique de Paris 2024. Il en est resté un brevet américain et plusieurs articles scientifiques. J’enseigne aussi les neurosciences et l’IA à HEC × Polytechnique. Le reste du temps : des hackathons et des outils scientifiques open source, souvent tournés vers le ciel.',
+        'Je suis Senior Applied AI Engineer (FDE) & Applied AI Scientist chez H Company, laboratoire d’IA de pointe français (220 M$ levés en 2024). Je fais en sorte que des agents computer-use marchent pour de vrai, chez des clients grands comptes. Avant H, je dirigeais des projets d’IA appliquée chez Wavestone.',
+        'Côté recherche, j’ai cofondé Inclusive Brains et construit l’interface cerveau-machine qui a permis à Nathalie Labrégère de porter la flamme olympique de Paris 2024. Il en est resté un brevet américain et plusieurs articles scientifiques. J’enseigne aussi les neurosciences et l’IA à HEC × Polytechnique. Le reste du temps : des hackathons et des outils scientifiques open source, souvent tournés vers le ciel.',
       ],
     },
     pillars: [
@@ -281,14 +281,14 @@ export const projects: Project[] = [
       en: [
         'Blinking images is an old astronomer’s trick. Compare two pictures of the same sky, and whatever moved gives itself away. That is how Clyde Tombaugh found Pluto in 1930. The NASA Space Apps Challenge 2026 problem was called “Planet X and SPHEREx”, so the reference was intended.',
         'Blinking Sky does the same thing, 2026 style. The browser finds every SPHEREx exposure covering a position, reads a small window of each from NASA’s public bucket and stacks them while you watch. About 170 exposures in a minute.',
-        'Two ways to blink. Across dates, you see what moves. Across colours (4 µm against the methane band), you see what an object is made of. A cold brown dwarf shines in the first and almost vanishes in the second. The search surfaced twelve candidates.',
+        'Across dates, you see what moves. Across colours (4 µm against the methane band), you see what an object is made of. A cold brown dwarf shines in the first and almost vanishes in the second. The search surfaced twelve candidates.',
         'One map covers three scales: the Solar System and its 7,083 asteroids and comets, the Milky Way and its 15,739 dwarfs, then 43,463 galaxies. A community review queue lists 382 sources nobody had looked at in SPHEREx yet.',
         'Selected as a Global Nominee of the NASA Space Apps Challenge 2026. Second year in a row, after The Astronomists in 2025.',
       ],
       fr: [
         'Faire clignoter des images, c’est une vieille technique d’astronome. On compare deux photos du même ciel, et ce qui a bougé se trahit. C’est comme ça que Clyde Tombaugh a trouvé Pluton en 1930. Le défi du NASA Space Apps Challenge 2026 s’appelait « Planet X and SPHEREx » : la référence était assumée.',
         'Blinking Sky fait la même chose, version 2026. Le navigateur trouve toutes les poses SPHEREx qui couvrent une position, en lit une petite fenêtre dans le bucket public de la NASA et les empile sous vos yeux. Environ 170 poses en une minute.',
-        'Deux façons de clignoter. Entre dates, on voit ce qui bouge. Entre couleurs (4 µm contre la bande du méthane), on voit de quoi l’objet est fait. Une naine brune froide brille dans la première et disparaît presque dans la seconde. La recherche a fait ressortir douze candidates.',
+        'Entre dates, on voit ce qui bouge. Entre couleurs (4 µm contre la bande du méthane), on voit de quoi l’objet est fait. Une naine brune froide brille dans la première et disparaît presque dans la seconde. La recherche a fait ressortir douze candidates.',
         'Une seule carte couvre trois échelles : le Système solaire et ses 7 083 astéroïdes et comètes, la Voie lactée et ses 15 739 naines, puis 43 463 galaxies. Une file de revue communautaire liste 382 sources que personne n’avait encore regardées dans SPHEREx.',
         'Sélectionné Global Nominee du NASA Space Apps Challenge 2026. Deuxième année de suite, après The Astronomists en 2025.',
       ],
@@ -318,21 +318,21 @@ export const projects: Project[] = [
       fr: 'Mille agents Holo lâchés sur des données de télescopes publiques, à la recherche de planètes et de galaxies cachées.',
     },
     summary: {
-      en: 'By hand first: one planet candidate and one hidden galaxy, found in public telescope data. Then at scale: the method handed to a thousand Holo 4 agents. The tally: 3 new planet candidates and 465 candidate galaxies behind the Milky Way. And 1st place at H Company’s internal hackathon.',
-      fr: 'D’abord à la main : une candidate planète et une galaxie cachée, trouvées dans des données publiques. Ensuite à l’échelle : la méthode confiée à mille agents Holo 4. Bilan : 3 nouvelles candidates planètes et 465 candidates galaxies derrière la Voie lactée. Et la 1re place au hackathon interne de H Company.',
+      en: 'I found one planet candidate and one hidden galaxy by hand in public telescope data, then gave the method to a thousand Holo 4 agents. Result: 3 new planet candidates, 465 candidate galaxies behind the Milky Way, and 1st place at H Company’s internal hackathon.',
+      fr: 'J’ai trouvé à la main une candidate planète et une galaxie cachée dans des données publiques, puis j’ai confié la méthode à mille agents Holo 4. Résultat : 3 nouvelles candidates planètes, 465 candidates galaxies derrière la Voie lactée, et la 1re place au hackathon interne de H Company.',
     },
     story: {
       en: [
         'An FDE learns a task next to an expert, by hand, then scales it with agents. H.Astronomist applies the recipe to the night sky.',
         'By hand, I found a second planet candidate around TOI-2215, a star 231 light-years away. A 0.047% dip every 2.2 days, invisible until you stack 37 passages. Then Hermes, an edge-on spiral galaxy 270 million light-years away, half hidden behind a star of our own Galaxy.',
-        'Next, the method became a checklist for 1,000 Holo 4 agents launched through H’s Agents API. Under three hours, 10,409 planetary systems, $192. The agents found the known planets again, which was the real test, and brought back two new candidates: TOI-2289 and TOI-6871.',
+        'Next, the method became a checklist for 1,000 Holo 4 agents launched through H’s Agents API. In under three hours they searched 10,409 planetary systems for $192. They found the known planets again, which was the real test, and brought back two new candidates: TOI-2289 and TOI-6871.',
         'Behind the Milky Way, each of the 12,284 FAST hydrogen sources got three independent looks. 465 candidate galaxies survived every check.',
         'Internally, the galaxy campaign was called Order 66. The project won H Company’s internal hackathon. The full story is on H Company’s newsroom, and the data, fits and code are public on Zenodo.',
       ],
       fr: [
         'Un FDE apprend une tâche à côté d’un expert, à la main, puis la passe à l’échelle avec des agents. H.Astronomist applique la recette au ciel.',
         'À la main, j’ai trouvé une deuxième candidate planète autour de TOI-2215, une étoile à 231 années-lumière. Un creux de 0,047 % tous les 2,2 jours, invisible tant qu’on n’empile pas 37 passages. Puis Hermes, une galaxie spirale vue par la tranche à 270 millions d’années-lumière, à moitié cachée derrière une étoile de notre Galaxie.',
-        'Ensuite, la méthode est devenue une checklist pour 1 000 agents Holo 4, lancés via l’Agents API de H. Moins de trois heures, 10 409 systèmes planétaires, 192 $. Les agents ont retrouvé les planètes connues, ce qui était le vrai test, et rapporté deux nouvelles candidates : TOI-2289 et TOI-6871.',
+        'Ensuite, la méthode est devenue une checklist pour 1 000 agents Holo 4, lancés via l’Agents API de H. En moins de trois heures, ils ont fouillé 10 409 systèmes planétaires pour 192 $. Ils ont retrouvé les planètes connues, ce qui était le vrai test, et rapporté deux nouvelles candidates : TOI-2289 et TOI-6871.',
         'Derrière la Voie lactée, chacune des 12 284 sources d’hydrogène de FAST a eu droit à trois regards indépendants. 465 candidates galaxies ont passé tous les tests.',
         'En interne, la campagne sur les galaxies s’appelait Order 66. Le projet a gagné le hackathon interne de H Company. L’histoire complète est sur le newsroom de H, et les données, les ajustements et le code sont publics sur Zenodo.',
       ],
@@ -367,14 +367,14 @@ export const projects: Project[] = [
     },
     story: {
       en: [
-        'Prometheus is the adaptive neurotech platform I built as CTO of Inclusive Brains. It reads several signals at once (EEG, eye movements, facial expressions) and turns them into commands for a device, in real time. One brain signal on its own is fragile. Combining several makes the system usable.',
+        'Prometheus is the adaptive neurotech platform I built as CTO of Inclusive Brains. It reads several signals at once (EEG, eye movements, facial expressions) and turns them into commands for a device, in real time.',
         'At the Paris 2024 Olympic torch relay, Prometheus drove Nathalie Labrégère’s exoskeleton. She carried the flame using only her facial expressions and her brainwaves. The same platform enabled the first mind-written tweet and the first parliamentary amendment written by thought in France.',
-        'What remains: a US patent on hardware-agnostic multimodal BCIs powered by generative AI. And a research collaboration with IBM on AI, quantum computing and neurotechnology.',
+        'The work led to a US patent on hardware-agnostic multimodal BCIs powered by generative AI, and to a research collaboration with IBM on AI, quantum computing and neurotechnology.',
       ],
       fr: [
-        'Prometheus est la plateforme neurotech adaptative que j’ai construite comme CTO d’Inclusive Brains. Elle lit plusieurs signaux à la fois (EEG, mouvements des yeux, expressions du visage) et les transforme en commandes pour un appareil, en temps réel. Un signal cérébral seul, c’est fragile. En combiner plusieurs rend le système utilisable.',
+        'Prometheus est la plateforme neurotech adaptative que j’ai construite comme CTO d’Inclusive Brains. Elle lit plusieurs signaux à la fois (EEG, mouvements des yeux, expressions du visage) et les transforme en commandes pour un appareil, en temps réel.',
         'Au relais de la flamme olympique de Paris 2024, Prometheus pilotait l’exosquelette de Nathalie Labrégère. Elle a porté la flamme avec ses seules expressions faciales et ses ondes cérébrales. La même plateforme a permis le premier tweet et le premier amendement parlementaire écrits par la pensée en France.',
-        'Il en reste un brevet américain, sur les BCI multimodales indépendantes du matériel et propulsées par l’IA générative. Et une collaboration de recherche avec IBM sur l’IA, le calcul quantique et les neurotechnologies.',
+        'Ce travail a donné un brevet américain sur les BCI multimodales indépendantes du matériel, propulsées par l’IA générative, et une collaboration de recherche avec IBM sur l’IA, le calcul quantique et les neurotechnologies.',
       ],
     },
     stack: ['Python', 'EEG', 'Riemannian geometry', 'Timeflux', 'LLMs', 'Real-time ML'],
@@ -398,14 +398,14 @@ export const projects: Project[] = [
     },
     story: {
       en: [
-        '300 million people live with a rare disease. Of the 7,000+ conditions, 95% have no approved treatment. The knowledge exists. It is just scattered across databases nobody reads together.',
-        'OrphaFold reads them together. Four agents enrich a disease in real time from Orphanet, PubMed and ClinVar. Then they use AlphaFold protein structures to compare binding pockets and 3D folds, looking for an existing drug that might fit a rare protein.',
-        'Top 10 winner at the Google DeepMind Gemini 3 hackathon, among roughly 35,000 developers. One thing worth saying: it is a research prototype for geneticists, not a clinical tool.',
+        '300 million people live with a rare disease. Of the 7,000+ conditions, 95% have no approved treatment. The knowledge exists, but it is scattered across databases nobody reads together.',
+        'In OrphaFold, four agents enrich a disease in real time from Orphanet, PubMed and ClinVar. Then they use AlphaFold protein structures to compare binding pockets and 3D folds, looking for an existing drug that might fit a rare protein.',
+        'Top 10 winner at the Google DeepMind Gemini 3 hackathon, among roughly 35,000 developers. It is a research prototype for geneticists, not a clinical tool.',
       ],
       fr: [
-        '300 millions de personnes vivent avec une maladie rare. Sur plus de 7 000 pathologies, 95 % n’ont aucun traitement approuvé. Le savoir existe pourtant. Il est simplement éparpillé dans des bases que personne ne lit ensemble.',
-        'OrphaFold les lit ensemble. Quatre agents enrichissent une maladie en temps réel à partir d’Orphanet, PubMed et ClinVar. Puis ils s’appuient sur les structures de protéines AlphaFold pour comparer poches de liaison et repliements 3D, à la recherche d’un médicament existant qui pourrait convenir à une protéine rare.',
-        'Lauréat Top 10 du hackathon Google DeepMind Gemini 3, parmi environ 35 000 développeurs. Précision utile : c’est un prototype de recherche pour généticiens, pas un outil clinique.',
+        '300 millions de personnes vivent avec une maladie rare. Sur plus de 7 000 pathologies, 95 % n’ont aucun traitement approuvé. Le savoir existe, mais il est éparpillé dans des bases que personne ne lit ensemble.',
+        'Dans OrphaFold, quatre agents enrichissent une maladie en temps réel à partir d’Orphanet, PubMed et ClinVar. Puis ils s’appuient sur les structures de protéines AlphaFold pour comparer poches de liaison et repliements 3D, à la recherche d’un médicament existant qui pourrait convenir à une protéine rare.',
+        'Lauréat Top 10 du hackathon Google DeepMind Gemini 3, parmi environ 35 000 développeurs. C’est un prototype de recherche pour généticiens, pas un outil clinique.',
       ],
     },
     stack: ['TypeScript', 'React', 'Gemini 3', 'AlphaFold DB', 'Orphanet', 'PubMed', 'ClinVar'],
@@ -437,12 +437,12 @@ export const projects: Project[] = [
       en: [
         'The distances in the Universe don’t fit in anyone’s head. Atlas lets you travel them instead of reading them. You start beside Earth, pull back to the Milky Way, then out to the cosmic web. Eight connected views, from kilometres to billions of light-years.',
         'Land on Mars and walk up to Curiosity in Gale crater, on real HiRISE relief. Follow a guided journey to TRAPPIST-1 or a black hole. Or watch the night sky drift through time, with measured stellar motions and precession.',
-        'One rule: every view says what is measured, what is estimated and what is imagined. Underneath, 867,265 stars, 6,417 confirmed exoplanets and 43,463 galaxies from public catalogs.',
+        'Every view says what is measured, what is estimated and what is imagined. It ships with 867,265 stars, 6,417 confirmed exoplanets and 43,463 galaxies from public catalogs.',
       ],
       fr: [
         'Les distances de l’Univers ne tiennent pas dans une tête. Atlas propose de les parcourir plutôt que de les lire. On part à côté de la Terre, on recule jusqu’à la Voie lactée, puis jusqu’à la toile cosmique. Huit vues reliées, du kilomètre aux milliards d’années-lumière.',
         'On peut se poser sur Mars et marcher jusqu’à Curiosity, dans le cratère Gale, sur le vrai relief HiRISE. Suivre un voyage guidé vers TRAPPIST-1 ou un trou noir. Ou regarder le ciel nocturne dériver dans le temps, avec les mouvements stellaires mesurés et la précession.',
-        'Une règle : chaque vue dit ce qui est mesuré, ce qui est estimé et ce qui est imaginé. Dessous, 867 265 étoiles, 6 417 exoplanètes confirmées et 43 463 galaxies issues de catalogues publics.',
+        'Chaque vue dit ce qui est mesuré, ce qui est estimé et ce qui est imaginé. L’atlas embarque 867 265 étoiles, 6 417 exoplanètes confirmées et 43 463 galaxies issues de catalogues publics.',
       ],
     },
     highlights: {
@@ -500,8 +500,8 @@ export const projects: Project[] = [
       fr: 'Des plans d’adaptation climatique pour les villes, rédigés par trois agents.',
     },
     summary: {
-      en: 'Three BeeAI agents on IBM watsonx turn UN SDG 11 data and IPCC science into a climate action plan for a given city. In minutes. 1st place among ~5,000 developers.',
-      fr: 'Trois agents BeeAI sur IBM watsonx transforment les données ODD 11 de l’ONU et la science du GIEC en plan d’action climat pour une ville donnée. En quelques minutes. 1re place sur ~5 000 développeurs.',
+      en: 'Three BeeAI agents on IBM watsonx turn UN SDG 11 data and IPCC science into a climate action plan for a given city, in minutes. 1st place among ~5,000 developers.',
+      fr: 'Trois agents BeeAI sur IBM watsonx transforment les données ODD 11 de l’ONU et la science du GIEC en plan d’action climat pour une ville donnée, en quelques minutes. 1re place sur ~5 000 développeurs.',
     },
     story: {
       en: [
@@ -535,11 +535,11 @@ export const projects: Project[] = [
     },
     story: {
       en: [
-        'The starting question: what does a security assistant look like when every capability becomes an MCP server? Sentinel One’s answer: agents that call tools to gather context, investigate and propose a response.',
+        'Sentinel One explores what a security assistant looks like when every capability becomes an MCP server: agents that call tools to gather context, investigate and propose a response.',
         'Built with the Wavestone agentic AI team. 2nd place at the Hugging Face MCP & Agents hackathon, among thousands of teams worldwide.',
       ],
       fr: [
-        'Question de départ : à quoi ressemble un assistant de sécurité quand chaque capacité devient un serveur MCP ? Réponse de Sentinel One : des agents qui appellent des outils pour réunir le contexte, enquêter et proposer une réponse.',
+        'Sentinel One explore ce que devient un assistant de sécurité quand chaque capacité devient un serveur MCP : des agents qui appellent des outils pour réunir le contexte, enquêter et proposer une réponse.',
         'Construit avec l’équipe IA agentique de Wavestone. 2e place au hackathon Hugging Face MCP & Agents, parmi des milliers d’équipes.',
       ],
     },
@@ -563,13 +563,13 @@ export const projects: Project[] = [
     story: {
       en: [
         'In 2018 I watched Rodrigo Hübner Mendes, who is quadriplegic, drive a Formula 1 car with a brain-computer interface. I wanted to understand how that was possible. The simplest way was to build one.',
-        'JEDI used a consumer EEG headset to tell a neutral state from a mental command, then turned that command into movement for a small BB-8 droid. The name picked itself. A prototype that worked reliably took much longer. Local press and M6 covered it.',
-        'During the X-Entrepreneur master at HEC Paris and École Polytechnique, the toy became a project. It is the starting point of Inclusive Brains, and later of Prometheus BCI.',
+        'JEDI used a consumer EEG headset to tell a neutral state from a mental command, then turned that command into movement for a small BB-8 droid. Getting a prototype that worked reliably took a long time. Local press and M6 covered it.',
+        'During the X-Entrepreneur master at HEC Paris and École Polytechnique, it became something more serious: the starting point of Inclusive Brains, and later of Prometheus BCI.',
       ],
       fr: [
         'En 2018, j’ai vu Rodrigo Hübner Mendes, tétraplégique, piloter une Formule 1 grâce à une interface cerveau-machine. Je voulais comprendre comment c’était possible. Le plus simple était d’en construire une.',
-        'JEDI utilisait un casque EEG grand public pour distinguer un état neutre d’une commande mentale, puis transformait cette commande en mouvement pour un petit droïde BB-8. Le nom s’imposait. Un prototype fiable, lui, a pris beaucoup plus de temps. La presse locale et M6 en ont parlé.',
-        'Pendant le master X-Entrepreneur d’HEC Paris et de l’École polytechnique, le jouet est devenu un projet. C’est le point de départ d’Inclusive Brains, puis de Prometheus BCI.',
+        'JEDI utilisait un casque EEG grand public pour distinguer un état neutre d’une commande mentale, puis transformait cette commande en mouvement pour un petit droïde BB-8. Obtenir un prototype fiable a pris beaucoup de temps. La presse locale et M6 en ont parlé.',
+        'Pendant le master X-Entrepreneur d’HEC Paris et de l’École polytechnique, le projet est devenu plus sérieux : c’est le point de départ d’Inclusive Brains, puis de Prometheus BCI.',
       ],
     },
     stack: ['EEG', 'Consumer BCI headset', 'Python', 'Robotics'],

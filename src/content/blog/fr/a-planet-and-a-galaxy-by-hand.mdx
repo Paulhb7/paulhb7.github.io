@@ -30,19 +30,17 @@ import top20 from '../../../assets/blog/thousand-eyes/top20_atlas.jpg';
 
 **Une planète, une galaxie, et mille agents lancés un soir de novembre à 23 h 49.**
 
-Je travaille dans l’équipe FDE de H Company. Le métier tient en une phrase : regarder des experts faire une tâche compliquée à la main, puis la confier à des agents.
+Je travaille dans l’équipe FDE de H Company. Concrètement, je regarde des experts faire une tâche compliquée à la main, puis je la confie à des agents.
 
-Avant H, j’ai passé plusieurs années sur les signaux EEG avec [Inclusive Brains](/fr/projects/prometheus-bci/). Même démarche, autre matière. On comprend d’abord le signal à la main, on automatise ensuite. Jamais l’inverse.
+Avant H, j’ai passé plusieurs années sur les signaux EEG avec [Inclusive Brains](/fr/projects/prometheus-bci/), avec la même démarche : on comprend d’abord le signal à la main, et on automatise ensuite. J’avais envie de voir si ça marchait aussi avec le ciel.
 
-Restait une question. Est-ce que ça marche aussi avec le ciel ?
-
-H Company a publié l’histoire complète en anglais, [A thousand pairs of eyes on the sky](https://hcompany.ai/newsroom/a-thousand-pairs-of-eyes). Voici ma version. Plus courte, plus personnelle, avec quelques animations pour jouer avec les données.
+H Company a publié l’histoire complète en anglais, [A thousand pairs of eyes on the sky](https://hcompany.ai/newsroom/a-thousand-pairs-of-eyes). Ici, je raconte ma version, plus courte, avec quelques animations pour jouer avec les données.
 
 ## D’où vient l’idée
 
 Tout a commencé au NASA Space Apps Challenge 2025. Avec [The Astronomists](/fr/projects/the-astronomists/), on avait construit des agents qui aident à classer des candidates exoplanètes. Le projet avait été sélectionné Global Nominee.
 
-J’en ai gardé une méthode, presque une discipline. Fouiller les données publiques pour trouver ce qui n’apparaît dans aucun catalogue. Puis essayer par tous les moyens de prouver que ce n’est rien. Si le signal résiste, il devient intéressant.
+J’en ai gardé une manière de chercher : fouiller les données publiques pour trouver ce qui n’apparaît dans aucun catalogue, puis essayer par tous les moyens de prouver que ce n’est rien. Si le signal résiste, il devient intéressant.
 
 <Figure src={wholeSky} alt="Le ciel entier avec les 10 409 systèmes planétaires fouillés et les trois étoiles avec une nouvelle candidate, puis un zoom sur l’une d’elles" caption="Le ciel entier, avec les 10 409 systèmes planétaires fouillés (en bleu) et les trois étoiles avec une nouvelle candidate planète, puis un zoom sur l’une d’elles jusqu’à l’ombre de sa planète. Crédit : TESS (NASA / MAST), Pan-STARRS1 (STScI), unWISE et WISE (NASA / IPAC). Composition : H Company." />
 
@@ -56,23 +54,19 @@ En parcourant les données de TOI-2215, une étoile à 231 années-lumière, je 
 
 Trouver ce creux m’a pris peu de temps. Le vérifier, beaucoup plus.
 
-Deux étoiles qui s’éclipsent, une étoile un peu instable, un satellite qui bouge : tout ça peut dessiner exactement la même forme. Le signal est donc passé par une série de tests. Les passages pairs et impairs ont-ils la même profondeur ? Le creux apparaît-il dans toutes les périodes d’observation ? Une période deux fois plus courte, ou deux fois plus longue, colle-t-elle moins bien ? Quelqu’un l’a-t-il déjà publié ?
-
-Il a passé tous les tests.
+Deux étoiles qui s’éclipsent, une étoile un peu instable, un satellite qui bouge : tout ça peut dessiner exactement la même forme. Le signal est donc passé par une série de tests. Les passages pairs et impairs ont-ils la même profondeur ? Le creux apparaît-il dans toutes les périodes d’observation ? Une période deux fois plus courte, ou deux fois plus longue, colle-t-elle moins bien ? Quelqu’un l’a-t-il déjà publié ? Il a passé tous les tests.
 
 <Figure src={toiCard} alt="Fiche d’identité de la candidate TOI-2215 : champ d’étoiles, courbe de lumière repliée et chiffres clés" caption="La candidate trouvée à la main. À gauche, l’étoile. À droite, les 37 passages empilés, avec le creux de 0,047 %. Crédit : TESS (NASA / MAST), DSS2 (STScI). Composition : H Company." />
 
 ## Mille agents en une nuit
 
-Une méthode qui marche sur une étoile, c’est une anecdote. Sur dix mille, ça devient un résultat.
-
-J’ai donc écrit la méthode sous forme de checklist, et je l’ai confiée à 1 000 agents Holo 4, lancés via l’Agents API de H. Chaque agent avait son propre poste de travail dans le cloud et une dizaine d’étoiles à examiner. 500 tournaient en même temps. Départ le 3 novembre, à 23 h 49.
+Une fois la méthode validée sur une étoile, je l’ai écrite sous forme de checklist et confiée à 1 000 agents Holo 4, lancés via l’Agents API de H. Chaque agent avait son propre poste de travail dans le cloud et une dizaine d’étoiles à examiner. 500 tournaient en même temps. Départ le 3 novembre, à 23 h 49.
 
 <SkyGlobe lang="fr" />
 
-Moins de trois heures plus tard : 10 409 systèmes planétaires analysés, pour 192 $ au total.
+En moins de trois heures, les agents ont analysé 10 409 systèmes planétaires, pour 192 $ au total.
 
-Le premier contrôle était aussi le plus important. Les agents ont-ils retrouvé les quelque 1 300 planètes et candidates déjà connues ? Oui. C’est le vrai test. Une méthode qui ne retrouve pas ce qu’on sait déjà ne mérite aucune confiance pour le reste.
+Le premier contrôle était aussi le plus important : les agents ont bien retrouvé les quelque 1 300 planètes et candidates déjà connues. Une méthode qui ne retrouve pas ce qu’on sait déjà ne mérite pas qu’on lui fasse confiance pour le reste.
 
 Restaient 334 signaux qui ne correspondaient à rien de connu. Huit ont passé tous les tests automatiques. Je les ai repris un par un dans la littérature, et j’en ai gardé deux : TOI-2289 et TOI-6871.
 
@@ -82,13 +76,11 @@ Restaient 334 signaux qui ne correspondaient à rien de connu. Huit ont passé t
 | TOI-2289 | 14,68 jours | 2,26 rayons terrestres | 10 | par les agents |
 | TOI-6871 | 17,47 jours | 2,06 rayons terrestres | 3 | par les agents |
 
-Pour l’ordre de grandeur, cette première passe faite à la main aurait demandé environ 2 600 heures. Plus d’un an à temps plein.
+Faite à la main, cette première passe aurait demandé environ 2 600 heures, soit plus d’un an à temps plein.
 
 ## Hermes, une galaxie cachée derrière une étoile
 
-La deuxième trouvaille tient à une seule image.
-
-La poussière de la Voie lactée masque les galaxies situées derrière elle. Dans cette zone, les catalogues sont pleins de trous. Les ondes radio, elles, traversent la poussière, et le radiotélescope chinois FAST y a repéré des sources d’hydrogène froid. Seul problème : chacune n’est qu’une tache floue. Il y a un signal, mais pas d’image.
+La deuxième trouvaille est venue d’une seule image. La poussière de la Voie lactée masque les galaxies situées derrière elle. Dans cette zone, les catalogues sont pleins de trous. Les ondes radio, elles, traversent la poussière, et le radiotélescope chinois FAST y a repéré des sources d’hydrogène froid. Mais chacune n’est qu’une tache floue, sans image de la galaxie.
 
 Je regardais l’une de ces taches, perdue dans un champ d’étoiles très dense, quand une étoile m’a paru bizarre. Elle était posée sur une fine traînée de lumière, qui la traversait de part en part.
 
@@ -104,21 +96,21 @@ Puis une belle surprise. En 2017, le satellite Gaia avait détecté un bref flas
 
 ## Douze mille sources derrière la Voie lactée
 
-Pourquoi l’hydrogène ? Parce que la plupart des galaxies, surtout les spirales, en contiennent beaucoup sous forme froide. Cet hydrogène émet une faible onde radio, à 21 cm, qui traverse la poussière. Et comme les galaxies s’éloignent de nous avec l’expansion de l’Univers, cette onde nous arrive légèrement décalée. Le décalage donne la vitesse, donc la distance.
+L’hydrogène est précieux parce que la plupart des galaxies, surtout les spirales, en contiennent beaucoup sous forme froide. Cet hydrogène émet une faible onde radio, à 21 cm, qui traverse la poussière. Et comme les galaxies s’éloignent de nous avec l’expansion de l’Univers, cette onde nous arrive légèrement décalée. Le décalage donne la vitesse, donc la distance.
 
-Autrement dit, une source d’hydrogène dit qu’il y a quelque chose, et à quelle distance, même quand on ne voit rien. Il ne manque que l’image.
+Une source d’hydrogène indique donc qu’il y a quelque chose, et à quelle distance, même quand on ne voit rien. Il ne manque que l’image.
 
-FAST recense 12 284 sources de ce type derrière la Voie lactée, sans galaxie connue. J’ai demandé aux agents Holo de porter sur chacune le même regard que sur Hermes, en visible et en infrarouge. Un seul regard peut se tromper. Chaque zone a donc été examinée trois fois, de façon indépendante, et une galaxie n’était retenue que si au moins deux examens sur trois tombaient d’accord.
+FAST recense 12 284 sources de ce type derrière la Voie lactée, sans galaxie connue. J’ai demandé aux agents Holo de porter sur chacune le même regard que sur Hermes, en visible et en infrarouge. Comme un seul regard peut se tromper, chaque zone a été examinée trois fois, de façon indépendante, et une galaxie n’était retenue que si au moins deux examens sur trois tombaient d’accord.
 
-En interne, ce projet s’appelait Order 66, et les agents formaient l’armada. Je ne suis pas sûr que George Lucas approuverait. Mais quand on envoie des légions fouiller la Voie lactée, la référence s’impose d’elle-même. Petite différence avec le film : les nôtres ne se sont retournés contre personne.
+En interne, ce projet s’appelait Order 66, et les agents formaient l’armada. Quand on envoie des légions d’agents fouiller la Voie lactée, la référence était trop tentante. Petite différence avec le film : les nôtres ne se sont retournés contre personne.
 
 <GalaxyScan lang="fr" />
 
-Ensuite, la liste a beaucoup fondu. C’est là que la plupart des galaxies « nouvelles » se sont révélées déjà connues.
+Ensuite, la liste a beaucoup fondu : la plupart des galaxies « nouvelles » se sont révélées déjà connues.
 
-La règle la plus utile tient en une ligne : ne jamais faire confiance à un catalogue qui ne répond rien. À chaque fois, on vérifiait qu’il répondait bien sur une galaxie connue juste à côté. Un silence n’est pas une découverte.
+La règle la plus utile a été de ne jamais faire confiance à un catalogue qui ne répond rien : à chaque fois, on vérifiait qu’il répondait bien sur une galaxie connue juste à côté.
 
-Au final : 465 candidates. Et 874 autres, déjà répertoriées.
+Au final, il reste 465 candidates, et 874 autres étaient déjà répertoriées.
 
 <Figure wide src={top20} alt="Les 20 candidates les mieux classées sur un panorama de la Voie lactée vers l’anticentre" caption="Les 20 mieux classées des 465 candidates, sur la bande de la Voie lactée derrière laquelle elles se cachent. Crédit : carte de poussière SFD, Hα (Finkbeiner 2003), unWISE, Pan-STARRS1 (STScI / MAST). Composition : H Company." />
 
@@ -126,10 +118,10 @@ Au final : 465 candidates. Et 874 autres, déjà répertoriées.
 
 ## Et maintenant ?
 
-Prudence d’abord. Ce sont des candidates, pas des découvertes confirmées. TOI-6871 ne repose que sur trois passages. Chaque galaxie devra être confirmée par un spectre ou une carte radio plus fine, et certaines se révéleront sûrement déjà connues.
+Il faut rester prudent : ce sont des candidates, pas des découvertes confirmées. TOI-6871 ne repose que sur trois passages. Chaque galaxie devra être confirmée par un spectre ou une carte radio plus fine, et certaines se révéleront sûrement déjà connues.
 
 Toutes les données et le code sont publics sur Zenodo. Des notes de recherche sont en préparation, et les candidates vont être transmises à ExoFOP et au CDS, pour que d’autres équipes puissent les observer.
 
 Le projet a décroché la 1re place du hackathon interne de H Company. Et cette année, [Blinking Sky](/fr/projects/blinking-sky/), mon projet pour le Space Apps 2026, a de nouveau été sélectionné Global Nominee.
 
-Ce que j’en retiens ? La méthode tient, des données de TESS jusqu’à celles de FAST. On commence à la main, on vérifie tout, puis on passe à l’échelle. J’ai hâte de voir ce que d’autres équipes en feront.
+Je suis content de voir que la méthode tient, des données de TESS jusqu’à celles de FAST, et j’ai hâte de voir ce que d’autres équipes en feront.
